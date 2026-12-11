@@ -90,7 +90,7 @@ fun AscensionSealStatusCard(
         modifier = modifier
             .fillMaxWidth()
             .clickable(onClick = onOpenDetails),
-        borderColor = palette.accent.copy(alpha = 0.55f)
+        borderColor = palette.accentGold.copy(alpha = 0.55f)
     ) {
         Row(
             modifier = Modifier
@@ -106,7 +106,7 @@ fun AscensionSealStatusCard(
                 Icon(
                     imageVector = Icons.Default.AutoAwesome,
                     contentDescription = null,
-                    tint = palette.accent,
+                    tint = palette.accentGold,
                     modifier = Modifier.size(22.dp)
                 )
                 Spacer(modifier = Modifier.width(10.dp))
@@ -128,13 +128,13 @@ fun AscensionSealStatusCard(
             Spacer(modifier = Modifier.width(8.dp))
             Surface(
                 shape = RoundedCornerShape(8.dp),
-                color = palette.accent.copy(alpha = 0.14f),
-                border = BorderStroke(1.dp, palette.accent.copy(alpha = 0.45f))
+                color = palette.accentGold.copy(alpha = 0.14f),
+                border = BorderStroke(1.dp, palette.accentGold.copy(alpha = 0.45f))
             ) {
                 Text(
                     text = if (lang == AppLanguage.ARABIC) "السجل" else "Details",
                     style = MaterialTheme.typography.labelMedium,
-                    color = palette.accent,
+                    color = palette.accentGold,
                     fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
                 )
@@ -155,7 +155,7 @@ fun AscensionAnnouncementDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = palette.surface,
-        titleContentColor = palette.accent,
+        titleContentColor = palette.accentGold,
         textContentColor = palette.textPrimary,
         title = {
             Text(
@@ -182,7 +182,7 @@ fun AscensionAnnouncementDialog(
             TextButton(onClick = onDismiss) {
                 Text(
                     text = if (lang == AppLanguage.ARABIC) "متابعة" else "Continue",
-                    color = palette.accent,
+                    color = palette.accentGold,
                     fontWeight = FontWeight.Bold
                 )
             }
@@ -242,14 +242,14 @@ fun AscensionSealSheet(
                             .weight(1f)
                             .clip(RoundedCornerShape(8.dp))
                             .clickable { selectedTab = idx },
-                        color = if (active) palette.accent.copy(alpha = 0.18f) else palette.surfaceVariant,
-                        border = BorderStroke(1.dp, if (active) palette.accent else palette.border)
+                        color = if (active) palette.accentGold.copy(alpha = 0.18f) else palette.elevated,
+                        border = BorderStroke(1.dp, if (active) palette.accentGold else palette.hairline)
                     ) {
                         Text(
                             text = label,
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
-                            color = if (active) palette.accent else palette.textSecondary,
+                            color = if (active) palette.accentGold else palette.textSecondary,
                             modifier = Modifier.padding(horizontal = 6.dp, vertical = 8.dp)
                         )
                     }
@@ -285,7 +285,7 @@ fun AscensionSealSheet(
                                         Text(
                                             text = "${formatNumber(score, arabicNumerals)} • $statusLabel",
                                             style = MaterialTheme.typography.labelMedium,
-                                            color = if (score >= 25) palette.accent else palette.textSecondary
+                                            color = if (score >= 25) palette.accentGold else palette.textSecondary
                                         )
                                     }
                                     Spacer(modifier = Modifier.height(6.dp))
@@ -295,8 +295,8 @@ fun AscensionSealSheet(
                                             .fillMaxWidth()
                                             .height(6.dp)
                                             .clip(RoundedCornerShape(4.dp)),
-                                        color = palette.accent,
-                                        trackColor = palette.surfaceVariant
+                                        color = palette.accentGold,
+                                        trackColor = palette.elevated
                                     )
                                     if (tags.isNotEmpty()) {
                                         Spacer(modifier = Modifier.height(6.dp))
@@ -304,7 +304,7 @@ fun AscensionSealSheet(
                                             tags.forEach { tag ->
                                                 Surface(
                                                     shape = RoundedCornerShape(6.dp),
-                                                    color = palette.surfaceVariant
+                                                    color = palette.elevated
                                                 ) {
                                                     Text(
                                                         text = tag,
@@ -348,7 +348,7 @@ fun AscensionSealSheet(
                                                 "Ascender: ${ascender?.nameEn ?: "-"} • Survivors: ${sealState.survivorRoster.size}"
                                             },
                                             style = MaterialTheme.typography.bodySmall,
-                                            color = palette.accent,
+                                            color = palette.accentGold,
                                             fontWeight = FontWeight.Bold
                                         )
                                     }
@@ -392,7 +392,7 @@ fun AscensionSealSheet(
                                             else -> if (lang == AppLanguage.ARABIC) "حي" else "Alive"
                                         },
                                         style = MaterialTheme.typography.labelMedium,
-                                        color = if (isAscender || isSurvivor) palette.accent else palette.textSecondary,
+                                        color = if (isAscender || isSurvivor) palette.accentGold else palette.textSecondary,
                                         fontWeight = FontWeight.Bold
                                     )
                                 }
@@ -444,7 +444,7 @@ fun AscensionSealSheet(
                                         text = formatNumber(rel, arabicNumerals),
                                         style = MaterialTheme.typography.labelLarge,
                                         fontWeight = FontWeight.Bold,
-                                        color = if (rel >= 0) palette.accent else palette.textSecondary
+                                        color = if (rel >= 0) palette.accentGold else palette.textSecondary
                                     )
                                 }
                             }
@@ -464,7 +464,7 @@ fun AscensionSealSheet(
                                         },
                                         style = MaterialTheme.typography.titleSmall,
                                         fontWeight = FontWeight.Bold,
-                                        color = palette.accent
+                                        color = palette.accentGold
                                     )
                                     if (ownedIds.isEmpty()) {
                                         Spacer(modifier = Modifier.height(4.dp))
