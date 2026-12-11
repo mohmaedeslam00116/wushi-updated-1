@@ -34,7 +34,9 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeDown
@@ -445,7 +447,7 @@ class WuxiaLayoutAuditTest {
         assertTrue("EventDialog choices pane ${choicesBounds.height} exceeded 40% of 640dp (256dp)", choicesBounds.height.value <= 257f)
 
         // Requirements collapsed initially; expand on tap
-        composeRule.onAllNodesWithTag("choice_requirements_toggle").onFirst().performClick()
+        composeRule.onAllNodesWithTag("choice_requirements_toggle").onFirst().performSemanticsAction(SemanticsActions.OnClick)
         composeRule.waitForIdle()
         composeRule.onNodeWithTag("choice_requirements_expanded").performScrollTo().assertIsDisplayed()
     }

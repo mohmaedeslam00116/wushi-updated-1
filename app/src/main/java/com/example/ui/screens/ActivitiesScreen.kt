@@ -38,7 +38,7 @@ import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.FilterList
-import androidx.compose.material.icons.filled.MenuBook
+import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.MonetizationOn
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Search
@@ -592,7 +592,7 @@ fun ActivitiesScreen(
                                         val isSelected = isWideTwoPane && (inspectedItem as? InspectedItem.Technique)?.info?.id == tech.id
                                         CompactOneLineActionRow(
                                             title = tech.name(lang),
-                                            costIcon = Icons.Default.MenuBook,
+                                            costIcon = Icons.AutoMirrored.Filled.MenuBook,
                                             costLabel = if (learned) "✓" else formatNumber(100, arabicNumerals),
                                             costTint = if (learned) palette.positiveText else palette.accentGold,
                                             enabled = true,
