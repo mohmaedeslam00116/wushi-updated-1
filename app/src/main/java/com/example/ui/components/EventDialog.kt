@@ -311,23 +311,31 @@ fun EventDialog(
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         event.choices.forEachIndexed { idx, choice ->
-                            AnimatedVisibility(
-                                visible = showChoices,
-                                enter = if (reducedMotion) {
-                                    fadeIn(WuxiaMotion.fastSpec(true))
-                                } else {
-                                    fadeIn(tween(WuxiaMotion.NormalMs, delayMillis = idx * 80)) +
-                                        slideInVertically(tween(WuxiaMotion.NormalMs, delayMillis = idx * 80)) { it / 3 }
+                            val available = eventEngine.isChoiceAvailable(choice, character)
+                            if (reducedMotion) {
+                                if (showChoices) {
+                                    ChoiceButton(
+                                        choice = choice,
+                                        character = character,
+                                        isAvailable = available,
+                                        onSelect = { onSelectChoice(choice) },
+                                        modifier = Modifier.testTag("event_choice_$idx")
+                                    )
                                 }
-                            ) {
-                                val available = eventEngine.isChoiceAvailable(choice, character)
-                                ChoiceButton(
-                                    choice = choice,
-                                    character = character,
-                                    isAvailable = available,
-                                    onSelect = { onSelectChoice(choice) },
-                                    modifier = Modifier.testTag("event_choice_$idx")
-                                )
+                            } else {
+                                AnimatedVisibility(
+                                    visible = showChoices,
+                                    enter = fadeIn(tween(WuxiaMotion.NormalMs, delayMillis = idx * 80)) +
+                                        slideInVertically(tween(WuxiaMotion.NormalMs, delayMillis = idx * 80)) { it / 3 }
+                                ) {
+                                    ChoiceButton(
+                                        choice = choice,
+                                        character = character,
+                                        isAvailable = available,
+                                        onSelect = { onSelectChoice(choice) },
+                                        modifier = Modifier.testTag("event_choice_$idx")
+                                    )
+                                }
                             }
                         }
                     }

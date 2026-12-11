@@ -293,7 +293,7 @@ fun ChoiceButton(
             }
 
             val reqContent: @Composable () -> Unit = {
-                Column(modifier = Modifier.padding(top = 6.dp).testTag("choice_requirements_expanded")) {
+                Column(modifier = Modifier.fillMaxWidth().padding(top = 6.dp).testTag("choice_requirements_expanded")) {
                     FlowRow(
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
                         verticalArrangement = Arrangement.spacedBy(4.dp)
