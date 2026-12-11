@@ -573,11 +573,11 @@ private fun TechniqueMasteryCard(
                 overflow = TextOverflow.Ellipsis
             )
 
-            if (!tech.buff.isNullOrBlank()) {
+            tech.buff?.takeIf { it.isNotBlank() }?.let { buffText ->
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     Icon(Icons.Default.AutoAwesome, contentDescription = null, tint = palette.positiveText, modifier = Modifier.size(13.dp))
                     Text(
-                        text = tech.buff,
+                        text = buffText,
                         style = MaterialTheme.typography.labelSmall,
                         color = palette.positiveText,
                         maxLines = 1,
@@ -585,11 +585,11 @@ private fun TechniqueMasteryCard(
                     )
                 }
             }
-            if (!tech.debuff.isNullOrBlank()) {
+            tech.debuff?.takeIf { it.isNotBlank() }?.let { debuffText ->
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     Icon(Icons.Default.Warning, contentDescription = null, tint = palette.dangerText, modifier = Modifier.size(13.dp))
                     Text(
-                        text = tech.debuff,
+                        text = debuffText,
                         style = MaterialTheme.typography.labelSmall,
                         color = palette.dangerText,
                         maxLines = 1,

@@ -141,9 +141,7 @@ internal fun BirthOmenSpec.themedAccent(): Color {
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
-
 internal fun Spacer8() {
     androidx.compose.foundation.layout.Spacer(modifier = Modifier.size(8.dp))
 }

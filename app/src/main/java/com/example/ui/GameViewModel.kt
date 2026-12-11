@@ -442,9 +442,9 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         val lang = _uiState.value.preferences.language
 
         viewModelScope.launch {
-            val newGossip = if (outcome.generatedGossip != null) {
-                listOf(outcome.generatedGossip) + _uiState.value.gossipList
-            } else _uiState.value.gossipList
+            val newGossip = outcome.generatedGossip?.let {
+                listOf(it) + _uiState.value.gossipList
+            } ?: _uiState.value.gossipList
 
             val persisted = persistState(outcome.character, newGossip)
 

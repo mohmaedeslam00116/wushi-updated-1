@@ -645,53 +645,6 @@ fun LegacyChronicleTab(
     }
 }
 
-@Composable
-fun TombstoneRecordCard(
-    name: String,
-    years: String,
-    realmLabel: String,
-    epitaph: String,
-    avatarCharacter: Character?
-) {
-    val palette = WuxiaTheme.colors
-    Surface(
-        shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp, bottomStart = 10.dp, bottomEnd = 10.dp),
-        color = palette.elevated,
-        shadowElevation = 0.dp,
-        border = BorderStroke(0.8.dp, palette.hairline),
-        modifier = Modifier.fillMaxWidth()
-    ) {
-        Row(
-            modifier = Modifier.padding(14.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            if (avatarCharacter != null) {
-                WuxiaAvatar(character = avatarCharacter, size = 50.dp, inkFadeProgress = 0.72f)
-            } else {
-                SealStamp(text = "碑", size = 40.dp, rotationDeg = -4f)
-            }
-            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                Text(
-                    text = "$name · $years",
-                    style = MaterialTheme.typography.titleMedium,
-                    color = palette.accentGold
-                )
-                Text(
-                    text = realmLabel,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = palette.textSecondary
-                )
-                Text(
-                    text = "\"$epitaph\"",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = palette.textTertiary
-                )
-            }
-        }
-    }
-}
-
 private enum class JournalTag(val labelEn: String, val labelAr: String, val labelZh: String) {
     ALL("All", "الكل", "全部"),
     MILESTONE("Milestone", "معلم", "里程碑"),
@@ -922,5 +875,3 @@ fun JournalTimelineTab(character: Character) {
         }
     }
 }
-
-@Composable

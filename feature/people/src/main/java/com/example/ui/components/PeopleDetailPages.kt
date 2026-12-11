@@ -104,7 +104,7 @@ import com.example.ui.theme.RicePaper
 import com.example.ui.theme.WuxiaTheme
 import com.example.ui.theme.formatNumber
 
-private enum class InteractionIntent(
+internal enum class InteractionIntent(
     val labelEn: String,
     val labelAr: String,
     val labelZh: String,
@@ -129,7 +129,7 @@ private enum class InteractionIntent(
     }
 }
 
-private data class IntentActionItem(
+internal data class IntentActionItem(
     val title: String,
     val previewEffect: String,
     val costLabel: String,
@@ -1195,10 +1195,3 @@ private fun buildIntentActions(
         }
     }
 }
-
-/**
- * Full-page interactive pan/zoom Family Tree with generational bloodline ancestors,
- * current generation relatives, descendants, and golden heirloom markers.
- */
-@OptIn(ExperimentalLayoutApi::class)
-@Composable

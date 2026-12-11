@@ -104,44 +104,9 @@ import com.example.ui.theme.RicePaper
 import com.example.ui.theme.WuxiaTheme
 import com.example.ui.theme.formatNumber
 
-private enum class InteractionIntent(
-    val labelEn: String,
-    val labelAr: String,
-    val labelZh: String,
-    val icon: ImageVector
-) {
-    FRIENDLY("Friendly", "ودي", "友好", Icons.Default.Forum),
-    ROMANTIC("Romantic", "عاطفي", "情缘", Icons.Default.Favorite),
-    HOSTILE("Hostile", "عدائي", "交锋", Icons.Default.SportsMartialArts),
-    BUSINESS("Business", "أعمال", "往来", Icons.Default.BusinessCenter),
-    MENTORING("Mentoring", "توجيه", "授业", Icons.Default.School);
-
-    @Composable
-    fun accentColor(): Color {
-        val palette = WuxiaTheme.colors
-        return when (this) {
-            FRIENDLY -> palette.positiveText
-            ROMANTIC -> if (palette.isDark) LooksPlum else Color(0xFF6B3AA8)
-            HOSTILE -> palette.dangerText
-            BUSINESS -> palette.accentGold
-            MENTORING -> palette.warningText
-        }
-    }
-}
-
-private data class IntentActionItem(
-    val title: String,
-    val previewEffect: String,
-    val costLabel: String,
-    val enabled: Boolean = true,
-    val variant: WuxiaButtonVariant = WuxiaButtonVariant.Secondary,
-    val onClick: () -> Unit
-)
-
 /**
- * Compact NPC Detail inspector shared by the phone BottomSheet and tablet two-pane right panel.
- * Displays compact identity + meter, segmented intent tabs (Friendly / Romantic / Hostile /
- * Business / Mentoring), and collapsible bio/memories.
+ * Full-page interactive pan/zoom Family Tree with generational bloodline ancestors,
+ * current generation relatives, descendants, and golden heirloom markers.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable

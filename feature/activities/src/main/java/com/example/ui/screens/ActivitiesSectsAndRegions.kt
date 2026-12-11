@@ -151,29 +151,7 @@ import com.example.ui.theme.WuxiaTheme
 import com.example.ui.theme.formatNumber
 import java.util.Locale
 
-private sealed interface InspectedItem {
-    data class Activity(val info: ActivityInfo) : InspectedItem
-    data class Region(val info: RegionInfo) : InspectedItem
-    data class Sect(val info: SectInfo) : InspectedItem
-    data class Technique(val info: TechniqueInfo) : InspectedItem
-}
-
-private enum class ActivitiesChipSelection {
-    ALL_ACTIVITIES,
-    REGIONS_EXPLORATION,
-    ALCHEMY,
-    AUCTION_FORGE,
-    TOURNAMENTS,
-    MANUALS,
-    INJURIES_WORLD
-}
-
-private enum class ActivitiesQuickModal {
-    CRIME,
-    SECTS,
-    OPPORTUNITIES_REALMS
-}
-
+@Composable
 internal fun SectsCardList(
     character: Character,
     sects: List<SectInfo>,
