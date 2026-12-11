@@ -32,13 +32,11 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.filled.AutoStories
 import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.MoreHoriz
 import androidx.compose.material.icons.filled.SelfImprovement
-import androidx.compose.material.icons.outlined.AccountCircle
 import androidx.compose.material.icons.outlined.AutoStories
 import androidx.compose.material.icons.outlined.Explore
 import androidx.compose.material.icons.outlined.Groups
@@ -92,7 +90,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import com.example.R
+import com.wuxialife.wushi.core.designsystem.R
 import com.example.data.model.AppLanguage
 import com.example.ui.GameViewModel
 import com.example.ui.animation.WuxiaMotion
@@ -109,6 +107,7 @@ import com.example.ui.audio.LocalViolenceIntensity
 import com.example.ui.audio.LocalWuxiaAudioEngine
 import com.example.ui.audio.rememberWuxiaAudioEngine
 import com.example.ui.audio.rememberWuxiaFeedback
+import com.example.data.story.StoryCatalog
 import com.example.ui.components.BreakthroughResultDialog
 import com.example.ui.components.CombatDialog
 import com.example.ui.components.ContextualHintCard
@@ -116,14 +115,12 @@ import com.example.ui.components.DeathAndLegacyDialog
 import com.example.ui.components.ErrorState
 import com.example.ui.components.EventDialog
 import com.example.ui.components.EventResultDialog
-import com.example.ui.components.FullCharacterStatsSheet
+import com.example.ui.components.FullScreenStoryView
 import com.example.ui.components.LoadingState
 import com.example.ui.components.MechanicTipSpec
 import com.example.ui.components.OnboardingCoachMarksOverlay
 import com.example.ui.components.SlimCharacterTopBar
 import com.example.ui.components.WuxiaMoreOverflowSheet
-import com.example.ui.components.WuxiaToastStack
-import com.example.ui.components.rememberWuxiaToastController
 import com.example.ui.components.wuxiaBackdropBlur
 import com.example.ui.components.wuxiaDesaturate
 import com.example.ui.screens.ActivitiesScreen
@@ -145,11 +142,6 @@ import com.example.ui.theme.auraColor
 import kotlinx.coroutines.delay
 import java.util.Locale
 
-const val ROUTE_LIFE = "life"
-const val ROUTE_ACTIVITIES = "activities"
-const val ROUTE_PEOPLE = "people"
-const val ROUTE_CULTIVATION = "cultivation"
-const val ROUTE_PROFILE = "profile"
 
 private enum class AppShellMode {
     MAIN_MENU,
@@ -174,12 +166,7 @@ internal val PRIMARY_NAV_TABS = listOf(
     NavTab(ROUTE_CULTIVATION, R.string.tab_cultivation, Icons.Filled.SelfImprovement, Icons.Outlined.SelfImprovement)
 )
 
-private val RAIL_NAV_TABS = PRIMARY_NAV_TABS + NavTab(
-    ROUTE_PROFILE,
-    R.string.tab_profile,
-    Icons.Filled.AccountCircle,
-    Icons.Outlined.AccountCircle
-)
+private val RAIL_NAV_TABS = PRIMARY_NAV_TABS
 
 @Composable
 fun WuxiaApp(viewModel: GameViewModel) {
@@ -283,10 +270,6 @@ fun WuxiaApp(viewModel: GameViewModel) {
 
             val palette = WuxiaTheme.colors
             val feedback = rememberWuxiaFeedback()
-            val toastController = rememberWuxiaToastController(
-                state = state,
-                onClearBanner = viewModel::clearBanner
-            )
             val realmAura = activeChar?.cultivation?.realm?.auraColor()
 
             val effectiveLastEpitaph = remember(prefs.lastEpitaph, state.savedCharactersMap, prefs.language) {
@@ -341,8 +324,22 @@ fun WuxiaApp(viewModel: GameViewModel) {
                         CharacterCreationScreen(
                             regions = state.regions,
                             canDismiss = activeChar != null || returnShellMode == AppShellMode.MAIN_MENU || returnShellMode == AppShellMode.SAVE_SLOTS,
-                            onStartNewLife = { name, gender, region, traits, seed, wealthBonus, omenTriple ->
-                                viewModel.startNewLife(name, gender, region, traits, seed, wealthBonus, omenTriple)
+                            onStartNewLife = { name, gender, region, traits, seed, wealthBonus, omenTriple, background, spiritualRoot, birthBundle, rerollsUsed, rerollsRemaining, birthOmenId ->
+                                viewModel.startNewLife(
+                                    name = name,
+                                    gender = gender,
+                                    region = region,
+                                    traits = traits,
+                                    customSeed = seed,
+                                    startingWealthBonus = wealthBonus,
+                                    birthOmenSummary = omenTriple,
+                                    background = background,
+                                    spiritualRoot = spiritualRoot,
+                                    birthBundle = birthBundle,
+                                    rerollsUsed = rerollsUsed,
+                                    rerollsRemaining = rerollsRemaining,
+                                    birthOmenId = birthOmenId
+                                )
                                 shellMode = AppShellMode.IN_GAME
                             },
                             onDismiss = {
@@ -351,6 +348,9 @@ fun WuxiaApp(viewModel: GameViewModel) {
                                     AppShellMode.IN_GAME
                                 } else AppShellMode.MAIN_MENU
                             },
+                            legacyPoints = prefs.legacyPoints,
+                            reincarnationUpgrades = prefs.reincarnationUpgrades,
+                            onPurchaseUpgrade = viewModel::purchaseReincarnationUpgrade,
                             isLoading = false,
                             errorMessage = state.contentError,
                             onRetry = retryAction,
@@ -454,11 +454,18 @@ fun WuxiaApp(viewModel: GameViewModel) {
                             val currentDestination = navBackStackEntry?.destination
                             val currentRoute = currentDestination?.route ?: ROUTE_LIFE
                             val canBreakthrough = viewModel.engine.cultivationEngine.canAttemptBreakthrough(activeChar)
+                            val totalPower = remember(activeChar, state.techniques, state.cultivationManuals) {
+                                viewModel.engine.calculateTotalPower(activeChar, state.techniques, state.cultivationManuals)
+                            }
                             val showStandaloneBreakthroughModal = state.activeBreakthroughResult != null &&
                                 !(isRitualChamberOpen && currentRoute == ROUTE_CULTIVATION)
 
+                            val activeStoryNode = remember(activeChar.isAlive, activeChar.expansion.activeStoryNodeId) {
+                                if (activeChar.isAlive) StoryCatalog.nodeById(activeChar.expansion.activeStoryNodeId) else null
+                            }
                             val hasModalOpen = !showStyleGuide && (
                                 !activeChar.isAlive ||
+                                    activeStoryNode != null ||
                                     state.activeCombatSession != null ||
                                     state.activeEventResult != null ||
                                     state.activeEventQueue.isNotEmpty() ||
@@ -481,7 +488,6 @@ fun WuxiaApp(viewModel: GameViewModel) {
                                 else pickContextualTip(currentRoute, canBreakthrough, prefs.seenHints)
                             }
 
-                            var showFullStatsSheet by rememberSaveable { mutableStateOf(false) }
                             var showMoreSheet by rememberSaveable { mutableStateOf(false) }
                             var topBarVisible by rememberSaveable(currentRoute) { mutableStateOf(true) }
                             val topBarNestedScroll = remember {
@@ -530,7 +536,13 @@ fun WuxiaApp(viewModel: GameViewModel) {
                                                 SlimCharacterTopBar(
                                                     character = activeChar,
                                                     canBreakthrough = canBreakthrough,
-                                                    onTapExpand = { showFullStatsSheet = true }
+                                                    onTapExpand = {
+                                                        if (currentRoute == ROUTE_PROFILE) {
+                                                            navController.popBackStack()
+                                                        } else {
+                                                            navigateToRoute(ROUTE_PROFILE)
+                                                        }
+                                                    }
                                                 )
                                             }
                                         }
@@ -540,7 +552,7 @@ fun WuxiaApp(viewModel: GameViewModel) {
                                             WuxiaSlimBottomBar(
                                                 tabs = PRIMARY_NAV_TABS,
                                                 currentRoute = currentRoute,
-                                                isMoreSelected = showMoreSheet || currentRoute == ROUTE_PROFILE,
+                                                isMoreSelected = showMoreSheet,
                                                 language = prefs.language,
                                                 onSelectTab = { route ->
                                                     feedback.pageTurn()
@@ -685,6 +697,23 @@ fun WuxiaApp(viewModel: GameViewModel) {
                                                         onTravelRegion = viewModel::travelToRegion,
                                                         onJoinSect = viewModel::joinSect,
                                                         onLearnTechnique = viewModel::learnTechnique,
+                                                        onClaimOpportunity = viewModel::claimTimedOpportunity,
+                                                        onEnterSecretRealm = viewModel::enterSecretRealm,
+                                                        onTreatInjury = viewModel::treatLongTermInjury,
+                                                        onExploreZone = viewModel::exploreCultivationZone,
+                                                        onEnterTournament = viewModel::enterTournament,
+                                                        onBuyBlackMarketOffer = viewModel::buyBlackMarketOffer,
+                                                        onAcceptUnderworldContract = viewModel::acceptUnderworldContract,
+                                                        onBribeWatchBounty = viewModel::bribeWatchBounty,
+                                                        onBrewPill = viewModel::brewPill,
+                                                        onConsumePill = viewModel::consumePill,
+                                                        onPlaceAuctionBid = viewModel::placeAuctionBid,
+                                                        onTemperEquipment = viewModel::temperEquipment,
+                                                        onBindWeaponToRoot = viewModel::bindWeaponToRoot,
+                                                        onBuyEquipment = viewModel::buyEquipment,
+                                                        onCraftSpecialRoot = viewModel::craftSpecialRoot,
+                                                        bannerMessage = state.bannerMessage,
+                                                        onDismissBanner = viewModel::clearBanner,
                                                         isLoading = false,
                                                         errorMessage = state.contentError,
                                                         onRetry = retryAction
@@ -699,6 +728,10 @@ fun WuxiaApp(viewModel: GameViewModel) {
                                                         onHaveChild = viewModel::tryHaveChild,
                                                         onSendChildToSect = viewModel::sendChildToSect,
                                                         onSparDuel = viewModel::startSparDuel,
+                                                        onRecruitDisciple = viewModel::recruitDisciple,
+                                                        onTrainDisciple = viewModel::trainDisciple,
+                                                        onInteractRival = viewModel::interactWithRival,
+                                                        onDuelRival = viewModel::duelRival,
                                                         isLoading = false,
                                                         errorMessage = state.contentError,
                                                         onRetry = retryAction
@@ -715,12 +748,31 @@ fun WuxiaApp(viewModel: GameViewModel) {
                                                         onTreatDeviation = viewModel::treatQiDeviation,
                                                         onLearnTechnique = viewModel::learnTechnique,
                                                         onRitualOpenChange = { isRitualChamberOpen = it },
+                                                        onOpenDantian = viewModel::openDantian,
+                                                        onCultivateDantian = viewModel::cultivateDantian,
+                                                        onPurifyDantian = viewModel::purifyDantian,
+                                                        onExploreZone = viewModel::exploreCultivationZone,
+                                                        onTrainSoul = viewModel::trainSoul,
+                                                        onSplitSoulFragment = viewModel::splitSoulFragment,
+                                                        onRecallSoulFragment = viewModel::recallSoulFragment,
+                                                        onSetSoulDomain = viewModel::setSoulDomain,
+                                                        onArchiveSoulMemory = viewModel::archiveSoulMemory,
+                                                        onAdvanceMeridian = viewModel::advanceMeridianStage,
+                                                        onCraftSpecialRoot = viewModel::craftSpecialRoot,
+                                                        allManuals = state.cultivationManuals,
+                                                        totalPower = totalPower,
+                                                        onLearnManual = viewModel::learnCultivationManual,
+                                                        onEquipManual = viewModel::equipCultivationManual,
+                                                        onPracticeMethod = viewModel::practiceCultivationMethod,
+                                                        onTemperBody = viewModel::temperBody,
+                                                        onOpenBodyGate = viewModel::openBodyGate,
                                                         isLoading = false,
                                                         errorMessage = state.contentError,
                                                         onRetry = retryAction
                                                     )
                                                 }
                                                 composable(ROUTE_PROFILE) {
+                                                    val sect = state.sects.find { it.id == activeChar.sectId }
                                                     ProfileScreen(
                                                         character = activeChar,
                                                         gossipList = state.gossipList,
@@ -728,7 +780,11 @@ fun WuxiaApp(viewModel: GameViewModel) {
                                                         savedCharacters = state.savedCharactersMap.values,
                                                         onCounterGossipPublic = viewModel::counterGossipPublic,
                                                         onCounterGossipBribe = viewModel::counterGossipBribe,
+                                                        sect = sect,
                                                         onBack = { navController.popBackStack() },
+                                                        totalPower = totalPower,
+                                                        legacyPoints = prefs.legacyPoints,
+                                                        onEndLifeAndClaimLegacy = viewModel::claimLegacyAndEndLife,
                                                         isLoading = false,
                                                         errorMessage = state.contentError,
                                                         onRetry = retryAction
@@ -739,24 +795,9 @@ fun WuxiaApp(viewModel: GameViewModel) {
                                     }
                                 }
 
-                                if (showFullStatsSheet) {
-                                    val sect = state.sects.find { it.id == activeChar.sectId }
-                                    FullCharacterStatsSheet(
-                                        character = activeChar,
-                                        sect = sect,
-                                        canBreakthrough = canBreakthrough,
-                                        breakthroughBlocker = viewModel.engine.cultivationEngine.breakthroughBlocker(activeChar),
-                                        onBreakthroughClick = viewModel::attemptBreakthrough,
-                                        onTreatDeviationClick = viewModel::treatQiDeviation,
-                                        onNavigateTab = navigateToRoute,
-                                        onDismiss = { showFullStatsSheet = false }
-                                    )
-                                }
-
                                 if (showMoreSheet) {
                                     WuxiaMoreOverflowSheet(
                                         language = prefs.language,
-                                        onOpenProfile = { navigateToRoute(ROUTE_PROFILE) },
                                         onOpenSaveSlots = {
                                             returnShellMode = AppShellMode.IN_GAME
                                             shellMode = AppShellMode.SAVE_SLOTS
@@ -772,24 +813,6 @@ fun WuxiaApp(viewModel: GameViewModel) {
                                     )
                                 }
 
-                                // Top-Anchored Notification Stack
-                                if (!showStyleGuide && toastController.items.isNotEmpty()) {
-                                    WuxiaToastStack(
-                                        toasts = toastController.items,
-                                        onDismiss = toastController::dismiss,
-                                        onTap = { toast ->
-                                            navController.navigate(toast.targetRoute) {
-                                                popUpTo(navController.graph.findStartDestination().id) { saveState = true }
-                                                launchSingleTop = true
-                                                restoreState = true
-                                            }
-                                        },
-                                        modifier = Modifier
-                                            .align(Alignment.TopCenter)
-                                            .windowInsetsPadding(WindowInsets.statusBars)
-                                    )
-                                }
-
                                 // 5-Step Interactive Onboarding Coach Marks (First life or replayed)
                                 if (!showStyleGuide && !prefs.onboardingCompleted && !hasModalOpen) {
                                     OnboardingCoachMarksOverlay(
@@ -797,7 +820,7 @@ fun WuxiaApp(viewModel: GameViewModel) {
                                     )
                                 }
 
-                                // Active Gameplay Dialogs
+                                // Active Gameplay Dialogs & Full-Screen Background Story View
                                 if (!showStyleGuide) {
                                     if (!activeChar.isAlive) {
                                         DeathAndLegacyDialog(
@@ -807,7 +830,15 @@ fun WuxiaApp(viewModel: GameViewModel) {
                                             onStartNewLife = {
                                                 returnShellMode = AppShellMode.MAIN_MENU
                                                 viewModel.openNewLifeCreator()
-                                            }
+                                            },
+                                            vesselCandidates = viewModel.getReincarnationVessels(),
+                                            reincarnationResult = state.lastReincarnationResult,
+                                            onAttemptRebirth = viewModel::attemptReincarnationRebirth,
+                                            onAttemptVessel = viewModel::attemptVesselReincarnation,
+                                            onClearReincarnationResult = viewModel::clearReincarnationResult,
+                                            legacyPoints = prefs.legacyPoints,
+                                            reincarnationUpgrades = prefs.reincarnationUpgrades,
+                                            onPurchaseUpgrade = viewModel::purchaseReincarnationUpgrade
                                         )
                                     } else if (state.activeCombatSession != null) {
                                         CombatDialog(
@@ -818,7 +849,15 @@ fun WuxiaApp(viewModel: GameViewModel) {
                                             onFlee = viewModel::combatFlee,
                                             onNegotiate = viewModel::combatNegotiate,
                                             onBribe = viewModel::combatBribe,
-                                            onClose = viewModel::closeCombatDialog
+                                            onClose = viewModel::closeCombatDialog,
+                                            totalPower = totalPower
+                                        )
+                                    } else if (activeStoryNode != null) {
+                                        FullScreenStoryView(
+                                            character = activeChar,
+                                            node = activeStoryNode,
+                                            onSelectChoice = viewModel::resolveStoryChoice,
+                                            modifier = Modifier.windowInsetsPadding(WindowInsets.safeDrawing)
                                         )
                                     } else if (state.activeEventResult != null) {
                                         EventResultDialog(
@@ -932,9 +971,9 @@ internal fun WuxiaSlimBottomBar(
     }
 
     Surface(
-        color = palette.surface,
-        shadowElevation = 0.dp,
-        tonalElevation = 0.dp,
+        color = palette.surface.copy(alpha = 0.98f),
+        shadowElevation = 4.dp,
+        tonalElevation = 1.dp,
         modifier = Modifier.fillMaxWidth()
     ) {
         Column(
@@ -942,12 +981,14 @@ internal fun WuxiaSlimBottomBar(
                 .fillMaxWidth()
                 .windowInsetsPadding(WindowInsets.navigationBars)
         ) {
-            HorizontalDivider(thickness = 0.5.dp, color = palette.hairline)
+            HorizontalDivider(thickness = 0.8.dp, color = palette.accentGold.copy(alpha = 0.35f))
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(63.dp)
+                    .height(62.dp)
+                    .padding(horizontal = 6.dp)
                     .testTag("wuxia_bottom_bar"),
+                horizontalArrangement = Arrangement.spacedBy(2.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 tabs.forEach { tab ->
@@ -991,8 +1032,8 @@ private fun SlimBottomNavItem(
     val fontScale = LocalDensity.current.fontScale
     val interactionSource = remember { MutableInteractionSource() }
     val tint = if (selected) palette.accentGold else palette.textTertiary
-    val iconSize = if (selected && fontScale > 1.5f) 18.dp else if (selected) 21.dp else 23.dp
-    val labelSize = if (fontScale > 1.5f) 9.sp else 11.sp
+    val iconSize = if (selected && fontScale > 1.5f) 17.dp else if (selected) 20.dp else 20.dp
+    val labelSize = if (fontScale > 1.5f) 8.5.sp else 10.sp
 
     Column(
         modifier = modifier
@@ -1008,15 +1049,22 @@ private fun SlimBottomNavItem(
                 this.selected = selected
                 contentDescription = label
             }
-            .padding(horizontal = 4.dp, vertical = 4.dp),
+            .padding(horizontal = 2.dp, vertical = 3.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
+        verticalArrangement = Arrangement.SpaceBetween
     ) {
         Box(
             modifier = Modifier
+                .fillMaxWidth(0.55f)
+                .height(2.dp)
                 .clip(RoundedCornerShape(999.dp))
-                .background(if (selected) CinnabarPrimary else Color.Transparent)
-                .padding(horizontal = 12.dp, vertical = 4.dp),
+                .background(if (selected) palette.accentGold else Color.Transparent)
+        )
+        Box(
+            modifier = Modifier
+                .clip(RoundedCornerShape(10.dp))
+                .background(if (selected) CinnabarPrimary.copy(alpha = 0.85f) else Color.Transparent)
+                .padding(horizontal = 12.dp, vertical = 3.dp),
             contentAlignment = Alignment.Center
         ) {
             Icon(
@@ -1026,18 +1074,16 @@ private fun SlimBottomNavItem(
                 modifier = Modifier.size(iconSize)
             )
         }
-        if (selected) {
-            Text(
-                text = label,
-                fontSize = labelSize,
-                lineHeight = labelSize,
-                fontWeight = FontWeight.SemiBold,
-                color = palette.accentGold,
-                maxLines = 1,
-                softWrap = false,
-                overflow = TextOverflow.Ellipsis
-            )
-        }
+        Text(
+            text = label,
+            fontSize = labelSize,
+            lineHeight = labelSize,
+            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+            color = if (selected) palette.accentGold else palette.textSecondary,
+            maxLines = 1,
+            softWrap = false,
+            overflow = TextOverflow.Ellipsis
+        )
     }
 }
 

@@ -1,6 +1,8 @@
 {
-  "name": "WuxiaLife",
-  "description": "محاكي حياة نصي في عالم فنون القتال الصينية والزراعة الروحية (Wuxia Life Simulator)",
+  "name": "Remix Remix wushi",
+  "description": "Imported from GitHub",
   "requestFramePermissions": [],
-  "majorCapabilities": []
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

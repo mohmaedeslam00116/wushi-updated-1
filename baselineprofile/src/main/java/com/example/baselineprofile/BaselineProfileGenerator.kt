@@ -21,7 +21,7 @@ class BaselineProfileGenerator {
     @Test
     fun generate() {
         rule.collect(
-            packageName = "com.wuxialife.wushi",
+            packageName = "com.aistudio.wuxialife.kxmpzq",
             includeInStartupProfile = true
         ) {
             pressHome()

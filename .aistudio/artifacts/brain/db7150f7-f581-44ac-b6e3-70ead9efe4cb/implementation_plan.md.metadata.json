@@ -1,0 +1,6 @@
+{
+  "summary":  "UI-only layout restructuring plan for WuxiaLife: slim scroll-aware 56dp top bar with tap-to-expand stats sheet, 64dp bottom bar with More overflow, progressive disclosure across Activities/People/Life, split full-screen Event layout, and edge-to-edge responsive testing so every screen gives >=55% vertical height to main content on 360x640dp phones.",
+  "updatedAt":  "2026-11-27T18:22:53.235473989Z",
+  "requestFeedback":  true,
+  "userFacing":  true
+}

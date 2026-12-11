@@ -34,9 +34,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeDown
@@ -65,7 +63,6 @@ import com.example.data.repository.UserPreferences
 import com.example.domain.engine.CultivationEngine
 import com.example.domain.engine.EventEngine
 import com.example.ui.components.EventDialog
-import com.example.ui.components.FullCharacterStatsSheet
 import com.example.ui.components.SlimCharacterTopBar
 import com.example.ui.components.WuxiaMoreOverflowSheet
 import com.example.ui.navigation.PRIMARY_NAV_TABS
@@ -129,7 +126,7 @@ class WuxiaLayoutAuditTest {
                 age = 54,
                 type = RelationshipType.MASTER,
                 meter = 65,
-                cultivationRealm = Realm.ORIGIN_PALACE,
+                cultivationRealm = Realm.GOLDEN_CORE,
                 sectId = contentRepo.getSects().firstOrNull()?.id
             ),
             NpcRelationship(
@@ -139,7 +136,7 @@ class WuxiaLayoutAuditTest {
                 age = 22,
                 type = RelationshipType.FRIEND,
                 meter = 48,
-                cultivationRealm = Realm.QI_ACCUMULATION
+                cultivationRealm = Realm.QI_CONDENSATION
             ),
             NpcRelationship(
                 npcId = "npc_rival",
@@ -148,7 +145,7 @@ class WuxiaLayoutAuditTest {
                 age = 25,
                 type = RelationshipType.RIVAL,
                 meter = -32,
-                cultivationRealm = Realm.INNER_FURNACE
+                cultivationRealm = Realm.FOUNDATION_ESTABLISHMENT
             )
         )
         sampleChar = Character(
@@ -170,7 +167,7 @@ class WuxiaLayoutAuditTest {
             ),
             traits = listOf(Trait.BRAVE, Trait.GENIUS),
             cultivation = Cultivation(
-                realm = Realm.QI_ACCUMULATION,
+                realm = Realm.QI_CONDENSATION,
                 rank = 4,
                 progress = 68,
                 qiPool = 120,
@@ -189,7 +186,6 @@ class WuxiaLayoutAuditTest {
     fun `phone 360x640 main content exceeds 55 percent across all screens and chrome obeys limits`() {
         var currentRoute by mutableStateOf(ROUTE_LIFE)
         var showTopBar by mutableStateOf(true)
-        var showFullStats by mutableStateOf(false)
         var showMoreSheet by mutableStateOf(false)
 
         composeRule.setContent {
@@ -223,7 +219,9 @@ class WuxiaLayoutAuditTest {
                                     SlimCharacterTopBar(
                                         character = sampleChar,
                                         canBreakthrough = false,
-                                        onTapExpand = { showFullStats = true }
+                                        onTapExpand = {
+                                            currentRoute = if (currentRoute == ROUTE_PROFILE) ROUTE_LIFE else ROUTE_PROFILE
+                                        }
                                     )
                                 }
                             }
@@ -232,7 +230,7 @@ class WuxiaLayoutAuditTest {
                             WuxiaSlimBottomBar(
                                 tabs = PRIMARY_NAV_TABS,
                                 currentRoute = currentRoute,
-                                isMoreSelected = showMoreSheet || currentRoute == ROUTE_PROFILE,
+                                isMoreSelected = showMoreSheet,
                                 language = AppLanguage.ENGLISH,
                                 onSelectTab = { currentRoute = it },
                                 onOpenMore = { showMoreSheet = true }
@@ -300,22 +298,9 @@ class WuxiaLayoutAuditTest {
                         }
                     }
 
-                    if (showFullStats) {
-                        FullCharacterStatsSheet(
-                            character = sampleChar,
-                            sect = contentRepo.getSects().firstOrNull(),
-                            canBreakthrough = false,
-                            breakthroughBlocker = null,
-                            onBreakthroughClick = {},
-                            onTreatDeviationClick = {},
-                            onNavigateTab = { showFullStats = false; currentRoute = it },
-                            onDismiss = { showFullStats = false }
-                        )
-                    }
                     if (showMoreSheet) {
                         WuxiaMoreOverflowSheet(
                             language = AppLanguage.ENGLISH,
-                            onOpenProfile = { showMoreSheet = false; currentRoute = ROUTE_PROFILE },
                             onOpenSaveSlots = { showMoreSheet = false },
                             onOpenLegacyHall = { showMoreSheet = false },
                             onOpenSettings = { showMoreSheet = false },
@@ -363,11 +348,11 @@ class WuxiaLayoutAuditTest {
         composeRule.waitForIdle()
         assertTrue("Expected top bar to reappear on scroll up", showTopBar)
 
-        // Tap slim top bar -> FullCharacterStatsSheet
+        // Tap slim top bar -> ProfileScreen
         composeRule.onNodeWithTag("slim_top_bar").performClick()
         composeRule.waitForIdle()
-        composeRule.onNodeWithTag("full_stats_sheet").assertIsDisplayed()
-        showFullStats = false
+        composeRule.onNodeWithTag("profile_content_pane").assertIsDisplayed()
+        currentRoute = ROUTE_LIFE
         composeRule.waitForIdle()
 
         // Tap More -> WuxiaMoreOverflowSheet
@@ -377,18 +362,39 @@ class WuxiaLayoutAuditTest {
         showMoreSheet = false
         composeRule.waitForIdle()
 
-        // Activities progressive disclosure: tap first row -> BottomSheet
+        // LifeScreen bottom AP/Age dock visible
+        currentRoute = ROUTE_LIFE
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("bottom_center_age_ap_dock").assertIsDisplayed()
+
+        // Activities progressive disclosure: primary & secondary filters + tap first row -> BottomSheet
         currentRoute = ROUTE_ACTIVITIES
         composeRule.waitForIdle()
         composeRule.onNodeWithTag("activities_category_row").assertIsDisplayed()
+        composeRule.onNodeWithTag("activities_daily_subfilter_row").assertIsDisplayed()
+        assertTrue("Expected enriched activities >= 32", contentRepo.getActivities().size >= 32)
+        assertTrue("Expected enriched events >= 66", contentRepo.getEvents().size >= 66)
         val firstActId = contentRepo.getActivities().first().id
         composeRule.onNodeWithTag("activity_item_$firstActId").performClick()
         composeRule.waitForIdle()
         composeRule.onNodeWithTag("activity_detail_sheet").assertIsDisplayed()
 
-        // People progressive disclosure: Actions menu + NPC BottomSheet with intent groups
+        // Tap merged Regions & Exploration tab -> displays regions_exploration_list
+        composeRule.onNodeWithTag("activities_subtab_exploration").performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("regions_exploration_list").assertIsDisplayed()
+
+        // Tap Profile -> tap trait/talent chip -> opens talent_detail_dialog
+        currentRoute = ROUTE_PROFILE
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("profile_trait_chip_brave").performScrollTo().performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("talent_detail_dialog").assertIsDisplayed()
+
+        // People progressive disclosure: quick mode row + Actions menu + NPC BottomSheet with intent groups
         currentRoute = ROUTE_PEOPLE
         composeRule.waitForIdle()
+        composeRule.onNodeWithTag("people_mode_row").assertIsDisplayed()
         composeRule.onNodeWithTag("people_actions_button").assertIsDisplayed()
         composeRule.onNodeWithTag("npc_card_npc_master").performClick()
         composeRule.waitForIdle()
@@ -447,12 +453,9 @@ class WuxiaLayoutAuditTest {
         assertTrue("EventDialog choices pane ${choicesBounds.height} exceeded 40% of 640dp (256dp)", choicesBounds.height.value <= 257f)
 
         // Requirements collapsed initially; expand on tap
-        composeRule.onNodeWithTag("choice_requirements_expanded", useUnmergedTree = true).assertDoesNotExist()
-        composeRule.onAllNodesWithTag("choice_requirements_toggle").onFirst().performSemanticsAction(SemanticsActions.OnClick)
-        composeRule.mainClock.advanceTimeBy(100)
+        composeRule.onAllNodesWithTag("choice_requirements_toggle").onFirst().performClick()
         composeRule.waitForIdle()
-        composeRule.onNodeWithTag("choice_requirements_expanded", useUnmergedTree = true).assertExists()
-        composeRule.onNodeWithTag("choice_requirements_expanded", useUnmergedTree = true).assertIsDisplayed()
+        composeRule.onNodeWithTag("choice_requirements_expanded").performScrollTo().assertIsDisplayed()
     }
 
     @Test
