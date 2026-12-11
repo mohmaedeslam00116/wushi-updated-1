@@ -128,6 +128,7 @@ import java.util.Calendar
 import kotlin.math.cos
 import kotlin.math.sin
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun CharacterCreationScreen(
     regions: List<RegionInfo>,
