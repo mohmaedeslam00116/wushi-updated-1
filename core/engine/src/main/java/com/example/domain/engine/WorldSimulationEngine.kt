@@ -1061,8 +1061,8 @@ class WorldSimulationEngine(
         val updatedOffers = world.blackMarketOffers.toMutableList()
         updatedOffers[idx] = offer.copy(purchased = true)
         val resources = spentAp.expansion.specialResources.toMutableMap()
-        if (offer.rewardResourceId != null) {
-            resources[offer.rewardResourceId] = (resources[offer.rewardResourceId] ?: 0) + 1
+        offer.rewardResourceId?.let { resId ->
+            resources[resId] = (resources[resId] ?: 0) + 1
         }
         var nextChar = spentAp.copy(
             stats = spentAp.stats.copy(
@@ -1078,8 +1078,8 @@ class WorldSimulationEngine(
                 worldState = world.copy(blackMarketOffers = updatedOffers)
             )
         )
-        if (offer.rewardFragmentManualId != null) {
-            nextChar = grantNextMissingFragment(nextChar, offer.rewardFragmentManualId)
+        offer.rewardFragmentManualId?.let { mId ->
+            nextChar = grantNextMissingFragment(nextChar, mId)
         }
         val log = LifeLogEntry(
             age = nextChar.currentAge,
@@ -1485,34 +1485,37 @@ class WorldSimulationEngine(
 
     private fun grantAuctionLotReward(character: Character, lot: AuctionLot, paidSilver: Long): Character {
         var updated = character
-        if (lot.rewardFragmentManualId != null) {
-            updated = grantNextMissingFragment(updated, lot.rewardFragmentManualId)
+        lot.rewardFragmentManualId?.let { mId ->
+            updated = grantNextMissingFragment(updated, mId)
         }
-        if (lot.rewardResourceId != null) {
+        lot.rewardResourceId?.let { resId ->
             val res = updated.expansion.specialResources.toMutableMap()
-            res[lot.rewardResourceId] = (res[lot.rewardResourceId] ?: 0) + 1
+            res[resId] = (res[resId] ?: 0) + 1
             updated = updated.copy(expansion = updated.expansion.copy(specialResources = res))
         }
-        if (lot.rewardWeaponNameEn != null && lot.rewardWeaponNameAr != null && lot.rewardWeaponQuality != null) {
+        val wNameEn = lot.rewardWeaponNameEn
+        val wNameAr = lot.rewardWeaponNameAr
+        val wQual = lot.rewardWeaponQuality
+        if (wNameEn != null && wNameAr != null && wQual != null) {
             val keepTemper = updated.equipment.weaponTemperLevel
             updated = updated.copy(
                 equipment = updated.equipment.copy(
-                    weaponNameEn = lot.rewardWeaponNameEn,
-                    weaponNameAr = lot.rewardWeaponNameAr,
-                    weaponNameZh = lot.rewardWeaponNameEn,
-                    weaponQuality = lot.rewardWeaponQuality,
+                    weaponNameEn = wNameEn,
+                    weaponNameAr = wNameAr,
+                    weaponNameZh = wNameEn,
+                    weaponQuality = wQual,
                     weaponElement = lot.rewardWeaponElement ?: updated.equipment.weaponElement,
                     weaponTemperLevel = keepTemper
                 )
             )
         }
-        if (lot.rewardPillId != null) {
+        lot.rewardPillId?.let { pillId ->
             val inv = updated.inventory.toMutableList()
-            val idx = inv.indexOfFirst { it.id == lot.rewardPillId }
+            val idx = inv.indexOfFirst { it.id == pillId }
             if (idx >= 0) inv[idx] = inv[idx].copy(quantity = inv[idx].quantity + 1)
             else inv.add(
                 InventoryItem(
-                    id = lot.rewardPillId,
+                    id = pillId,
                     nameEn = lot.titleEn,
                     nameAr = lot.titleAr,
                     nameZh = lot.titleEn,

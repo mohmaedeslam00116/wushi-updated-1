@@ -253,63 +253,63 @@ class StoryEngine(
         )
 
         // Check conditions before deducting AP (never deduct if refused/failed)
-        if (choice.minSmarts != null && character.stats.smarts < choice.minSmarts) {
+        choice.minSmarts?.let { req -> if (character.stats.smarts < req) {
             return StoryStepResult(
                 succeeded = false, character = character, nextNode = node,
-                messageAr = "يتطلب هذا الخيار ذكاءً/فطنة لا تقل عن ${choice.minSmarts} (الحالي ${character.stats.smarts}).",
-                messageEn = "Requires at least ${choice.minSmarts} Smarts (current ${character.stats.smarts})."
+                messageAr = "يتطلب هذا الخيار ذكاءً/فطنة لا تقل عن $req (الحالي ${character.stats.smarts}).",
+                messageEn = "Requires at least $req Smarts (current ${character.stats.smarts})."
             )
         }
-        if (choice.minHealth != null && character.stats.health < choice.minHealth) {
+        choice.minHealth?.let { req -> if (character.stats.health < req) {
             return StoryStepResult(
                 succeeded = false, character = character, nextNode = node,
-                messageAr = "يتطلب هذا الخيار جسداً/تحملاً لا يقل عن ${choice.minHealth} (الحالي ${character.stats.health}).",
-                messageEn = "Requires Body >= ${choice.minHealth} (current ${character.stats.health})."
+                messageAr = "يتطلب هذا الخيار جسداً/تحملاً لا يقل عن $req (الحالي ${character.stats.health}).",
+                messageEn = "Requires Body >= $req (current ${character.stats.health})."
             )
         }
-        if (choice.minComprehension != null && character.cultivation.comprehension < choice.minComprehension) {
+        choice.minComprehension?.let { req -> if (character.cultivation.comprehension < req) {
             return StoryStepResult(
                 succeeded = false, character = character, nextNode = node,
-                messageAr = "يتطلب هذا الخيار فهماً واستيعاباً لا يقل عن ${choice.minComprehension} (الحالي ${character.cultivation.comprehension}).",
-                messageEn = "Requires Comprehension >= ${choice.minComprehension} (current ${character.cultivation.comprehension})."
+                messageAr = "يتطلب هذا الخيار فهماً واستيعاباً لا يقل عن $req (الحالي ${character.cultivation.comprehension}).",
+                messageEn = "Requires Comprehension >= $req (current ${character.cultivation.comprehension})."
             )
         }
-        if (choice.minQi != null && character.stats.qi < choice.minQi) {
+        choice.minQi?.let { req -> if (character.stats.qi < req) {
             return StoryStepResult(
                 succeeded = false, character = character, nextNode = node,
-                messageAr = "يتطلب هذا الخيار تشي لا يقل عن ${choice.minQi} (الحالي ${character.stats.qi}).",
-                messageEn = "Requires at least ${choice.minQi} Qi."
+                messageAr = "يتطلب هذا الخيار تشي لا يقل عن $req (الحالي ${character.stats.qi}).",
+                messageEn = "Requires at least $req Qi."
             )
         }
-        if (choice.minSilver != null && character.stats.wealth < choice.minSilver) {
+        choice.minSilver?.let { req -> if (character.stats.wealth < req) {
             return StoryStepResult(
                 succeeded = false, character = character, nextNode = node,
-                messageAr = "تحتاج ${choice.minSilver} فضة لتنفيذ هذا القرار (تملك ${character.stats.wealth}).",
-                messageEn = "Requires ${choice.minSilver} silver."
+                messageAr = "تحتاج $req فضة لتنفيذ هذا القرار (تملك ${character.stats.wealth}).",
+                messageEn = "Requires $req silver."
             )
         }
-        if (choice.minReputation != null && character.stats.reputation < choice.minReputation) {
+        choice.minReputation?.let { req -> if (character.stats.reputation < req) {
             return StoryStepResult(
                 succeeded = false, character = character, nextNode = node,
-                messageAr = "يتطلب هذا المسار سمعة لا تقل عن ${choice.minReputation} (الحالية ${character.stats.reputation}).",
-                messageEn = "Requires Reputation >= ${choice.minReputation}."
+                messageAr = "يتطلب هذا المسار سمعة لا تقل عن $req (الحالية ${character.stats.reputation}).",
+                messageEn = "Requires Reputation >= $req."
             )
         }
-        if (choice.minRelationMeter != null && character.relationships.none { it.isAlive && it.meter >= choice.minRelationMeter }) {
+        choice.minRelationMeter?.let { req -> if (character.relationships.none { it.isAlive && it.meter >= req }) {
             return StoryStepResult(
                 succeeded = false, character = character, nextNode = node,
-                messageAr = "يتطلب علاقة متينة مع حليف أو قريب بمودة لا تقل عن ${choice.minRelationMeter}.",
-                messageEn = "Requires an alive relationship with meter >= ${choice.minRelationMeter}."
+                messageAr = "يتطلب علاقة متينة مع حليف أو قريب بمودة لا تقل عن $req.",
+                messageEn = "Requires an alive relationship with meter >= $req."
             )
         }
-        if (choice.requiredTalentId != null) {
-            val reqTalent = runCatching { InnateTalentId.valueOf(choice.requiredTalentId) }.getOrNull()
+        choice.requiredTalentId?.let { reqTalentId ->
+            val reqTalent = runCatching { InnateTalentId.valueOf(reqTalentId) }.getOrNull()
             val hasTalent = reqTalent != null && (
                 reqTalent in character.expansion.innateTalentIds ||
                     character.traits.any { it.name == reqTalent.name }
                 )
             if (!hasTalent) {
-                val talentName = reqTalent?.let { BirthAndPhysiqueCatalog.specFor(it).nameAr } ?: choice.requiredTalentId
+                val talentName = reqTalent?.let { BirthAndPhysiqueCatalog.specFor(it).nameAr } ?: reqTalentId
                 return StoryStepResult(
                     succeeded = false, character = character, nextNode = node,
                     messageAr = "يتطلب هذا الخيار موهبة «$talentName» — جرّب المسار البديل المتاح.",
@@ -317,8 +317,8 @@ class StoryEngine(
                 )
             }
         }
-        if (choice.requiredMeridianStage != null) {
-            val reqStage = runCatching { MeridianStage.valueOf(choice.requiredMeridianStage) }.getOrNull()
+        choice.requiredMeridianStage?.let { reqStageName ->
+            val reqStage = runCatching { MeridianStage.valueOf(reqStageName) }.getOrNull()
             if (reqStage != null && character.expansion.meridianProfile.stage.order < reqStage.order) {
                 return StoryStepResult(
                     succeeded = false, character = character, nextNode = node,
@@ -348,14 +348,14 @@ class StoryEngine(
                 messageEn = "Requires Special Physique '$physName'."
             )
         }
-        if (choice.requiredFateStar != null && character.expansion.fateStar?.name != choice.requiredFateStar) {
-            val starName = runCatching { FateStarId.valueOf(choice.requiredFateStar).nameAr }.getOrDefault(choice.requiredFateStar)
+        choice.requiredFateStar?.let { reqStar -> if (character.expansion.fateStar?.name != reqStar) {
+            val starName = runCatching { FateStarId.valueOf(reqStar).nameAr }.getOrDefault(reqStar)
             return StoryStepResult(
                 succeeded = false, character = character, nextNode = node,
                 messageAr = "يتطلب نجم المصير «$starName».",
                 messageEn = "Requires Fate Star '$starName'."
             )
-        }
+        } }
         if (choice.requiredResourceId != null && (character.expansion.specialResources[choice.requiredResourceId] ?: 0) <= 0) {
             val resName = BirthAndPhysiqueCatalog.resourcesById[choice.requiredResourceId]?.nameAr ?: choice.requiredResourceId
             return StoryStepResult(
@@ -397,9 +397,9 @@ class StoryEngine(
             lastEventSummaryEn = choice.outcomeSummaryEn,
             completedNodeIds = updatedCompletedIds,
             decisionsMade = (prevProg.decisionsMade + "${node.titleAr}: ${choice.textAr}").takeLast(20),
-            alliesGained = if (fx.addAllyName != null) (prevProg.alliesGained + fx.addAllyName).distinct() else prevProg.alliesGained,
-            enemiesGained = if (fx.addEnemyName != null) (prevProg.enemiesGained + fx.addEnemyName).distinct() else prevProg.enemiesGained,
-            debtsOwed = if (fx.addDebtName != null) (prevProg.debtsOwed + fx.addDebtName).distinct() else prevProg.debtsOwed,
+            alliesGained = fx.addAllyName?.let { (prevProg.alliesGained + it).distinct() } ?: prevProg.alliesGained,
+            enemiesGained = fx.addEnemyName?.let { (prevProg.enemiesGained + it).distinct() } ?: prevProg.enemiesGained,
+            debtsOwed = fx.addDebtName?.let { (prevProg.debtsOwed + it).distinct() } ?: prevProg.debtsOwed,
             outcomes = (prevProg.outcomes + choice.outcomeSummaryAr).takeLast(12),
             endingSummaryAr = if (isNowCompleted) choice.outcomeSummaryAr else prevProg.endingSummaryAr,
             endingSummaryEn = if (isNowCompleted) choice.outcomeSummaryEn else prevProg.endingSummaryEn
@@ -537,19 +537,21 @@ class StoryEngine(
 
         // Fragmented manual additions (Rule 7.1: NEVER learn full technique until all 4 parts collected!)
         val updatedManuals = exp.manualFragments.toMutableList()
-        if (fx.addFragmentManualId != null && fx.addFragmentPart != null) {
-            val idx = updatedManuals.indexOfFirst { it.manualId == fx.addFragmentManualId }
+        val fragManualId = fx.addFragmentManualId
+        val fragPart = fx.addFragmentPart
+        if (fragManualId != null && fragPart != null) {
+            val idx = updatedManuals.indexOfFirst { it.manualId == fragManualId }
             if (idx >= 0) {
                 val m = updatedManuals[idx]
-                val parts = m.collectedParts + fx.addFragmentPart
+                val parts = m.collectedParts + fragPart
                 updatedManuals[idx] = m.copy(
                     collectedParts = parts,
                     isCompleted = parts.size >= m.totalParts
                 )
             } else {
-                val tmpl = StoryCatalog.initialFragmentedManualTemplates[fx.addFragmentManualId]
+                val tmpl = StoryCatalog.initialFragmentedManualTemplates[fragManualId]
                 if (tmpl != null) {
-                    val parts = setOf(fx.addFragmentPart)
+                    val parts = setOf(fragPart)
                     updatedManuals.add(tmpl.copy(collectedParts = parts, isCompleted = parts.size >= tmpl.totalParts))
                 }
             }
@@ -576,8 +578,9 @@ class StoryEngine(
 
         // Zone progress
         val zones = exp.zoneProgress.toMutableList()
-        if (fx.zoneProgressId != null && fx.zoneProgressDelta != 0) {
-            val zId = runCatching { CultivationZoneId.valueOf(fx.zoneProgressId) }.getOrNull()
+        val zoneProgId = fx.zoneProgressId
+        if (zoneProgId != null && fx.zoneProgressDelta != 0) {
+            val zId = runCatching { CultivationZoneId.valueOf(zoneProgId) }.getOrNull()
             if (zId != null) {
                 val zIdx = zones.indexOfFirst { it.zoneId == zId }
                 if (zIdx >= 0 && zones[zIdx].unlocked) {
@@ -590,8 +593,10 @@ class StoryEngine(
 
         // Long-term injury
         val injuries = exp.injuries.toMutableList()
-        if (fx.addInjuryId != null && injuries.none { it.id == fx.addInjuryId }) {
-            injuries.add(buildInjuryById(fx.addInjuryId))
+        fx.addInjuryId?.let { injId ->
+            if (injuries.none { it.id == injId }) {
+                injuries.add(buildInjuryById(injId))
+            }
         }
 
         // Special resources & secret marks
@@ -606,12 +611,13 @@ class StoryEngine(
             val rem = (updatedResources[rId] ?: 0) - 1
             if (rem <= 0) updatedResources.remove(rId) else updatedResources[rId] = rem
         }
-        val updatedMarks = if (fx.addSecretMark != null && fx.addSecretMark !in exp.secretMarks) {
-            exp.secretMarks + fx.addSecretMark
-        } else exp.secretMarks
+        val updatedMarks = fx.addSecretMark?.let { mark ->
+            if (mark !in exp.secretMarks) exp.secretMarks + mark else exp.secretMarks
+        } ?: exp.secretMarks
 
-        val updatedTechniques = if (fx.unlockTechniqueId != null && next.techniques.none { it.techniqueId == fx.unlockTechniqueId }) {
-            next.techniques + LearnedTechnique(fx.unlockTechniqueId, 15)
+        val unlockTechId = fx.unlockTechniqueId
+        val updatedTechniques = if (unlockTechId != null && next.techniques.none { it.techniqueId == unlockTechId }) {
+            next.techniques + LearnedTechnique(unlockTechId, 15)
         } else next.techniques
 
         exp = exp.copy(
@@ -641,9 +647,11 @@ class StoryEngine(
         )
 
         // Post-birth Root Awakening (source-logged)
-        if (fx.awakenRootCategory != null && fx.awakenRootElement != null) {
-            val cat = runCatching { RootCategory.valueOf(fx.awakenRootCategory) }.getOrDefault(RootCategory.SINGLE)
-            val el = runCatching { RootElement.valueOf(fx.awakenRootElement) }.getOrDefault(RootElement.WOOD)
+        val rootCatName = fx.awakenRootCategory
+        val rootElName = fx.awakenRootElement
+        if (rootCatName != null && rootElName != null) {
+            val cat = runCatching { RootCategory.valueOf(rootCatName) }.getOrDefault(RootCategory.SINGLE)
+            val el = runCatching { RootElement.valueOf(rootElName) }.getOrDefault(RootElement.WOOD)
             next = birthDestinyEngine.awakenRootFromStory(
                 character = next,
                 category = cat,
@@ -699,8 +707,8 @@ class StoryEngine(
         }
 
         // Meridian Stage advancement via story
-        if (fx.advanceMeridianTo != null) {
-            val targetStage = runCatching { MeridianStage.valueOf(fx.advanceMeridianTo) }.getOrNull()
+        fx.advanceMeridianTo?.let { meridianTarget ->
+            val targetStage = runCatching { MeridianStage.valueOf(meridianTarget) }.getOrNull()
             if (targetStage != null && targetStage.order > next.expansion.meridianProfile.stage.order) {
                 next = next.copy(
                     cultivation = next.cultivation.copy(
@@ -725,10 +733,11 @@ class StoryEngine(
         // Secret Physique acquisition or evolution (max 1 active physique)
         val hasChainFlag = fx.markSubmissionChain ||
             next.consequenceFlags.any { it.id == "HD_TOOK_CHAIN" }
-        if (fx.grantPhysiqueId != null) {
+        val gPhysId = fx.grantPhysiqueId
+        if (gPhysId != null) {
             next = birthDestinyEngine.grantOrReplacePhysique(
                 character = next,
-                physiqueId = fx.grantPhysiqueId,
+                physiqueId = gPhysId,
                 sourceAr = node.titleAr,
                 sourceEn = node.titleEn,
                 hasSubmissionChain = hasChainFlag
@@ -741,15 +750,18 @@ class StoryEngine(
             )
         }
 
-        if (fx.addTitleId != null && fx.addTitleAr != null && fx.addTitleEn != null) {
+        val tId = fx.addTitleId
+        val tAr = fx.addTitleAr
+        val tEn = fx.addTitleEn
+        if (tId != null && tAr != null && tEn != null) {
             next = worldSimulationEngine.awardTitle(
-                next, fx.addTitleId, fx.addTitleAr, fx.addTitleEn,
+                next, tId, tAr, tEn,
                 reasonAr = node.titleAr, reasonEn = node.titleEn
             )
         }
-        if (fx.worldMemoryTag != null) {
+        fx.worldMemoryTag?.let { memTag ->
             next = worldSimulationEngine.addWorldMemory(
-                next, summaryAr = fx.worldMemoryTag, summaryEn = choice.outcomeSummaryEn, category = "SAVED_PERSON"
+                next, summaryAr = memTag, summaryEn = choice.outcomeSummaryEn, category = "SAVED_PERSON"
             )
         }
         return dantianAndSoulEngine.checkQiCondensationUnlock(next)

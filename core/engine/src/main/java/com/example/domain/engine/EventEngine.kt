@@ -52,15 +52,15 @@ class EventEngine(
     }
 
     fun matchesConditions(cond: EventConditions, c: Character): Boolean {
-        val activeFlagIds = c.flags + c.consequenceFlags.filter { it.expiresAt == null || c.currentAge <= it.expiresAt }.map { it.id }
-        if (cond.minQi != null && c.stats.qi < cond.minQi) return false
-        if (cond.maxQi != null && c.stats.qi > cond.maxQi) return false
-        if (cond.minHealth != null && c.stats.health < cond.minHealth) return false
-        if (cond.maxHealth != null && c.stats.health > cond.maxHealth) return false
-        if (cond.minSmarts != null && c.stats.smarts < cond.minSmarts) return false
-        if (cond.minReputation != null && c.stats.reputation < cond.minReputation) return false
-        if (cond.minKarma != null && c.stats.karma < cond.minKarma) return false
-        if (cond.maxKarma != null && c.stats.karma > cond.maxKarma) return false
+        val activeFlagIds = c.flags + c.consequenceFlags.filter { flag -> val exp = flag.expiresAt; exp == null || c.currentAge <= exp }.map { it.id }
+        cond.minQi?.let { if (c.stats.qi < it) return false }
+        cond.maxQi?.let { if (c.stats.qi > it) return false }
+        cond.minHealth?.let { if (c.stats.health < it) return false }
+        cond.maxHealth?.let { if (c.stats.health > it) return false }
+        cond.minSmarts?.let { if (c.stats.smarts < it) return false }
+        cond.minReputation?.let { if (c.stats.reputation < it) return false }
+        cond.minKarma?.let { if (c.stats.karma < it) return false }
+        cond.maxKarma?.let { if (c.stats.karma > it) return false }
         if (cond.requiredRegion != null && c.location.region.name != cond.requiredRegion) return false
         if (cond.requiredSect != null && c.sectId != cond.requiredSect) return false
         if (cond.requiredFlag != null && cond.requiredFlag !in activeFlagIds) return false
@@ -99,10 +99,10 @@ class EventEngine(
     }
 
     fun isChoiceAvailable(choice: EventChoice, character: Character): Boolean {
-        if (choice.minQi != null && character.stats.qi < choice.minQi) return false
-        if (choice.minSmarts != null && character.stats.smarts < choice.minSmarts) return false
-        if (choice.minHealth != null && character.stats.health < choice.minHealth) return false
-        if (choice.minWealth != null && character.stats.wealth < choice.minWealth) return false
+        choice.minQi?.let { if (character.stats.qi < it) return false }
+        choice.minSmarts?.let { if (character.stats.smarts < it) return false }
+        choice.minHealth?.let { if (character.stats.health < it) return false }
+        choice.minWealth?.let { if (character.stats.wealth < it) return false }
         return true
     }
 
@@ -179,13 +179,16 @@ class EventEngine(
         }
 
         val updatedTechniques = character.techniques.toMutableList()
-        if (cons.learnTechniqueId != null && updatedTechniques.none { it.techniqueId == cons.learnTechniqueId }) {
-            updatedTechniques.add(LearnedTechnique(cons.learnTechniqueId, proficiency = 15))
+        cons.learnTechniqueId?.let { techId ->
+            if (updatedTechniques.none { it.techniqueId == techId }) {
+                updatedTechniques.add(LearnedTechnique(techId, proficiency = 15))
+            }
         }
 
         val updatedRelationships = character.relationships.toMutableList()
-        if (cons.relationshipType != null && cons.relationshipDelta != 0) {
-            val relType = runCatching { RelationshipType.valueOf(cons.relationshipType) }
+        val relTypeName = cons.relationshipType
+        if (relTypeName != null && cons.relationshipDelta != 0) {
+            val relType = runCatching { RelationshipType.valueOf(relTypeName) }
                 .getOrDefault(RelationshipType.ACQUAINTANCE)
             val existingIdx = updatedRelationships.indexOfFirst { it.type == relType && it.isAlive }
             if (existingIdx >= 0) {

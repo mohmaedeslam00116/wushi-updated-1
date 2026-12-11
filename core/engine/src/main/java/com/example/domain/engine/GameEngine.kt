@@ -286,7 +286,7 @@ class GameEngine(
         val wasImprisoned = character.prisonYearsLeft > 0
         val nextPrisonYears = (character.prisonYearsLeft - 1).coerceAtLeast(0)
         val activeConsequenceFlags = character.consequenceFlags.filter {
-            it.expiresAt == null || nextAge <= it.expiresAt
+            val exp = it.expiresAt; exp == null || nextAge <= exp
         }
         val logs = mutableListOf<LifeLogEntry>()
 

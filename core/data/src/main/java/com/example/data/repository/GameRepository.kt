@@ -40,8 +40,6 @@ data class SaveBundle(
     val playtimeSeconds: Long = 0L
 )
 
-)
-
 class GameRepository(
     private val context: Context,
     private val characterDao: CharacterDao,
