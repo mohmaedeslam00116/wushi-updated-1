@@ -370,7 +370,12 @@ class AscensionSealEngine {
     ): AscensionSealWorldState {
         val hidden = state.participantRoster.filter { !it.isPlayer && !it.knownToPlayer }
         if (hidden.isEmpty()) return state
-        val picks = hidden.shuffled(java.util.Random(rng.nextLong())).take(count).map { it.id }.toSet()
+        val pool = hidden.toMutableList()
+        val picks = mutableSetOf<String>()
+        repeat(count.coerceAtMost(pool.size)) {
+            val pickIdx = rng.nextInt(0 until pool.size)
+            picks.add(pool.removeAt(pickIdx).id)
+        }
         val updated = state.participantRoster.map { p ->
             if (p.id in picks) p.copy(knownToPlayer = true, rumorOnly = rumorOnly) else p
         }
