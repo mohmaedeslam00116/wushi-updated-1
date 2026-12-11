@@ -7,7 +7,12 @@ import com.example.data.model.AscensionStatType
 import com.example.data.model.Gender
 import com.example.data.model.ParticipantStatus
 import com.example.data.model.Realm
+import com.example.data.model.AscensionCombatOutcome
+import com.example.data.model.AscensionFactionCatalog
+import com.example.data.model.AscensionRewardCatalog
 import com.example.data.model.RegionInfo
+import com.example.data.model.RootCategory
+import com.example.data.model.RootQualityGrade
 import com.example.domain.engine.AscensionSealEngine
 import com.example.domain.engine.AscensionSealNarrativeEngine
 import com.example.domain.engine.GameEngine
@@ -140,5 +145,107 @@ class WuxiaAscensionSealTest {
         assertEquals(10, ended.survivorRoster.size)
         val aliveTotal = ended.participantRoster.count { it.status == ParticipantStatus.ALIVE }
         assertEquals(11, aliveTotal)
+    }
+
+    @Test
+    fun `rewards catalog has 7 true inheritance and 6 consolation items with real effects`() {
+        assertEquals(7, AscensionRewardCatalog.trueInheritance.size)
+        assertEquals(6, AscensionRewardCatalog.consolationRewards.size)
+        assertEquals(11, AscensionFactionCatalog.factions.size)
+
+        val sealEngine = AscensionSealEngine()
+        val gameEngine = GameEngine()
+        val rng = SeededRNG(15L)
+        var character = gameEngine.createNewCharacter("مختبر_المكافآت", Gender.MALE, dummyRegion, emptyList(), customSeed = 15L)
+        val initialMaxAge = character.maxAge
+        character = character.copy(
+            expansion = character.expansion.copy(
+                rootProfile = character.expansion.rootProfile.copy(
+                    category = RootCategory.DUAL,
+                    quality = RootQualityGrade.MEDIUM
+                )
+            )
+        )
+
+        character = sealEngine.awardReward(character, "LONGEVITY_PILL")
+        assertEquals(initialMaxAge + 100, character.maxAge)
+        assertTrue("LONGEVITY_PILL" in character.expansion.ascensionSeal.consolationItems)
+
+        character = sealEngine.awardReward(character, "ROOT_REBUILDING_FRUIT")
+        assertEquals(RootQualityGrade.HIGH, character.expansion.rootProfile.quality)
+
+        // Rival-owned consolation item cannot be awarded to player
+        val lockedState = character.expansion.ascensionSeal.copy(
+            itemOwners = character.expansion.ascensionSeal.itemOwners + ("BLACK_DRAGON_ARMOR" to "npc_gu_qimo")
+        )
+        character = character.copy(expansion = character.expansion.copy(ascensionSeal = lockedState))
+        character = sealEngine.awardReward(character, "BLACK_DRAGON_ARMOR")
+        assertFalse("BLACK_DRAGON_ARMOR" in character.expansion.ascensionSeal.consolationItems)
+    }
+
+    @Test
+    fun `combat resolution respects realm gaps and logs combatHistory`() {
+        val sealEngine = AscensionSealEngine()
+        val gameEngine = GameEngine()
+        val rng = SeededRNG(21L)
+        var character = gameEngine.createNewCharacter("مقاتل", Gender.MALE, dummyRegion, emptyList(), customSeed = 21L)
+        character = character.copy(
+            cultivation = character.cultivation.copy(realm = Realm.BODY_INTEGRATION),
+            stats = character.stats.copy(strength = 150)
+        )
+        val state = sealEngine.initializeWorldCalendar(rng).copy(
+            millennialTrialActive = true,
+            participantRoster = sealEngine.buildHundredParticipants(character, rng),
+            participantCount = 100
+        )
+
+        val (afterCombat, outcome) = sealEngine.resolveAscensionCombat(
+            state = state,
+            player = character,
+            opponentId = "npc_gu_qimo",
+            opponentNameAr = "غو تشي مو",
+            opponentRealm = Realm.MAHAYANA,
+            opponentStrength = 150,
+            hasEscapeRoute = true,
+            alliesPresent = 0
+        )
+        assertEquals(AscensionCombatOutcome.ORDERLY_RETREAT, outcome)
+        assertEquals(1, afterCombat.combatHistory.size)
+    }
+
+    @Test
+    fun `full 52-node progression concludes with exact 11 survivors`() {
+        val sealEngine = AscensionSealEngine()
+        val narrativeEngine = AscensionSealNarrativeEngine(sealEngine)
+        val gameEngine = GameEngine()
+        val rng = SeededRNG(303L)
+        var character = gameEngine.createNewCharacter("صاعد", Gender.FEMALE, dummyRegion, emptyList(), customSeed = 303L)
+        character = character.copy(
+            cultivation = character.cultivation.copy(realm = Realm.MAHAYANA),
+            stats = character.stats.copy(smarts = 150, strength = 150, charisma = 150, luck = 150)
+        )
+        val activeSeal = sealEngine.initializeWorldCalendar(rng).copy(
+            inheritanceTriggered = true,
+            millennialTrialActive = true,
+            participantRoster = sealEngine.buildHundredParticipants(character, rng),
+            participantCount = 100,
+            currentNodeId = 1
+        )
+        character = character.copy(expansion = character.expansion.copy(ascensionSeal = activeSeal))
+
+        var safety = 0
+        while (character.expansion.ascensionSeal.endingState == AscensionEndingState.NONE && safety < 120) {
+            val ev = narrativeEngine.nextExpansionEvent(character, rng) ?: break
+            val choice = ev.choices.first()
+            val (_, res) = gameEngine.eventEngine.resolveChoice(ev, choice, character, rng)
+            character = narrativeEngine.onNodeResolved(character, ev.id, 0, res.isSuccess, rng)
+            safety++
+        }
+
+        val finalSeal = character.expansion.ascensionSeal
+        assertEquals(AscensionEndingState.PLAYER_ASCENDED, finalSeal.endingState)
+        assertEquals(10, finalSeal.survivorRoster.size)
+        assertEquals(11, finalSeal.participantRoster.count { it.status == ParticipantStatus.ALIVE })
+        assertTrue("CELESTIAL_ASCENSION_SEAL" in finalSeal.legacyItems)
     }
 }

@@ -1,12 +1,16 @@
 package com.example.domain.engine
 
+import com.example.data.model.AscensionCombatOutcome
 import com.example.data.model.AscensionEndingState
 import com.example.data.model.AscensionRegion
+import com.example.data.model.AscensionRewardCatalog
 import com.example.data.model.AscensionSealWorldState
 import com.example.data.model.Character
 import com.example.data.model.CharacterMindState
 import com.example.data.model.ParticipantStatus
 import com.example.data.model.Realm
+import com.example.data.model.RootCategory
+import com.example.data.model.RootQualityGrade
 import com.example.data.model.TrialParticipant
 
 /**
@@ -249,6 +253,21 @@ class AscensionSealEngine {
                     }
                     else -> {
                         updatedRoster[idx] = pick.copy(combatWins = pick.combatWins + 1)
+                        val unclaimedConsolation = AscensionRewardCatalog.consolationRewards
+                            .map { it.id }
+                            .filter { it !in state.itemOwners }
+                        if (unclaimedConsolation.isNotEmpty() && rng.nextInt(0..100) < 12) {
+                            val claimed = unclaimedConsolation[rng.nextInt(0 until unclaimedConsolation.size)]
+                            val owners = state.itemOwners.toMutableMap()
+                            owners[claimed] = pick.id
+                            val def = AscensionRewardCatalog.byId(claimed)
+                            actions.add("Y${state.worldAgeYear}: بلغت أنباء عن استحواذ أحد المشاركين على ${def?.nameAr ?: claimed}.")
+                            return state.copy(
+                                participantRoster = updatedRoster,
+                                npcWorldActions = actions.takeLast(40),
+                                itemOwners = owners
+                            )
+                        }
                     }
                 }
             }
@@ -329,6 +348,152 @@ class AscensionSealEngine {
             survivorRoster = tenSurvivors,
             sealOwner = ascenderId,
             endingState = ending
+        )
+    }
+
+    fun adjustFactionRelation(
+        state: AscensionSealWorldState,
+        factionId: String,
+        delta: Int
+    ): AscensionSealWorldState {
+        val updated = state.factionsRelation.toMutableMap()
+        val cur = updated[factionId] ?: 0
+        updated[factionId] = (cur + delta).coerceIn(-100, 100)
+        return state.copy(factionsRelation = updated)
+    }
+
+    fun revealParticipants(
+        state: AscensionSealWorldState,
+        count: Int,
+        rumorOnly: Boolean,
+        rng: SeededRNG
+    ): AscensionSealWorldState {
+        val hidden = state.participantRoster.filter { !it.isPlayer && !it.knownToPlayer }
+        if (hidden.isEmpty()) return state
+        val picks = hidden.shuffled(java.util.Random(rng.nextLong())).take(count).map { it.id }.toSet()
+        val updated = state.participantRoster.map { p ->
+            if (p.id in picks) p.copy(knownToPlayer = true, rumorOnly = rumorOnly) else p
+        }
+        return state.copy(participantRoster = updated)
+    }
+
+    /**
+     * Resolves an expansion combat encounter using realm gap, stats, legacy/consolation gear,
+     * active allies, and escape availability. A Strength check never overrides a huge realm gap alone.
+     */
+    fun resolveAscensionCombat(
+        state: AscensionSealWorldState,
+        player: Character,
+        opponentId: String?,
+        opponentNameAr: String,
+        opponentRealm: Realm,
+        opponentStrength: Int,
+        hasEscapeRoute: Boolean,
+        alliesPresent: Int,
+        isHighRiskNoExit: Boolean = false
+    ): Pair<AscensionSealWorldState, AscensionCombatOutcome> {
+        val realmGap = player.cultivation.realm.order - opponentRealm.order
+        val gearBonus = (if ("FIRST_ANCESTOR_SWORD" in state.legacyItems) 14 else 0) +
+            (if ("TIAN_SHU_HEAVENLY_SWORD" in state.consolationItems) 10 else 0) +
+            (if ("BLACK_DRAGON_ARMOR" in state.consolationItems) 10 else 0) +
+            (if ("HEAVEN_CROSSING_TECHNIQUE" in state.legacyItems) 8 else 0)
+        val allyBonus = alliesPresent * 10
+        val playerScore = (realmGap * 35) + player.stats.strength + (player.stats.smarts / 3) + gearBonus + allyBonus
+        val oppScore = opponentStrength + (opponentRealm.order * 4)
+
+        val outcome = when {
+            realmGap <= -2 && !hasEscapeRoute && isHighRiskNoExit -> AscensionCombatOutcome.PERISHED
+            realmGap <= -2 -> AscensionCombatOutcome.ORDERLY_RETREAT
+            playerScore >= oppScore + 20 -> AscensionCombatOutcome.VICTORY
+            playerScore >= oppScore -> AscensionCombatOutcome.COSTLY_VICTORY
+            playerScore >= oppScore - 15 -> AscensionCombatOutcome.DRAW_INTERRUPTED
+            hasEscapeRoute -> AscensionCombatOutcome.ORDERLY_RETREAT
+            isHighRiskNoExit && playerScore < oppScore - 35 -> AscensionCombatOutcome.CAPTURED
+            else -> AscensionCombatOutcome.DEFEAT
+        }
+
+        val entry = "Y${state.worldAgeYear}: مواجهة مع $opponentNameAr — ${outcome.labelAr}"
+        val updatedRoster = state.participantRoster.map { p ->
+            when {
+                p.isPlayer && outcome == AscensionCombatOutcome.VICTORY -> p.copy(combatWins = p.combatWins + 1)
+                p.isPlayer && outcome == AscensionCombatOutcome.COSTLY_VICTORY -> p.copy(combatWins = p.combatWins + 1)
+                opponentId != null && p.id == opponentId && outcome == AscensionCombatOutcome.DEFEAT -> p.copy(combatWins = p.combatWins + 1)
+                opponentId != null && p.id == opponentId && outcome == AscensionCombatOutcome.VICTORY -> p.copy(status = ParticipantStatus.WITHDRAWN)
+                else -> p
+            }
+        }
+        val nextState = state.copy(
+            participantRoster = updatedRoster,
+            combatHistory = (state.combatHistory + entry).takeLast(30)
+        )
+        return nextState to outcome
+    }
+
+    /**
+     * Awards a True Inheritance item or a Consolation Reward with real character effects
+     * and single-owner tracking (rivals can claim unclaimed consolation items off-screen).
+     */
+    fun awardReward(
+        character: Character,
+        itemId: String
+    ): Character {
+        var state = character.expansion.ascensionSeal
+        val def = AscensionRewardCatalog.byId(itemId) ?: return character
+        val existingOwner = state.itemOwners[itemId]
+        if (existingOwner != null && existingOwner != "player") {
+            return character
+        }
+        if (itemId in state.legacyItems || itemId in state.consolationItems) {
+            return character
+        }
+
+        val owners = state.itemOwners.toMutableMap()
+        owners[itemId] = "player"
+
+        var updatedChar = character
+        if (def.isTrueInheritance) {
+            state = state.copy(legacyItems = state.legacyItems + itemId, itemOwners = owners)
+        } else {
+            state = state.copy(consolationItems = state.consolationItems + itemId, itemOwners = owners)
+        }
+
+        updatedChar = when (itemId) {
+            "LONGEVITY_PILL" -> updatedChar.copy(maxAge = updatedChar.maxAge + 100)
+            "ROOT_REBUILDING_FRUIT" -> {
+                val root = updatedChar.expansion.rootProfile
+                if (root.category != RootCategory.NONE) {
+                    val grades = RootQualityGrade.entries
+                    val curIdx = grades.indexOf(root.quality)
+                    if (curIdx in 0 until grades.lastIndex) {
+                        val nextGrade = grades[curIdx + 1]
+                        updatedChar.copy(
+                            expansion = updatedChar.expansion.copy(
+                                rootProfile = root.copy(quality = nextGrade)
+                            )
+                        )
+                    } else updatedChar
+                } else updatedChar
+            }
+            "FIRST_ANCESTOR_SWORD" -> updatedChar.copy(
+                stats = updatedChar.stats.copy(strength = (updatedChar.stats.strength + 5).coerceAtMost(150))
+            )
+            "TIAN_SHU_HEAVENLY_SWORD" -> updatedChar.copy(
+                stats = updatedChar.stats.copy(strength = (updatedChar.stats.strength + 3).coerceAtMost(150))
+            )
+            "ANCESTOR_DAO_BOOK" -> updatedChar.copy(
+                stats = updatedChar.stats.copy(smarts = (updatedChar.stats.smarts + 4).coerceAtMost(150))
+            )
+            "SPIRIT_ORIGIN_MIRROR" -> updatedChar.copy(
+                stats = updatedChar.stats.copy(
+                    smarts = (updatedChar.stats.smarts + 2).coerceAtMost(150),
+                    luck = (updatedChar.stats.luck + 2).coerceAtMost(150)
+                )
+            )
+            else -> updatedChar
+        }
+
+        return updatedChar.copy(
+            expansion = updatedChar.expansion.copy(ascensionSeal = state)
         )
     }
 

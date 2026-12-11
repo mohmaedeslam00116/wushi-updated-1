@@ -118,3 +118,167 @@ data class AscensionSealWorldState(
     val triggeredOptionalNodes: Set<Int> = emptySet(),
     val announcementShown: Boolean = false
 )
+
+
+enum class AscensionCombatOutcome(
+    val labelAr: String,
+    val labelEn: String
+) {
+    VICTORY("انتصار", "Victory"),
+    COSTLY_VICTORY("انتصار بثمن", "Costly Victory"),
+    DRAW_INTERRUPTED("تعادل وانقطاع المواجهة", "Draw / Interrupted"),
+    ORDERLY_RETREAT("انسحاب منظم", "Orderly Retreat"),
+    DEFEAT("هزيمة", "Defeat"),
+    CAPTURED("أسر", "Captured"),
+    PERISHED("سقوط في المواجهة", "Perished")
+}
+
+data class AscensionRewardDef(
+    val id: String,
+    val nameAr: String,
+    val nameEn: String,
+    val descAr: String,
+    val descEn: String,
+    val isTrueInheritance: Boolean
+)
+
+data class AscensionFactionDef(
+    val id: String,
+    val nameAr: String,
+    val nameEn: String,
+    val region: AscensionRegion
+)
+
+object AscensionFactionCatalog {
+    val factions: List<AscensionFactionDef> = listOf(
+        AscensionFactionDef("HEAVENLY_SWORD_SECT", "طائفة السيف السماوي", "Heavenly Sword Sect", AscensionRegion.CENTRAL_CONTINENT),
+        AscensionFactionDef("CHEN_CLAN", "عشيرة تشين", "Chen Clan", AscensionRegion.CENTRAL_CONTINENT),
+        AscensionFactionDef("TEN_THOUSAND_POISONS", "وادي العشرة آلاف سم", "Ten Thousand Poisons Valley", AscensionRegion.CENTRAL_CONTINENT),
+        AscensionFactionDef("BLOOD_DEMON_PALACE", "قصر الشيطان الدموي", "Blood Demon Palace", AscensionRegion.SOUTHERN_BORDER),
+        AscensionFactionDef("NORTHERN_TRIBES", "قبائل السهول الشمالية", "Northern Plains Tribes", AscensionRegion.NORTHERN_PLAINS),
+        AscensionFactionDef("DESERT_MERCHANTS", "اتحاد تجار الصحراء", "Desert Merchants Guild", AscensionRegion.WESTERN_DESERT),
+        AscensionFactionDef("SEA_DRAGON_PALACE", "قصر تنين البحر", "Sea Dragon Palace", AscensionRegion.EASTERN_SEA),
+        AscensionFactionDef("BLUE_SCALE_KINGDOM", "مملكة الحراشف الزرقاء", "Blue Scale Kingdom", AscensionRegion.EASTERN_SEA),
+        AscensionFactionDef("SOUTHERN_CLANS", "تحالف عشائر الجنوب", "Southern Clans Alliance", AscensionRegion.SOUTHERN_BORDER),
+        AscensionFactionDef("FREE_CULTIVATORS", "تحالف المزارعين الأحرار", "Free Cultivators Alliance", AscensionRegion.NORTHERN_PLAINS),
+        AscensionFactionDef("BROKEN_SWORD_SECT", "طائفة السيف المكسور", "Broken Sword Sect", AscensionRegion.CENTRAL_CONTINENT)
+    )
+
+    fun byId(id: String): AscensionFactionDef? = factions.firstOrNull { it.id == id }
+}
+
+object AscensionRewardCatalog {
+    val trueInheritance: List<AscensionRewardDef> = listOf(
+        AscensionRewardDef(
+            "CELESTIAL_ASCENSION_SEAL",
+            "ختم الصعود السماوي",
+            "Celestial Ascension Seal",
+            "الأثر الوحيد القادر على فتح الحاجز بين العالم الأدنى وقبة السماء الخالدة.",
+            "The sole relic capable of opening the barrier to the Immortal Sky Dome.",
+            true
+        ),
+        AscensionRewardDef(
+            "PRIMORDIAL_ANCESTOR_RECORD",
+            "سجل السلف البدائي",
+            "Primordial Ancestor's Record",
+            "سجل أصلي يشرح إغلاق طريق الصعود وما جرى في كارثة الألف عام السابقة.",
+            "Original record explaining why ascension closed and what happened in the prior calamity.",
+            true
+        ),
+        AscensionRewardDef(
+            "HEAVEN_CROSSING_TECHNIQUE",
+            "تقنية عبور السماء",
+            "Heaven-Crossing Technique",
+            "تقنية حركة وفهم مكاني للتعامل مع المسافات والحواجز بين العوالم.",
+            "Spatial movement technique designed for crossing inter-world barriers.",
+            true
+        ),
+        AscensionRewardDef(
+            "ANCESTOR_CAULDRON",
+            "مرجل السلف",
+            "Ancestor's Cauldron",
+            "مرجل خيمياء قديم يرفع جودة التكرير أعلى من المرجل البنفسجي.",
+            "Ancient alchemy cauldron surpassing the Violet Flame Cauldron.",
+            true
+        ),
+        AscensionRewardDef(
+            "FIRST_ANCESTOR_SWORD",
+            "سيف السلف الأول",
+            "First Ancestor's Sword",
+            "سلاح قديم يحمل أثراً من قانون السلف الأول.",
+            "Ancient blade carrying an imprint of the First Ancestor's law.",
+            true
+        ),
+        AscensionRewardDef(
+            "SPIRIT_ORIGIN_MIRROR",
+            "مرآة أصل الروح",
+            "Spirit Origin Mirror",
+            "كنز يكشف العيوب العميقة في الروح والوعي ويتيح إصلاحها.",
+            "Relic that reveals and mends deep flaws in spirit and consciousness.",
+            true
+        ),
+        AscensionRewardDef(
+            "ANCESTOR_DAO_BOOK",
+            "كتاب السلف في تأسيس الطريق",
+            "Ancestor's Book on Foundation of the Dao",
+            "مبادئ وتقنيات لبناء أساس زراعة متكامل عبر مسارات الجسد والروح والسيف والخيمياء.",
+            "Principles for building a complete cultivation foundation.",
+            true
+        )
+    )
+
+    val consolationRewards: List<AscensionRewardDef> = listOf(
+        AscensionRewardDef(
+            "LONGEVITY_PILL",
+            "حبة إطالة العمر",
+            "Longevity Pill",
+            "ترفع الحد الأقصى لعمر الشخصية بمقدار +100 سنة لهذه الحياة، ولا تفتح الصعود.",
+            "Increases max lifespan by +100 years for this life; does not open ascension.",
+            false
+        ),
+        AscensionRewardDef(
+            "TIAN_SHU_HEAVENLY_SWORD",
+            "سيف تيان شو السماوي",
+            "Tian Shu Heavenly Sword",
+            "من أقوى أسلحة العالم الأدنى، لكنه لا يفتح الحاجز.",
+            "One of the strongest weapons in the lower world, though it cannot open the barrier.",
+            false
+        ),
+        AscensionRewardDef(
+            "HEAVEN_CLEAVING_SWORD_TECH",
+            "تقنية سيف شق السماء",
+            "Heaven-Cleaving Sword Technique",
+            "تقنية سيف قديمة خلفها مؤسس عائلة لي قبل اختفائه.",
+            "Ancient sword technique left behind by the vanished Patriarch of the Li family.",
+            false
+        ),
+        AscensionRewardDef(
+            "ROOT_REBUILDING_FRUIT",
+            "فاكهة إعادة بناء الجذور",
+            "Root-Rebuilding Fruit",
+            "تعيد بناء الجذر الروحي وتحسن جودته درجة واحدة لمن يملك مساراً مناسباً.",
+            "Rebuilds and upgrades spiritual root quality by one tier if eligible.",
+            false
+        ),
+        AscensionRewardDef(
+            "VIOLET_FLAME_CAULDRON",
+            "مرجل الخيمياء ذي اللهب البنفسجي",
+            "Violet Flame Alchemy Cauldron",
+            "يحسن جودة الحبوب ويقلل فشل التكرير، لكنه أدنى من مرجل السلف.",
+            "Improves pill quality and reduces refinement failure, inferior to Ancestor's Cauldron.",
+            false
+        ),
+        AscensionRewardDef(
+            "BLACK_DRAGON_ARMOR",
+            "درع التنين الأسود",
+            "Black Dragon Armor",
+            "درع من حراشف تنين أسود قديم بدفاع مرتفع في العالم الأدنى.",
+            "Armor forged from ancient black dragon scales offering high lower-world defense.",
+            false
+        )
+    )
+
+    val all: List<AscensionRewardDef> = trueInheritance + consolationRewards
+
+    fun byId(id: String): AscensionRewardDef? = all.firstOrNull { it.id == id }
+}

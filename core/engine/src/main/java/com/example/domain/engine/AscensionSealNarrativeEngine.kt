@@ -10,6 +10,7 @@ import com.example.data.model.EventConditions
 import com.example.data.model.EventConsequences
 import com.example.data.model.GameEvent
 import com.example.data.model.ParticipantStatus
+import com.example.data.model.Realm
 import kotlin.math.abs
 
 /**
@@ -78,22 +79,29 @@ class AscensionSealNarrativeEngine(
             completedNodes = state.completedNodes + nodeId
         )
 
-        // Apply node-specific world state consequences without exposing NPC minds
-        nextState = applyNodeWorldEffects(nodeId, choiceIndex, isSuccess, nextState, character, rng)
+        // Apply node-specific world state consequences, combat, factions & rewards
+        var workingChar = character.copy(expansion = character.expansion.copy(ascensionSeal = nextState))
+        workingChar = applyNodeWorldEffects(nodeId, choiceIndex, isSuccess, workingChar, rng)
+        nextState = workingChar.expansion.ascensionSeal
 
         // Advance main node pointer if this was a main node (1..52)
         if (nodeId in 1..51) {
             nextState = nextState.copy(currentNodeId = nodeId + 1)
         } else if (nodeId == 52) {
-            val ascenderId = pickAscender(nextState, character, choiceIndex, isSuccess)
+            val ascenderId = pickAscender(nextState, workingChar, choiceIndex, isSuccess)
             val lostAtGate = (ascenderId != "player" && "GATE_ARRIVED" in nextState.evidenceFlags)
-            nextState = sealEngine.resolveTrialEnd(nextState, character, ascenderId, lostAtGate)
+            nextState = sealEngine.resolveTrialEnd(nextState, workingChar, ascenderId, lostAtGate)
+            workingChar = workingChar.copy(expansion = workingChar.expansion.copy(ascensionSeal = nextState))
+            if (nextState.endingState == AscensionEndingState.PLAYER_ASCENDED) {
+                workingChar = sealEngine.awardReward(workingChar, "CELESTIAL_ASCENSION_SEAL")
+                nextState = workingChar.expansion.ascensionSeal
+            }
         } else if (nodeId in 53..60) {
             nextState = nextState.copy(triggeredOptionalNodes = nextState.triggeredOptionalNodes + nodeId)
         }
 
         nextState = sealEngine.reevaluateNpcMinds(nextState, "NODE_$nodeId", rng)
-        return character.copy(expansion = character.expansion.copy(ascensionSeal = nextState))
+        return workingChar.copy(expansion = workingChar.expansion.copy(ascensionSeal = nextState))
     }
 
     private fun checkEligibleOptionalNode(state: AscensionSealWorldState, character: Character): Int? {
@@ -458,25 +466,275 @@ class AscensionSealNarrativeEngine(
         nodeId: Int,
         choiceIndex: Int,
         isSuccess: Boolean,
-        state: AscensionSealWorldState,
         character: Character,
         rng: SeededRNG
-    ): AscensionSealWorldState {
-        var s = state
-        val region = currentAscensionRegion(character)
-        s = sealEngine.adjustRegionalStanding(s, region, if (isSuccess) 6 else -3)
+    ): Character {
+        var c = character
+        var s = c.expansion.ascensionSeal
+        val region = currentAscensionRegion(c)
+        val tag = when {
+            isSuccess && choiceIndex == 0 -> "موثوق"
+            !isSuccess -> null
+            else -> null
+        }
+        s = sealEngine.adjustRegionalStanding(s, region, if (isSuccess) 6 else -4, tag)
 
+        val rewardIds = mutableListOf<String>()
         when (nodeId) {
-            5 -> if (choiceIndex == 2 || isSuccess) s = s.copy(oathsKept = s.oathsKept + "SU_TRUST")
-            6 -> if (choiceIndex == 2) s = s.copy(oathsKept = s.oathsKept + "LUO_TRUST")
-            8 -> if (choiceIndex == 1 && isSuccess) s = s.copy(evidenceFlags = s.evidenceFlags + "TRACKED_GU")
-            13 -> if (choiceIndex == 2 || isSuccess) s = s.copy(routeFlags = s.routeFlags + "MAP_DESERT")
-            14 -> if (choiceIndex == 2) s = s.copy(oathsKept = s.oathsKept + "SOUTH_PACT")
-            16, 33, 34 -> if (isSuccess) s = s.copy(evidenceFlags = s.evidenceFlags + "CALAMITY_RECORD")
-            23 -> if (choiceIndex == 2 || isSuccess) s = s.copy(evidenceFlags = s.evidenceFlags + "HELPED_LING_DISCIPLE")
-            27 -> if (isSuccess) s = s.copy(legacyItems = s.legacyItems + "ANCESTOR_CAULDRON")
-            35 -> s = s.copy(sealKnown = true)
+            2 -> {
+                s = sealEngine.revealParticipants(s, if (isSuccess) 6 else 3, rumorOnly = !isSuccess, rng = rng)
+                if (choiceIndex == 1) s = sealEngine.adjustRegionalStanding(s, AscensionRegion.WESTERN_DESERT, 8, "مشتري معلومات")
+            }
+            3 -> {
+                when (choiceIndex) {
+                    0 -> s = sealEngine.adjustFactionRelation(s, "CHEN_CLAN", 12)
+                    1 -> s = sealEngine.adjustFactionRelation(s, "NORTHERN_TRIBES", 12)
+                    else -> s = sealEngine.adjustFactionRelation(s, "DESERT_MERCHANTS", 12)
+                }
+            }
+            4 -> {
+                if (choiceIndex == 0 && isSuccess) {
+                    s = sealEngine.adjustFactionRelation(s, "CHEN_CLAN", 18)
+                    s = s.copy(oathsKept = s.oathsKept + "CHEN_PACT")
+                } else {
+                    s = sealEngine.adjustFactionRelation(s, "CHEN_CLAN", -15)
+                    s = sealEngine.adjustFactionRelation(s, "FREE_CULTIVATORS", 10)
+                    if (choiceIndex == 2 && !isSuccess) s = s.copy(oathsBroken = s.oathsBroken + "CHEN_DECEPTION")
+                }
+            }
+            5 -> {
+                if (choiceIndex == 2 || isSuccess) {
+                    s = s.copy(oathsKept = s.oathsKept + "SU_TRUST", finalAllies = (s.finalAllies + "SU_XUANHE").distinct())
+                } else {
+                    s = sealEngine.adjustRegionalStanding(s, AscensionRegion.CENTRAL_CONTINENT, -10, "خصم الطوائف")
+                }
+            }
+            6 -> {
+                if (choiceIndex == 2) {
+                    s = s.copy(oathsKept = s.oathsKept + "LUO_TRUST", finalAllies = (s.finalAllies + "LUO_JINGAN").distinct())
+                }
+            }
+            7 -> {
+                if (choiceIndex == 0) {
+                    val (ns, out) = sealEngine.resolveAscensionCombat(s, c, "npc_han_quan", "هان كوان", Realm.BODY_INTEGRATION, 120, true, s.finalAllies.size)
+                    s = ns
+                    if (out.name.contains("VICTORY")) {
+                        s = sealEngine.adjustRegionalStanding(s, AscensionRegion.NORTHERN_PLAINS, 15, "موثوق")
+                        s = s.copy(routeFlags = s.routeFlags + "MAP_NORTH")
+                    }
+                } else if (isSuccess) {
+                    s = s.copy(routeFlags = s.routeFlags + "MAP_NORTH")
+                    s = sealEngine.adjustFactionRelation(s, "NORTHERN_TRIBES", 10)
+                }
+            }
+            8 -> {
+                if (choiceIndex == 1 && isSuccess) s = s.copy(evidenceFlags = s.evidenceFlags + "TRACKED_GU")
+                if (choiceIndex == 2) {
+                    val (ns, _) = sealEngine.resolveAscensionCombat(s, c, "npc_gu_qimo", "غو تشي مو", Realm.MAHAYANA, 150, true, s.finalAllies.size, isHighRiskNoExit = false)
+                    s = ns
+                    s = sealEngine.adjustRegionalStanding(s, AscensionRegion.NORTHERN_PLAINS, 5, "مخيف")
+                }
+            }
+            9 -> {
+                if (choiceIndex == 1 && isSuccess) {
+                    s = sealEngine.adjustFactionRelation(s, "TEN_THOUSAND_POISONS", 12)
+                    s = s.copy(oathsKept = s.oathsKept + "POISON_CONTRACT")
+                } else if (choiceIndex == 2 && !isSuccess) {
+                    s = sealEngine.adjustFactionRelation(s, "TEN_THOUSAND_POISONS", -20)
+                }
+            }
+            10 -> {
+                if (choiceIndex == 0) s = sealEngine.adjustFactionRelation(s, "HEAVENLY_SWORD_SECT", 15)
+                else if (choiceIndex == 2) s = sealEngine.adjustFactionRelation(s, "HEAVENLY_SWORD_SECT", -12)
+            }
+            12 -> {
+                when (choiceIndex) {
+                    0 -> {
+                        s = sealEngine.adjustFactionRelation(s, "SEA_DRAGON_PALACE", 18)
+                        s = sealEngine.adjustFactionRelation(s, "BLUE_SCALE_KINGDOM", 10)
+                        s = s.copy(routeFlags = s.routeFlags + "SEA_PASSAGE")
+                    }
+                    1 -> {
+                        s = sealEngine.adjustFactionRelation(s, "HEAVENLY_SWORD_SECT", 12)
+                        s = sealEngine.adjustFactionRelation(s, "SEA_DRAGON_PALACE", -18)
+                    }
+                    else -> if (isSuccess) s = s.copy(routeFlags = s.routeFlags + "SEA_PASSAGE")
+                }
+            }
+            13 -> {
+                if (choiceIndex == 2 || isSuccess) {
+                    s = s.copy(routeFlags = s.routeFlags + "MAP_DESERT")
+                    s = sealEngine.adjustFactionRelation(s, "DESERT_MERCHANTS", if (choiceIndex == 2) -18 else 12)
+                    s = sealEngine.adjustRegionalStanding(s, AscensionRegion.WESTERN_DESERT, if (choiceIndex == 2) -15 else 10, if (choiceIndex == 2) "مخيف" else "موثوق")
+                }
+            }
+            14 -> {
+                if (choiceIndex == 2) {
+                    s = s.copy(oathsKept = s.oathsKept + "SOUTH_PACT", routeFlags = s.routeFlags + "SOUTH_PATH")
+                    s = sealEngine.adjustFactionRelation(s, "SOUTHERN_CLANS", 15)
+                    s = sealEngine.adjustRegionalStanding(s, AscensionRegion.SOUTHERN_BORDER, 12, "حامي الممرات")
+                }
+            }
+            16 -> if (isSuccess) s = s.copy(evidenceFlags = s.evidenceFlags + "CALAMITY_RECORD")
+            18 -> {
+                s = sealEngine.revealParticipants(s, 4, rumorOnly = false, rng = rng)
+                if (isSuccess && choiceIndex == 2) rewardIds.add("SPIRIT_ORIGIN_MIRROR")
+            }
+            20 -> {
+                if (isSuccess && choiceIndex == 0) rewardIds.add("TIAN_SHU_HEAVENLY_SWORD")
+                else if (isSuccess && choiceIndex == 2) rewardIds.add("BLACK_DRAGON_ARMOR")
+            }
+            21 -> {
+                if (isSuccess) s = s.copy(oathsKept = s.oathsKept + "PASSERS_COUNCIL")
+            }
+            22 -> {
+                s = sealEngine.adjustFactionRelation(s, "TEN_THOUSAND_POISONS", if (choiceIndex == 0) -20 else 10)
+            }
+            23 -> {
+                if (choiceIndex == 2 || isSuccess) s = s.copy(evidenceFlags = s.evidenceFlags + "HELPED_LING_DISCIPLE")
+            }
+            24 -> {
+                if (choiceIndex == 0) {
+                    val (ns, out) = sealEngine.resolveAscensionCombat(s, c, "npc_han_quan", "هان كوان", Realm.BODY_INTEGRATION, 125, true, s.finalAllies.size)
+                    s = ns
+                    if (out.name.contains("VICTORY")) s = s.copy(finalAllies = (s.finalAllies + "HAN_QUAN").distinct())
+                }
+            }
+            25 -> {
+                if (choiceIndex == 0 || (choiceIndex == 2 && isSuccess)) {
+                    s = sealEngine.adjustFactionRelation(s, "SEA_DRAGON_PALACE", 15)
+                    s = s.copy(oathsKept = s.oathsKept + "SEA_DRAGON_PACT", finalAllies = (s.finalAllies + "MO_TIANLAN").distinct())
+                } else {
+                    s = sealEngine.adjustFactionRelation(s, "SEA_DRAGON_PALACE", -15)
+                }
+            }
+            26 -> {
+                if (choiceIndex == 0) {
+                    s = sealEngine.adjustFactionRelation(s, "SOUTHERN_CLANS", 15)
+                    s = sealEngine.adjustRegionalStanding(s, AscensionRegion.SOUTHERN_BORDER, 15, "حامي الممرات")
+                } else if (choiceIndex == 2) {
+                    s = sealEngine.adjustFactionRelation(s, "SOUTHERN_CLANS", -20)
+                }
+            }
+            27 -> {
+                if (isSuccess && choiceIndex == 1) rewardIds.add("ANCESTOR_CAULDRON")
+                else if (choiceIndex == 0) rewardIds.add("VIOLET_FLAME_CAULDRON")
+            }
+            28 -> {
+                if (choiceIndex == 0 && isSuccess) {
+                    s = s.copy(finalAllies = (s.finalAllies + "SHEN_YUEQING").distinct())
+                    rewardIds.add("HEAVEN_CLEAVING_SWORD_TECH")
+                }
+            }
+            29 -> {
+                if (choiceIndex == 0) s = sealEngine.adjustFactionRelation(s, "BAI_CLAN", -18)
+                else if (choiceIndex == 1) s = sealEngine.adjustFactionRelation(s, "CHEN_CLAN", 12)
+            }
+            30 -> {
+                s = sealEngine.adjustFactionRelation(s, "HEAVENLY_SWORD_SECT", if (choiceIndex == 0) 15 else -15)
+            }
+            31 -> {
+                val (ns, _) = sealEngine.resolveAscensionCombat(s, c, null, "مهاجمو القافلة", Realm.TRIBULATION_IMMORTAL, 128, true, s.finalAllies.size)
+                s = ns
+            }
+            32 -> s = sealEngine.revealParticipants(s, 8, rumorOnly = !isSuccess, rng = rng)
+            33 -> {
+                if (isSuccess) {
+                    s = s.copy(evidenceFlags = s.evidenceFlags + "CALAMITY_RECORD")
+                    rewardIds.add("PRIMORDIAL_ANCESTOR_RECORD")
+                }
+            }
+            34 -> {
+                s = sealEngine.revealParticipants(s, 5, rumorOnly = false, rng = rng)
+                if (isSuccess) s = s.copy(evidenceFlags = s.evidenceFlags + "CALAMITY_RECORD")
+            }
+            35 -> {
+                s = s.copy(sealKnown = true)
+                if (isSuccess) rewardIds.add("HEAVEN_CROSSING_TECHNIQUE")
+            }
+            37 -> {
+                if (choiceIndex == 2) {
+                    val (ns, _) = sealEngine.resolveAscensionCombat(s, c, "npc_gu_qimo", "غو تشي مو", Realm.MAHAYANA, 150, true, s.finalAllies.size)
+                    s = ns
+                }
+            }
+            38 -> {
+                s = sealEngine.adjustFactionRelation(s, "BLOOD_DEMON_PALACE", -12)
+            }
+            39 -> {
+                if (choiceIndex == 0) {
+                    s = s.copy(oathsKept = s.oathsKept + "FINAL_ALLIANCE_OATH")
+                } else if (choiceIndex == 2) {
+                    s = s.copy(oathsBroken = s.oathsBroken + "FINAL_ALLIANCE_BROKEN", finalAllies = emptyList())
+                    s = sealEngine.adjustRegionalStanding(s, region, -12, "ناقض عهد")
+                }
+            }
+            40 -> {
+                val (ns, _) = sealEngine.resolveAscensionCombat(s, c, null, "جناح قصر السيف العائد", Realm.TRIBULATION_IMMORTAL, 130, true, s.finalAllies.size)
+                s = ns
+            }
+            42 -> {
+                if (choiceIndex == 1 && isSuccess) rewardIds.add("LONGEVITY_PILL")
+            }
+            44 -> {
+                if (choiceIndex == 0) {
+                    val (ns, out) = sealEngine.resolveAscensionCombat(s, c, "npc_han_quan", "هان كوان", Realm.BODY_INTEGRATION, 136, true, s.finalAllies.size)
+                    s = ns
+                    if (out.name.contains("VICTORY")) s = s.copy(finalAllies = (s.finalAllies + "HAN_QUAN").distinct())
+                }
+            }
+            45 -> {
+                s = sealEngine.revealParticipants(s, 10, rumorOnly = false, rng = rng)
+                if (isSuccess && choiceIndex == 2) rewardIds.add("ANCESTOR_DAO_BOOK")
+                else if (isSuccess) rewardIds.add("FIRST_ANCESTOR_SWORD")
+            }
+            46 -> {
+                if (choiceIndex == 2) {
+                    val (ns, _) = sealEngine.resolveAscensionCombat(s, c, "npc_gu_qimo", "غو تشي مو", Realm.MAHAYANA, 150, s.routeFlags.isNotEmpty(), s.finalAllies.size)
+                    s = ns
+                }
+            }
+            48 -> {
+                if (choiceIndex == 1) {
+                    s = s.copy(oathsBroken = s.oathsBroken + "ABANDONED_ALLY")
+                    s = sealEngine.adjustRegionalStanding(s, region, -10, "ناقض عهد")
+                } else if (choiceIndex == 0) {
+                    s = s.copy(oathsKept = s.oathsKept + "LOYAL_TO_END")
+                }
+            }
             49 -> s = s.copy(sealKnown = true, evidenceFlags = s.evidenceFlags + "GATE_ARRIVED")
+            53 -> {
+                if (choiceIndex == 0) {
+                    val (ns, _) = sealEngine.resolveAscensionCombat(s, c, null, "قطاع ممر القافلة", Realm.TRIBULATION_IMMORTAL, 125, true, s.finalAllies.size)
+                    s = ns
+                }
+            }
+            54 -> {
+                if (choiceIndex == 1 && isSuccess) rewardIds.add("TIAN_SHU_HEAVENLY_SWORD")
+            }
+            55 -> {
+                if (choiceIndex == 2) s = sealEngine.adjustFactionRelation(s, "DESERT_MERCHANTS", -18)
+                else if (isSuccess) s = sealEngine.adjustFactionRelation(s, "DESERT_MERCHANTS", 12)
+            }
+            57 -> {
+                if (choiceIndex == 0) {
+                    val (ns, out) = sealEngine.resolveAscensionCombat(s, c, null, "حارس الغابة القديمة", Realm.MAHAYANA, 135, true, s.finalAllies.size)
+                    s = ns
+                    if (out.name.contains("VICTORY")) rewardIds.add("ROOT_REBUILDING_FRUIT")
+                } else if (isSuccess && choiceIndex == 2) {
+                    rewardIds.add("ROOT_REBUILDING_FRUIT")
+                }
+            }
+            58 -> {
+                if (choiceIndex == 2) {
+                    val (ns, _) = sealEngine.resolveAscensionCombat(s, c, null, "طائفة السيف المكسور", Realm.MAHAYANA, 145, true, s.finalAllies.size)
+                    s = ns
+                    s = sealEngine.adjustFactionRelation(s, "BROKEN_SWORD_SECT", -25)
+                }
+            }
+            59 -> {
+                if (isSuccess && choiceIndex == 0) rewardIds.add("BLACK_DRAGON_ARMOR")
+            }
         }
 
         // Update player decisionScore in roster
@@ -485,7 +743,12 @@ class AscensionSealNarrativeEngine(
                 p.copy(decisionScore = p.decisionScore + if (isSuccess) 3 else 1)
             } else p
         }
-        return sealEngine.advanceOffscreenNpcs(s.copy(participantRoster = updatedRoster), character, rng)
+        s = sealEngine.advanceOffscreenNpcs(s.copy(participantRoster = updatedRoster), c, rng)
+        c = c.copy(expansion = c.expansion.copy(ascensionSeal = s))
+        rewardIds.forEach { rid ->
+            c = sealEngine.awardReward(c, rid)
+        }
+        return c
     }
 
     private fun pickAscender(

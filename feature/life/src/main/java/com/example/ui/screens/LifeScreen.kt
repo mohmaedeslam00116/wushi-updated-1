@@ -72,6 +72,10 @@ import com.example.data.model.QiDeviationSeverity
 import com.example.data.model.SectInfo
 import com.example.ui.animation.WuxiaMotion
 import com.example.ui.audio.rememberWuxiaFeedback
+import com.example.data.model.AscensionEndingState
+import com.example.ui.components.AscensionAnnouncementDialog
+import com.example.ui.components.AscensionSealSheet
+import com.example.ui.components.AscensionSealStatusCard
 import com.example.ui.components.AutoAdvanceStopRule
 import com.example.ui.components.CharacterHeader
 import com.example.ui.components.EmptyState
@@ -123,6 +127,9 @@ fun LifeScreen(
     var lastObservedAge by remember(character.id) { mutableIntStateOf(character.currentAge) }
     var recentTransitionAge by remember(character.id) { mutableStateOf<Int?>(null) }
     var showSeasonBanner by remember(character.id) { mutableStateOf(false) }
+    var showAscensionSheet by remember { mutableStateOf(false) }
+    var announcementDismissed by remember(character.id) { mutableStateOf(false) }
+    val sealState = character.expansion.ascensionSeal
 
     LaunchedEffect(character.currentAge) {
         if (character.currentAge > lastObservedAge) {
@@ -267,6 +274,14 @@ fun LifeScreen(
                                     arabicNumerals = arabicNumerals
                                 )
                             }
+                            if (sealState.millennialTrialActive || sealState.endingState != AscensionEndingState.NONE) {
+                                item(key = "wide_ascension_seal_card") {
+                                    AscensionSealStatusCard(
+                                        sealState = sealState,
+                                        onOpenDetails = { showAscensionSheet = true }
+                                    )
+                                }
+                            }
                         }
                     }
 
@@ -359,6 +374,14 @@ fun LifeScreen(
                                 arabicNumerals = arabicNumerals
                             )
                         }
+                        if (sealState.millennialTrialActive || sealState.endingState != AscensionEndingState.NONE) {
+                            item(key = "phone_ascension_seal_card") {
+                                AscensionSealStatusCard(
+                                    sealState = sealState,
+                                    onOpenDetails = { showAscensionSheet = true }
+                                )
+                            }
+                        }
 
                         timelineFeedItems(
                             groupedLog = groupedLog,
@@ -388,6 +411,20 @@ fun LifeScreen(
                 )
             }
         }
+    }
+
+    if (showAscensionSheet) {
+        AscensionSealSheet(
+            sealState = sealState,
+            onDismiss = { showAscensionSheet = false }
+        )
+    }
+
+    if (sealState.millennialTrialActive && !sealState.announcementShown && !announcementDismissed && !hasBlockingOverlay) {
+        AscensionAnnouncementDialog(
+            worldYear = sealState.worldAgeYear,
+            onDismiss = { announcementDismissed = true }
+        )
     }
 }
 
