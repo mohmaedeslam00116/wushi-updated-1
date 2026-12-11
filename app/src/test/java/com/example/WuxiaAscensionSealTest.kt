@@ -27,10 +27,12 @@ class WuxiaAscensionSealTest {
         descriptionEn = "",
         descriptionAr = "",
         descriptionZh = "",
+        locations = emptyList(),
         dangerLevel = 2,
         travelCost = 50,
         travelYears = 1,
-        specialty = ""
+        specialty = "",
+        specialtyAr = ""
     )
 
     @Test
