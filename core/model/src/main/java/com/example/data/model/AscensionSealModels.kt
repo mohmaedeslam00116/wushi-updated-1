@@ -2,7 +2,6 @@ package com.example.data.model
 
 import com.squareup.moshi.JsonClass
 
-@JsonClass(generateAdapter = true)
 enum class AscensionRegion(
     val labelAr: String,
     val labelEn: String,
@@ -21,7 +20,6 @@ enum class AscensionRegion(
     }
 }
 
-@JsonClass(generateAdapter = true)
 enum class ParticipantStatus {
     ALIVE,
     DEAD,
@@ -32,7 +30,6 @@ enum class ParticipantStatus {
     WITHDRAWN
 }
 
-@JsonClass(generateAdapter = true)
 enum class AscensionEndingState {
     NONE,
     PLAYER_ASCENDED,
