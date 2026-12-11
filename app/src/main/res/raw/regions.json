@@ -1,0 +1,124 @@
+[
+  {
+    "id": "CENTRAL_PLAINS",
+    "nameEn": "Central Plains",
+    "nameAr": "السهول المركزية",
+    "nameZh": "中原",
+    "descriptionEn": "Heart of the Empire, bustling capitals, farmlands, and imperial power.",
+    "descriptionAr": "قلب الإمبراطورية، مدن عامرة، سهول خصبة، ومركز النفوذ والسلطة.",
+    "descriptionZh": "帝国腹地，城池林立，农耕繁盛，乃天下权力与武林交汇之所。",
+    "locations": [
+      {"id": "imperial_city", "nameEn": "Imperial City", "nameAr": "العاصمة الإمبراطورية", "nameZh": "京城"},
+      {"id": "luoyang", "nameEn": "Luoyang", "nameAr": "لويانغ", "nameZh": "洛阳"},
+      {"id": "kaifeng", "nameEn": "Kaifeng", "nameAr": "كايفنغ", "nameZh": "开封"},
+      {"id": "anyang", "nameEn": "Anyang", "nameAr": "أنيانغ", "nameZh": "安阳"},
+      {"id": "zhengzhou", "nameEn": "Zhengzhou", "nameAr": "تشنغتشو", "nameZh": "郑州"}
+    ],
+    "dangerLevel": 2,
+    "travelCost": 50,
+    "travelYears": 1,
+    "specialty": "Imperial exams, commerce, orthodox crossroads",
+    "specialtyAr": "الاختبارات الإمبراطورية، التجارة، ملتقى الطرق"
+  },
+  {
+    "id": "MOUNTAINS",
+    "nameEn": "Sacred Mountains",
+    "nameAr": "الجبال المقدسة",
+    "nameZh": "山岳",
+    "descriptionEn": "Home to Wudang, Shaolin, Emei, and Kunlun — sanctuaries of cultivation.",
+    "descriptionAr": "موطن وودانغ وشاؤولين وإيميه وكونلون — معاقل الطوائف والزراعة الروحية.",
+    "descriptionZh": "武当、少林、峨眉、昆仑诸派盘踞之地，灵气充沛，隐士云集。",
+    "locations": [
+      {"id": "wudang_mountain", "nameEn": "Wudang Mountain", "nameAr": "جبل وودانغ", "nameZh": "武当山"},
+      {"id": "shaolin_temple", "nameEn": "Shaolin Temple", "nameAr": "معبد شاؤولين", "nameZh": "少林寺"},
+      {"id": "emei_mountain", "nameEn": "Emei Mountain", "nameAr": "جبل إيميه", "nameZh": "峨眉山"},
+      {"id": "kunlun_peak", "nameEn": "Kunlun Peak", "nameAr": "قمة كونلون", "nameZh": "昆仑峰"},
+      {"id": "hua_shan", "nameEn": "Mount Hua", "nameAr": "جبل هواشان", "nameZh": "华山"}
+    ],
+    "dangerLevel": 3,
+    "travelCost": 100,
+    "travelYears": 2,
+    "specialty": "Cultivation resources, hidden masters, sect grounds",
+    "specialtyAr": "موارد الزراعة الروحية، المعلمون المخفيون، مقار الطوائف"
+  },
+  {
+    "id": "DESERTS",
+    "nameEn": "Western Deserts",
+    "nameAr": "الصحاري الغربية",
+    "nameZh": "大漠",
+    "descriptionEn": "Endless dunes, Silk Road caravans, nomadic tribes, and desert bandits.",
+    "descriptionAr": "كثبان لا تنتهي، قوافل طريق الحرير، قبائل بدوية، وقطاع طرق شرسون.",
+    "descriptionZh": "西北大漠，驼铃古道，游牧部落与马匪横行，藏有西域奇功。",
+    "locations": [
+      {"id": "dunhuang", "nameEn": "Dunhuang", "nameAr": "دونهوانغ", "nameZh": "敦煌"},
+      {"id": "turpan", "nameEn": "Turpan", "nameAr": "توربان", "nameZh": "吐鲁番"},
+      {"id": "kashgar", "nameEn": "Kashgar", "nameAr": "كاشغر", "nameZh": "喀什"},
+      {"id": "hami", "nameEn": "Hami Oasis", "nameAr": "واحة هامي", "nameZh": "哈密"}
+    ],
+    "dangerLevel": 4,
+    "travelCost": 150,
+    "travelYears": 3,
+    "specialty": "Trade caravans, foreign manuals, sandstorms",
+    "specialtyAr": "قوافل التجارة، أساليب غربية، عواصف رملية"
+  },
+  {
+    "id": "FORESTS",
+    "nameEn": "Misty Forests",
+    "nameAr": "الأحراش الضبابية",
+    "nameZh": "密林",
+    "descriptionEn": "Ancient groves concealing spirit beasts, rare herbs, and Tang Clan outposts.",
+    "descriptionAr": "غابات قديمة تخفي وحوشاً روحية وأعشاباً نادرة ومخابئ عشيرة تانغ.",
+    "descriptionZh": "海宁幽林，瘴气弥漫，异兽出没，然灵草秘宝遍布其中。",
+    "locations": [
+      {"id": "dark_forest", "nameEn": "Dark Forest", "nameAr": "الغابة المظلمة", "nameZh": "黑森林"},
+      {"id": "misty_woods", "nameEn": "Misty Woods", "nameAr": "أحراش الضباب", "nameZh": "迷雾林"},
+      {"id": "ancient_grove", "nameEn": "Ancient Grove", "nameAr": "البستان العتيق", "nameZh": "古木林"},
+      {"id": "spirit_valley", "nameEn": "Spirit Valley", "nameAr": "وادي الأرواح", "nameZh": "灵谷"}
+    ],
+    "dangerLevel": 5,
+    "travelCost": 200,
+    "travelYears": 3,
+    "specialty": "Rare spirit herbs, demonic beasts, hidden treasures",
+    "specialtyAr": "أعشاب نادرة، وحوش شيطانية، كنوز مدفونة"
+  },
+  {
+    "id": "COASTS",
+    "nameEn": "Eastern Coasts",
+    "nameAr": "السواحل الشرقية",
+    "nameZh": "东海",
+    "descriptionEn": "Thriving ports, maritime guilds, sea pirates, and foreign curiosities.",
+    "descriptionAr": "موانئ مزدهرة، نقابات بحرية، قراصنة، وبضائع من وراء البحار.",
+    "descriptionZh": "海港繁华，商贾云集，亦常有海寇出没及海外奇术流传。",
+    "locations": [
+      {"id": "guangzhou", "nameEn": "Guangzhou", "nameAr": "قوانغتشو", "nameZh": "广州"},
+      {"id": "quanzhou", "nameEn": "Quanzhou", "nameAr": "تشوانتشو", "nameZh": "泉州"},
+      {"id": "ningbo", "nameEn": "Ningbo", "nameAr": "نينغبو", "nameZh": "宁波"},
+      {"id": "yangzhou", "nameEn": "Yangzhou", "nameAr": "يانغتشو", "nameZh": "扬州"}
+    ],
+    "dangerLevel": 3,
+    "travelCost": 100,
+    "travelYears": 2,
+    "specialty": "Maritime trade, overseas techniques, pirate raids",
+    "specialtyAr": "تجارة بحرية، فنون ما وراء البحار، غارات القراصنة"
+  },
+  {
+    "id": "COLD_LANDS",
+    "nameEn": "Frozen North",
+    "nameAr": "الأراضي المتجمدة",
+    "nameZh": "极北寒地",
+    "descriptionEn": "Relentless blizzards, northern frontier forts, and ice-forged martial paths.",
+    "descriptionAr": "عواصف ثلجية قاسية، حصون الحدود الشمالية، وطرق قتال مصقولة بالجليد.",
+    "descriptionZh": "千里冰封，朔风凛冽，乃磨砺意志与修炼极寒内功之绝佳苦寒地。",
+    "locations": [
+      {"id": "cold_frontier", "nameEn": "Cold Frontier", "nameAr": "الثغر البارد", "nameZh": "寒关"},
+      {"id": "ice_valley", "nameEn": "Ice Valley", "nameAr": "وادي الجليد", "nameZh": "冰谷"},
+      {"id": "tundra", "nameEn": "Northern Tundra", "nameAr": "التندرا الشمالية", "nameZh": "雪原"},
+      {"id": "northern_pass", "nameEn": "Northern Pass", "nameAr": "الممر الشمالي", "nameZh": "北境关隘"}
+    ],
+    "dangerLevel": 4,
+    "travelCost": 200,
+    "travelYears": 4,
+    "specialty": "Extreme survival, ice meridians, northern warriors",
+    "specialtyAr": "تحديات البقاء، طاقة الجليد، محاربو الشمال"
+  }
+]
