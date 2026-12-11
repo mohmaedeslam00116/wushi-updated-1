@@ -2,6 +2,7 @@ package com.example
 
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
+import com.wuxialife.wushi.core.designsystem.R
 import com.example.data.db.DatabaseModule
 import com.example.data.repository.ContentRepository
 import kotlinx.coroutines.runBlocking
