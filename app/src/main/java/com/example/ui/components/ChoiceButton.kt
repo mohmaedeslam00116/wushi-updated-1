@@ -292,13 +292,7 @@ fun ChoiceButton(
                 }
             }
 
-            AnimatedVisibility(
-                visible = requirements.isNotEmpty() && showRequirements,
-                enter = fadeIn(WuxiaMotion.fastSpec(reducedMotion)) +
-                    expandVertically(WuxiaMotion.fastSpec(reducedMotion)),
-                exit = fadeOut(WuxiaMotion.fastSpec(reducedMotion)) +
-                    shrinkVertically(WuxiaMotion.fastSpec(reducedMotion))
-            ) {
+            val reqContent: @Composable () -> Unit = {
                 Column(modifier = Modifier.padding(top = 6.dp).testTag("choice_requirements_expanded")) {
                     FlowRow(
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -332,6 +326,21 @@ fun ChoiceButton(
                             }
                         }
                     }
+                }
+            }
+            if (reducedMotion) {
+                if (requirements.isNotEmpty() && showRequirements) {
+                    reqContent()
+                }
+            } else {
+                AnimatedVisibility(
+                    visible = requirements.isNotEmpty() && showRequirements,
+                    enter = fadeIn(WuxiaMotion.fastSpec(false)) +
+                        expandVertically(WuxiaMotion.fastSpec(false)),
+                    exit = fadeOut(WuxiaMotion.fastSpec(false)) +
+                        shrinkVertically(WuxiaMotion.fastSpec(false))
+                ) {
+                    reqContent()
                 }
             }
 

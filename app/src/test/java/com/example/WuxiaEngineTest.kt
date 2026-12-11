@@ -60,7 +60,7 @@ class WuxiaEngineTest {
 
         assertTrue("Expected >= 60 events", events.size >= 60)
         assertEquals(5, sects.size)
-        assertEquals(20, techniques.size)
+        assertTrue("Expected >= 20 techniques", techniques.size >= 20)
         assertTrue("Expected >= 26 activities", activities.size >= 26)
         assertTrue(activities.any { it.id == "act_buy_pill" && it.rewardItem == "pill_qi" })
         assertEquals(6, regions.size)

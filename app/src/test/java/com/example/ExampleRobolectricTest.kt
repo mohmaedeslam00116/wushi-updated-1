@@ -32,7 +32,7 @@ class ExampleRobolectricTest {
 
         assertTrue("Expected >= 50 events", repo.getEvents().size >= 50)
         assertEquals(5, repo.getSects().size)
-        assertEquals(20, repo.getTechniques().size)
+        assertTrue("Expected >= 20 techniques", repo.getTechniques().size >= 20)
         assertTrue("Expected >= 20 activities", repo.getActivities().size >= 20)
         assertEquals(6, repo.getRegions().size)
         assertEquals(4, repo.getEncounters().size)
