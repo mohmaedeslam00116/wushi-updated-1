@@ -417,7 +417,7 @@ fun WuxiaAvatar(
                             drawLine(resolvedHair, Offset(cx + eyeDx - w * 0.032f, eyeY - h * 0.058f), Offset(cx + eyeDx + w * 0.038f, eyeY - h * 0.045f), strokeWidth = 1.4.dp.toPx(), cap = StrokeCap.Round)
                             drawLine(InkBase.copy(alpha = 0.35f), Offset(cx, h * 0.45f), Offset(cx - w * 0.008f, h * 0.51f), strokeWidth = 0.9.dp.toPx(), cap = StrokeCap.Round)
                             drawLine(InkBase.copy(alpha = 0.55f), Offset(cx - w * 0.042f, h * 0.555f), Offset(cx + w * 0.042f, h * 0.555f), strokeWidth = 1.2.dp.toPx(), cap = StrokeCap.Round)
-                            if (Trait.BEAUTIFUL in character.traits || Trait.CHARMING in character.traits) {
+                            if (Trait.BEAUTIFUL in character.traits || Trait.BEAUTIFUL in character.traits) {
                                 val blush = HealthCinnabar.copy(alpha = 0.16f * (1f - fade))
                                 drawCircle(blush, radius = w * 0.036f, center = Offset(cx - w * 0.105f, h * 0.495f))
                                 drawCircle(blush, radius = w * 0.036f, center = Offset(cx + w * 0.105f, h * 0.495f))

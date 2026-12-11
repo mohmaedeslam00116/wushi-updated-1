@@ -431,6 +431,8 @@ fun CharacterCreationScreen(
                                                     id = preset.id,
                                                     name = preset.name(lang),
                                                     gender = preset.gender,
+                                                    birthYear = 1120,
+                                                    currentAge = 16,
                                                     seed = preset.id.hashCode().toLong(),
                                                     traits = preset.traits
                                                 )

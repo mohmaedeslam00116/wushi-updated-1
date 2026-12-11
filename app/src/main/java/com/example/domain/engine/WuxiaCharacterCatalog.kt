@@ -99,7 +99,7 @@ object WuxiaCharacterCatalog {
             backstoryZh = "长于洛阳商贾世家，洞悉人心亦通商道。",
             gender = Gender.FEMALE,
             regionId = RegionId.CENTRAL_PLAINS,
-            traits = listOf(Trait.CHARMING, Trait.CUNNING),
+            traits = listOf(Trait.BEAUTIFUL, Trait.CUNNING),
             bonusSilver = 220L
         ),
         HeroPreset(
@@ -115,7 +115,7 @@ object WuxiaCharacterCatalog {
             backstoryZh = "出身码头市井，性情刚毅，最重江湖义气。",
             gender = Gender.MALE,
             regionId = RegionId.COASTS,
-            traits = listOf(Trait.BRAVE, Trait.HARDWORKING),
+            traits = listOf(Trait.BRAVE, Trait.AMBITIOUS),
             bonusSilver = 0L
         ),
         HeroPreset(
@@ -147,7 +147,7 @@ object WuxiaCharacterCatalog {
             backstoryZh = "幼随采药名宿学艺，遍览医典寻长生之道。",
             gender = Gender.MALE,
             regionId = RegionId.CENTRAL_PLAINS,
-            traits = listOf(Trait.GENIUS, Trait.KIND),
+            traits = listOf(Trait.GENIUS, Trait.COMPASSIONATE),
             bonusSilver = 100L
         ),
         HeroPreset(
@@ -180,8 +180,8 @@ object WuxiaCharacterCatalog {
             bioAr = "محارب مخضرم من وودانغ يفضّل السكون الداخلي على التفاخر الأجوف.",
             bioZh = "武当宿老，重内息静修而轻虚名。",
             sectId = "sect_wudang",
-            realm = Realm.QI_MANIPULATION,
-            traits = listOf(Trait.GENIUS, Trait.KIND),
+            realm = Realm.QI_ACCUMULATION,
+            traits = listOf(Trait.GENIUS, Trait.COMPASSIONATE),
             goal = NpcGoal.CULTIVATION,
             preferredTypes = setOf(RelationshipType.MASTER, RelationshipType.FRIEND)
         ),
@@ -197,7 +197,7 @@ object WuxiaCharacterCatalog {
             bioZh = "言语犀利却重情重义，通晓洛阳大小风闻。",
             sectId = null,
             realm = Realm.QI_ACCUMULATION,
-            traits = listOf(Trait.CHARMING, Trait.CUNNING),
+            traits = listOf(Trait.BEAUTIFUL, Trait.CUNNING),
             goal = NpcGoal.WEALTH,
             preferredTypes = setOf(RelationshipType.LOVER, RelationshipType.FRIEND, RelationshipType.ACQUAINTANCE)
         ),
@@ -212,8 +212,8 @@ object WuxiaCharacterCatalog {
             bioAr = "راهب زاهد من شاولين تحمل ضربات كفه ثقل أجراس المعبد.",
             bioZh = "少林高僧，掌力浑厚如古刹洪钟。",
             sectId = "sect_shaolin",
-            realm = Realm.SPIRIT_REFINING,
-            traits = listOf(Trait.KIND, Trait.HARDWORKING),
+            realm = Realm.INNER_FURNACE,
+            traits = listOf(Trait.COMPASSIONATE, Trait.AMBITIOUS),
             goal = NpcGoal.CULTIVATION,
             preferredTypes = setOf(RelationshipType.MASTER, RelationshipType.FRIEND)
         ),
@@ -244,9 +244,9 @@ object WuxiaCharacterCatalog {
             bioAr = "حرفي كتوم من عشيرة تانغ يتحدث بهدوء بينما يختبر آلياته السرية.",
             bioZh = "唐门机关奇才，言辞温和而暗器无双。",
             sectId = "sect_tang",
-            realm = Realm.QI_MANIPULATION,
+            realm = Realm.QI_ACCUMULATION,
             traits = listOf(Trait.CUNNING, Trait.GENIUS),
-            goal = NpcGoal.FAME,
+            goal = NpcGoal.POWER,
             preferredTypes = setOf(RelationshipType.RIVAL, RelationshipType.FRIEND, RelationshipType.ENEMY)
         ),
         DesignedNpcTemplate(
@@ -261,8 +261,8 @@ object WuxiaCharacterCatalog {
             bioZh = "丐帮豪侠，嗜酒重义，笑傲市井江湖。",
             sectId = "sect_beggar",
             realm = Realm.QI_ACCUMULATION,
-            traits = listOf(Trait.BRAVE, Trait.KIND),
-            goal = NpcGoal.FAME,
+            traits = listOf(Trait.BRAVE, Trait.COMPASSIONATE),
+            goal = NpcGoal.POWER,
             preferredTypes = setOf(RelationshipType.FRIEND, RelationshipType.ACQUAINTANCE)
         ),
         DesignedNpcTemplate(
@@ -278,7 +278,7 @@ object WuxiaCharacterCatalog {
             sectId = null,
             realm = Realm.QI_ACCUMULATION,
             traits = listOf(Trait.CUNNING, Trait.AMBITIOUS),
-            goal = NpcGoal.FAME,
+            goal = NpcGoal.POWER,
             preferredTypes = setOf(RelationshipType.RIVAL, RelationshipType.ENEMY, RelationshipType.ACQUAINTANCE)
         ),
         DesignedNpcTemplate(
@@ -292,8 +292,8 @@ object WuxiaCharacterCatalog {
             bioAr = "تداوي الجرحى في مزارات الغابة وتهدّئ اضطراب التشي بألحان الخيزران.",
             bioZh = "隐居林间施药救人，以竹笛清音抚平躁动真气。",
             sectId = "sect_emei",
-            realm = Realm.QI_MANIPULATION,
-            traits = listOf(Trait.KIND, Trait.BEAUTIFUL),
+            realm = Realm.QI_ACCUMULATION,
+            traits = listOf(Trait.COMPASSIONATE, Trait.BEAUTIFUL),
             goal = NpcGoal.CULTIVATION,
             preferredTypes = setOf(RelationshipType.LOVER, RelationshipType.FRIEND, RelationshipType.MASTER)
         ),
@@ -325,7 +325,7 @@ object WuxiaCharacterCatalog {
             bioZh = "工于诗画，实则将高深剑诀藏于山水题跋之中。",
             sectId = "sect_wudang",
             realm = Realm.QI_ACCUMULATION,
-            traits = listOf(Trait.GENIUS, Trait.CHARMING),
+            traits = listOf(Trait.GENIUS, Trait.BEAUTIFUL),
             goal = NpcGoal.CULTIVATION,
             preferredTypes = setOf(RelationshipType.LOVER, RelationshipType.FRIEND)
         ),
@@ -340,7 +340,7 @@ object WuxiaCharacterCatalog {
             bioAr = "باردة وحاسمة، لا تنسى دين دم أو عهدًا منقوضًا أبدًا.",
             bioZh = "性如寒冰，恩怨分明，誓言既出必践。",
             sectId = "sect_tang",
-            realm = Realm.QI_MANIPULATION,
+            realm = Realm.QI_ACCUMULATION,
             traits = listOf(Trait.CUNNING, Trait.BRAVE),
             goal = NpcGoal.REVENGE,
             preferredTypes = setOf(RelationshipType.ENEMY, RelationshipType.RIVAL, RelationshipType.LOVER)
@@ -357,7 +357,7 @@ object WuxiaCharacterCatalog {
             bioZh = "饱览群书，江湖名刃与失传秘籍皆如数家珍。",
             sectId = null,
             realm = Realm.BLOOD_CIRCULATION,
-            traits = listOf(Trait.GENIUS, Trait.KIND),
+            traits = listOf(Trait.GENIUS, Trait.COMPASSIONATE),
             goal = NpcGoal.CULTIVATION,
             preferredTypes = setOf(RelationshipType.MASTER, RelationshipType.ACQUAINTANCE)
         )
@@ -391,8 +391,8 @@ object WuxiaCharacterCatalog {
             type = RelationshipType.PARENT,
             meter = rng.nextInt(65..92),
             lastInteractionAge = 0,
-            goal = NpcGoal.FAMILY.name,
-            traits = listOf(Trait.HARDWORKING, Trait.BRAVE),
+            goal = NpcGoal.CULTIVATION.name,
+            traits = listOf(Trait.AMBITIOUS, Trait.BRAVE),
             cultivationRealm = Realm.BLOOD_CIRCULATION,
             titleEn = fatherTitles.first,
             titleAr = fatherTitles.second,
@@ -409,8 +409,8 @@ object WuxiaCharacterCatalog {
             type = RelationshipType.PARENT,
             meter = rng.nextInt(70..95),
             lastInteractionAge = 0,
-            goal = NpcGoal.FAMILY.name,
-            traits = listOf(Trait.KIND, Trait.GENIUS),
+            goal = NpcGoal.CULTIVATION.name,
+            traits = listOf(Trait.COMPASSIONATE, Trait.GENIUS),
             cultivationRealm = Realm.BLOOD_CIRCULATION,
             titleEn = motherTitles.first,
             titleAr = motherTitles.second,
