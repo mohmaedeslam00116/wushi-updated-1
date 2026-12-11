@@ -10,7 +10,9 @@ data class Stats(
     val reputation: Int = 5,
     val karma: Int = 0,
     val wealth: Long = 100L,
-    val charisma: Int = 45
+    val charisma: Int = 45,
+    val strength: Int = 50,
+    val luck: Int = 50
 ) {
     fun clamped(): Stats = copy(
         qi = qi.coerceIn(0, 150),
@@ -20,7 +22,9 @@ data class Stats(
         reputation = reputation.coerceIn(0, 150),
         karma = karma.coerceIn(-100, 100),
         wealth = wealth.coerceAtLeast(0L),
-        charisma = charisma.coerceIn(0, 150)
+        charisma = charisma.coerceIn(0, 150),
+        strength = strength.coerceIn(0, 150),
+        luck = luck.coerceIn(0, 150)
     )
 }
 @JsonClass(generateAdapter = true)

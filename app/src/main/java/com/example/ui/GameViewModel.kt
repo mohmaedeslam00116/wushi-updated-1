@@ -344,7 +344,8 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     fun resolveEventChoice(event: GameEvent, choice: EventChoice) {
         val current = _uiState.value.character ?: return
         val rng = SeededRNG(SeededRNG.getAgeSeed(current.seed, current.currentAge) + event.id.hashCode())
-        val (updated, result) = engine.eventEngine.resolveChoice(event, choice, current, rng)
+        val (resolvedChar, result) = engine.eventEngine.resolveChoice(event, choice, current, rng)
+        val updated = engine.resolveAscensionEventIfApplicable(event, choice, resolvedChar, result.isSuccess, rng)
 
         viewModelScope.launch {
             val remaining = if (!updated.isAlive) {

@@ -1321,6 +1321,7 @@ data class CharacterExpansionState(
     val activeStoryNodeId: String? = null,
     val missedOpportunitiesLog: List<String> = emptyList(),
     val worldState: WorldSimulationState = WorldSimulationState(),
+    val ascensionSeal: AscensionSealWorldState = AscensionSealWorldState(),
     // 5 strictly independent Birth, Root, Meridian, Physique, Talent & Fate Star fields
     val rootProfile: SpiritualRootProfile = SpiritualRootProfile(),
     val meridianProfile: MeridianProfile = MeridianProfile(),

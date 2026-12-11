@@ -50,7 +50,10 @@ data class EventChoice(
     val minWealth: Long? = null,
     val chance: Double = 1.0,
     val successConsequences: EventConsequences = EventConsequences(),
-    val failureConsequences: EventConsequences = EventConsequences()
+    val failureConsequences: EventConsequences = EventConsequences(),
+    val statCheckType: AscensionStatType? = null,
+    val statCheckThreshold: Int? = null,
+    val hideRequirementsInUi: Boolean = false
 ) {
     fun text(lang: AppLanguage): String = when (lang) {
         AppLanguage.ARABIC -> textAr

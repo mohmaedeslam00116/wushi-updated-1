@@ -42,52 +42,62 @@ enum class Realm(
     val labelAr: String,
     val labelZh: String,
     val stageNamesEn: List<String>,
-    val stageNamesAr: List<String>
+    val stageNamesAr: List<String>,
+    val baseMaxAge: Int = 80
 ) {
     QI_CONDENSATION(
         Dao.MARTIAL, 1, "Qi Condensation", "تكثيف التشي", "炼气期",
         listOf("Qi Sensing", "Meridian Gathering", "Dantian Condensation", "Qi Peak"),
-        listOf("تحسس التشي", "جمع المسارات", "تكثيف الدانتيان", "ذروة التشي")
+        listOf("تحسس التشي", "جمع المسارات", "تكثيف الدانتيان", "ذروة التشي"),
+        80
     ),
     FOUNDATION_ESTABLISHMENT(
         Dao.MARTIAL, 2, "Foundation Establishment", "تأسيس الأساس", "筑基期",
         listOf("Dao Pillar", "Jade Foundation", "Solid Vessel", "Foundation Apex"),
-        listOf("ركيزة الداو", "أساس اليشم", "تثبيت الوعاء", "ذروة التأسيس")
+        listOf("ركيزة الداو", "أساس اليشم", "تثبيت الوعاء", "ذروة التأسيس"),
+        120
     ),
     GOLDEN_CORE(
         Dao.ORIGIN, 3, "Golden Core", "النواة الذهبية", "金丹期",
         listOf("Core Embryo", "Nine-Turn Rotation", "Golden Radiance", "Core Perfection"),
-        listOf("بذرة النواة", "دوران التسع تحولات", "الإشراق الذهبي", "كمال النواة")
+        listOf("بذرة النواة", "دوران التسع تحولات", "الإشراق الذهبي", "كمال النواة"),
+        200
     ),
     NASCENT_SOUL(
         Dao.ORIGIN, 4, "Nascent Soul", "الروح الوليدة", "元婴期",
         listOf("Shattered Core", "Infant Spirit", "Out-of-Body Astral", "Nascent Zenith"),
-        listOf("تشقق النواة", "ولادة الروح", "خروج الطيف النجمي", "ذروة الوليدة")
+        listOf("تشقق النواة", "ولادة الروح", "خروج الطيف النجمي", "ذروة الوليدة"),
+        350
     ),
     SPIRIT_SEVERING(
         Dao.SPIRIT, 5, "Spirit Severing", "تقطيع الروح", "化神期",
         listOf("Spirit Transformation", "Severing Obstacles", "Domain Resonance", "Spirit Sovereign"),
-        listOf("تحول الروح", "قطع العوائق", "رنين المجال", "سيادة الروح")
+        listOf("تحول الروح", "قطع العوائق", "رنين المجال", "سيادة الروح"),
+        500
     ),
     VOID_REFINEMENT(
         Dao.SPIRIT, 6, "Void Refinement", "صقل الفراغ", "炼虚期",
         listOf("Spatial Fold", "Void Tempering", "Law Weaving", "Void Harmony"),
-        listOf("طي الفراغ", "صقل الخلاء", "نسج القوانين", "تناغم الفراغ")
+        listOf("طي الفراغ", "صقل الخلاء", "نسج القوانين", "تناغم الفراغ"),
+        700
     ),
     BODY_INTEGRATION(
         Dao.SPIRIT, 7, "Body Integration", "اندماج الجسد", "合体期",
         listOf("Flesh & Spirit Merge", "True Essence", "Great Vessel", "Integration Peak"),
-        listOf("توحيد الجسد والروح", "الجوهر الحق", "الوعاء الأعظم", "ذروة الاندماج")
-    ),
-    MAHAYANA(
-        Dao.PROFOUND, 8, "Mahayana", "الماهايانا", "大乘期",
-        listOf("Great Vehicle", "Dao Law Mirror", "Quasi-Immortal", "Mahayana Apex"),
-        listOf("المركبة العظمى", "مرآة قوانين الداو", "شبه الخلود", "قمة الماهايانا")
+        listOf("توحيد الجسد والروح", "الجوهر الحق", "الوعاء الأعظم", "ذروة الاندماج"),
+        900
     ),
     TRIBULATION_IMMORTAL(
-        Dao.PROFOUND, 9, "Tribulation Immortal", "عبور المحنة والخلود", "渡劫飞升",
-        listOf("Lightning Baptism", "Immortal Marrow", "Heavenly Gate", "Ascended Immortal"),
-        listOf("تعميد الصواعق", "النخاع الخالد", "بوابة السماء", "الخالد الصاعد")
+        Dao.PROFOUND, 8, "Tribulation Crossing", "عبور المحنة", "渡劫期",
+        listOf("Lightning Baptism", "Tribulation Temper", "Dao Resonance", "Tribulation Peak"),
+        listOf("تعميد الصواعق", "صقل المحنة", "رنين الداو", "ذروة العبور"),
+        1200
+    ),
+    MAHAYANA(
+        Dao.PROFOUND, 9, "Mahayana", "الماهايانا", "大乘期",
+        listOf("Great Vehicle", "Dao Law Mirror", "Quasi-Immortal", "Mahayana Apex"),
+        listOf("المركبة العظمى", "مرآة قوانين الداو", "شبه الخلود", "قمة الماهايانا"),
+        1800
     );
 
     val allowsInterRegionTravel: Boolean get() = order >= 4
@@ -265,3 +275,11 @@ enum class EquipmentQuality(
     IMMORTAL("Immortal Relic", "أثر خالد", "仙品", 1.85)
 }
 
+
+
+enum class AscensionStatType {
+    INTELLIGENCE,
+    STRENGTH,
+    CHARISMA,
+    LUCK
+}

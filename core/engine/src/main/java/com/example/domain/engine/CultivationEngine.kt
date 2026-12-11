@@ -40,7 +40,7 @@ class CultivationEngine(
         if (!birthDestinyEngine.hasSpiritualRoot(character)) return false
         if (character.expansion.meridianProfile.stage == MeridianStage.CLOSED) return false
         val c = character.cultivation
-        val atMax = c.realm == Realm.TRIBULATION_IMMORTAL && c.stage == Stage.PEAK && c.rank >= 9
+        val atMax = c.realm == Realm.MAHAYANA && c.stage == Stage.PEAK && c.rank >= 9
         val qiReady = c.qiCurrent >= (c.qiPool * 0.80).toInt()
         val pillReady = !requiresPillForNextBreakthrough(character) || hasBreakthroughPill(character)
         return !atMax &&

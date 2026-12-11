@@ -116,8 +116,19 @@ class EventEngine(
         val smartsBonus = if (Trait.GENIUS in character.traits) 0.05 else 0.0
         val dangerBonus = if (InnateTalentId.DANGER_SENSE in character.expansion.innateTalentIds && event.category in listOf("COMBAT", "ADVENTURE", "CRIME")) 0.05 else 0.0
         val herbBonus = if (InnateTalentId.HERB_HAND in character.expansion.innateTalentIds && event.category == "HEALTH") 0.07 else 0.0
-        val effectiveChance = (choice.chance + smartsBonus + dangerBonus + herbBonus + talentMods.eventSuccessBonus).coerceIn(0.05, 1.0)
-        val success = rng.nextBoolean(effectiveChance)
+        val success = if (choice.statCheckType != null && choice.statCheckThreshold != null) {
+            val threshold = choice.statCheckThreshold!!.coerceIn(100, 150)
+            val statVal = when (choice.statCheckType!!) {
+                com.example.data.model.AscensionStatType.INTELLIGENCE -> character.stats.smarts
+                com.example.data.model.AscensionStatType.STRENGTH -> character.stats.strength
+                com.example.data.model.AscensionStatType.CHARISMA -> character.stats.charisma
+                com.example.data.model.AscensionStatType.LUCK -> character.stats.luck
+            }
+            statVal >= threshold
+        } else {
+            val effectiveChance = (choice.chance + smartsBonus + dangerBonus + herbBonus + talentMods.eventSuccessBonus).coerceIn(0.05, 1.0)
+            rng.nextBoolean(effectiveChance)
+        }
         val rawCons = if (success) choice.successConsequences else choice.failureConsequences
         val cons = capStatGains(rawCons)
         val updated = applyConsequences(character, cons, event, success, rng)

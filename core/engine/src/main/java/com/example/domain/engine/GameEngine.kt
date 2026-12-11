@@ -70,7 +70,9 @@ class GameEngine(
     val dantianAndSoulEngine: DantianAndSoulEngine = DantianAndSoulEngine(birthDestinyEngine),
     val worldSimulationEngine: WorldSimulationEngine = WorldSimulationEngine(actionPointEngine, dantianAndSoulEngine, birthDestinyEngine),
     val alchemyEngine: AlchemyEngine = AlchemyEngine(birthDestinyEngine),
-    val storyEngine: StoryEngine = StoryEngine(actionPointEngine, worldSimulationEngine, dantianAndSoulEngine, birthDestinyEngine)
+    val storyEngine: StoryEngine = StoryEngine(actionPointEngine, worldSimulationEngine, dantianAndSoulEngine, birthDestinyEngine),
+    val ascensionSealEngine: AscensionSealEngine = AscensionSealEngine(),
+    val ascensionNarrativeEngine: AscensionSealNarrativeEngine = AscensionSealNarrativeEngine(ascensionSealEngine)
 ) {
 
     fun createNewCharacter(
@@ -218,7 +220,8 @@ class GameEngine(
             creationRerollsRemaining = rerollsRemaining,
             secretMarks = initialMarks,
             birthOmenId = omen?.id,
-            bodyTempering = BodyTemperingState(realmOrder = techInsightLvl.coerceIn(0, 12))
+            bodyTempering = BodyTemperingState(realmOrder = techInsightLvl.coerceIn(0, 12)),
+            ascensionSeal = ascensionSealEngine.initializeWorldCalendar(rng)
         ).let { exp ->
             if (soulUpLvl > 0) exp.copy(soul = exp.soul.copy(rank = (exp.soul.rank + soulUpLvl).coerceAtMost(14)))
             else exp
@@ -250,7 +253,9 @@ class GameEngine(
                 reputation = baseRep,
                 karma = baseKarma,
                 wealth = baseWealth,
-                charisma = charisma
+                charisma = charisma,
+                strength = (qi + 35).coerceIn(10, 150),
+                luck = (50 + luckLvl * 8).coerceIn(10, 150)
             ).clamped(),
             traits = combinedTraits,
             cultivation = Cultivation(
@@ -439,10 +444,16 @@ class GameEngine(
                 updatedChar = updatedChar.copy(lifeLog = (listOf(watchLog) + updatedChar.lifeLog).take(120))
             }
         }
+        // Silent world-calendar & Ascension Seal tick (never shows pending hint before Mahayana)
+        val updatedSealState = ascensionSealEngine.onAgeUpTick(updatedChar, ageRng)
+        updatedChar = updatedChar.copy(expansion = updatedChar.expansion.copy(ascensionSeal = updatedSealState))
+
         val events = if (wasImprisoned || updatedChar.expansion.activeStoryNodeId != null) {
             emptyList()
         } else {
-            eventEngine.getEventsForAge(nextAge, updatedChar, allEvents, ageRng).take(1)
+            val sealEvent = ascensionNarrativeEngine.nextExpansionEvent(updatedChar, ageRng)
+            if (sealEvent != null) listOf(sealEvent)
+            else eventEngine.getEventsForAge(nextAge, updatedChar, allEvents, ageRng).take(1)
         }
 
         // Phase 7: Jianghu Tick (reputation drift, sect promotion, bounty hunter ambush)
@@ -993,5 +1004,16 @@ class GameEngine(
         val talentMult = (1.0 + talentMods.combatPowerMod).coerceIn(0.85, 1.85)
 
         return ((realmScore + statsScore + bodyScore + gatesScore + techniquesScore + manualsScore + soulScore + equipScore + physiqueScore) * talentMult).toInt()
+    }
+
+    fun resolveAscensionEventIfApplicable(
+        event: GameEvent,
+        choice: EventChoice,
+        character: Character,
+        isSuccess: Boolean,
+        rng: SeededRNG
+    ): Character {
+        val choiceIndex = event.choices.indexOf(choice).coerceAtLeast(0)
+        return ascensionNarrativeEngine.onNodeResolved(character, event.id, choiceIndex, isSuccess, rng)
     }
 }

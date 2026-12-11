@@ -117,7 +117,9 @@ fun ChoiceButton(
         } to palette.dangerText
     }
 
-    val requirements = remember(choice, character, lang, arabicNumerals) {
+    val hideNumbers = choice.hideRequirementsInUi
+    val requirements = remember(choice, character, lang, arabicNumerals, hideNumbers) {
+        if (hideNumbers) return@remember emptyList<ChoiceRequirement>()
         buildList {
             choice.minQi?.let {
                 val n = formatNumber(it, arabicNumerals)
@@ -230,10 +232,10 @@ fun ChoiceButton(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = pctLabel,
+                        text = if (hideNumbers) "؟" else pctLabel,
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold,
-                        color = riskColor,
+                        color = if (hideNumbers) palette.accentGold else riskColor,
                         maxLines = 1,
                         softWrap = false
                     )
@@ -252,9 +254,13 @@ fun ChoiceButton(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = riskLabel,
+                            text = if (hideNumbers) when (lang) {
+                                AppLanguage.ARABIC -> "قرار مصيري"
+                                AppLanguage.ENGLISH -> "Fateful Choice"
+                                AppLanguage.CHINESE -> "宿命抉择"
+                            } else riskLabel,
                             style = MaterialTheme.typography.labelSmall,
-                            color = riskColor,
+                            color = if (hideNumbers) palette.accentGold else riskColor,
                             fontWeight = FontWeight.Bold,
                             maxLines = 1
                         )

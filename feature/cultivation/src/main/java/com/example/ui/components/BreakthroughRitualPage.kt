@@ -318,7 +318,7 @@ fun BreakthroughRitualPage(
                 // Requirements Checklist
                 item(key = "requirements") {
                     val qiRequired = (c.qiPool * 0.80).toInt()
-                    val atMax = c.realm == Realm.TRIBULATION_IMMORTAL && c.stage == Stage.PEAK && c.rank >= 9
+                    val atMax = c.realm == Realm.MAHAYANA && c.stage == Stage.PEAK && c.rank >= 9
                     val hasRoot = remember(character) { BirthDestinyEngine().hasSpiritualRoot(character) }
                     val meridiansOpen = character.expansion.meridianProfile.stage.order >= MeridianStage.OPEN.order
                     val checks = buildList {
