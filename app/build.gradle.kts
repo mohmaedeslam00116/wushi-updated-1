@@ -12,29 +12,40 @@ android {
     applicationId = "com.wuxialife.wushi"
     minSdk = 24
     targetSdk = 36
-    versionCode = 1
+    versionCode = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 1
     versionName = "1.0"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
 
   signingConfigs {
-    val releaseKeystorePath = System.getenv("KEYSTORE_PATH") ?: "${rootDir}/my-upload-key.jks"
-    if (file(releaseKeystorePath).exists()) {
+    val envKeystorePath = System.getenv("KEYSTORE_PATH")
+    val envStorePassword = System.getenv("STORE_PASSWORD") ?: "android"
+    val envKeyAlias = System.getenv("KEY_ALIAS") ?: "androiddebugkey"
+    val envKeyPassword = System.getenv("KEY_PASSWORD") ?: "android"
+
+    if (!envKeystorePath.isNullOrBlank() && file(envKeystorePath).exists()) {
       create("release") {
-        storeFile = file(releaseKeystorePath)
-        storePassword = System.getenv("STORE_PASSWORD")
-        keyAlias = "upload"
-        keyPassword = System.getenv("KEY_PASSWORD")
+        storeFile = file(envKeystorePath)
+        storePassword = envStorePassword
+        keyAlias = envKeyAlias
+        keyPassword = envKeyPassword
       }
-    }
-    val debugKeystoreFile = file("${rootDir}/debug.keystore")
-    if (debugKeystoreFile.exists()) {
-      create("debugConfig") {
-        storeFile = debugKeystoreFile
-        storePassword = "android"
-        keyAlias = "androiddebugkey"
-        keyPassword = "android"
+      getByName("debug") {
+        storeFile = file(envKeystorePath)
+        storePassword = envStorePassword
+        keyAlias = envKeyAlias
+        keyPassword = envKeyPassword
+      }
+    } else {
+      val debugKeystoreFile = file("${rootDir}/debug.keystore")
+      if (debugKeystoreFile.exists()) {
+        getByName("debug") {
+          storeFile = debugKeystoreFile
+          storePassword = "android"
+          keyAlias = "androiddebugkey"
+          keyPassword = "android"
+        }
       }
     }
   }
@@ -44,10 +55,10 @@ android {
       isCrunchPngs = false
       isMinifyEnabled = false
       proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-      signingConfigs.findByName("release")?.let { signingConfig = it }
+      signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
     }
     debug {
-      signingConfigs.findByName("debugConfig")?.let { signingConfig = it }
+      signingConfig = signingConfigs.getByName("debug")
     }
   }
   compileOptions {
