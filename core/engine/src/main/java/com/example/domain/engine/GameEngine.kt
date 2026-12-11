@@ -20,6 +20,7 @@ import com.example.data.model.DantianState
 import com.example.data.model.ElementRelation
 import com.example.data.model.EquipmentQuality
 import com.example.data.model.GameEvent
+import com.example.data.model.EventChoice
 import com.example.data.model.Gender
 import com.example.data.model.GossipItem
 import com.example.data.model.InnateTalentId
