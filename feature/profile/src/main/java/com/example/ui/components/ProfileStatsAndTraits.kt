@@ -389,6 +389,7 @@ fun TraitSealsRow(character: Character) {
 }
 
 
+@Composable
 fun UnifiedCharacterBiographyCard(
     character: Character,
     sect: com.example.data.model.SectInfo? = null,
