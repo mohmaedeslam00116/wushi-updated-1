@@ -517,63 +517,63 @@ private fun evaluateChoiceBlocker(
     birthEngine: BirthDestinyEngine,
     lang: AppLanguage
 ): String? {
-    if (choice.minSmarts != null && character.stats.smarts < choice.minSmarts) {
+    choice.minSmarts?.let { req -> if (character.stats.smarts < req) {
         return when (lang) {
-            AppLanguage.ARABIC -> "يتطلب ذكاء ${choice.minSmarts}+ (لديك ${character.stats.smarts})"
-            AppLanguage.ENGLISH -> "Requires Smarts ${choice.minSmarts}+"
-            AppLanguage.CHINESE -> "需要悟性 ${choice.minSmarts}+"
+            AppLanguage.ARABIC -> "يتطلب ذكاء $req+ (لديك ${character.stats.smarts})"
+            AppLanguage.ENGLISH -> "Requires Smarts $req+"
+            AppLanguage.CHINESE -> "需要悟性 $req+"
         }
-    }
-    if (choice.minHealth != null && character.stats.health < choice.minHealth) {
+    } }
+    choice.minHealth?.let { req -> if (character.stats.health < req) {
         return when (lang) {
-            AppLanguage.ARABIC -> "يتطلب جسد ${choice.minHealth}+ (لديك ${character.stats.health})"
-            AppLanguage.ENGLISH -> "Requires Body ${choice.minHealth}+"
-            AppLanguage.CHINESE -> "需要体魄 ${choice.minHealth}+"
+            AppLanguage.ARABIC -> "يتطلب جسد $req+ (لديك ${character.stats.health})"
+            AppLanguage.ENGLISH -> "Requires Body $req+"
+            AppLanguage.CHINESE -> "需要体魄 $req+"
         }
-    }
-    if (choice.minComprehension != null && character.cultivation.comprehension < choice.minComprehension) {
+    } }
+    choice.minComprehension?.let { req -> if (character.cultivation.comprehension < req) {
         return when (lang) {
-            AppLanguage.ARABIC -> "يتطلب استيعاب ${choice.minComprehension}+"
-            AppLanguage.ENGLISH -> "Requires Comprehension ${choice.minComprehension}+"
-            AppLanguage.CHINESE -> "需要领悟 ${choice.minComprehension}+"
+            AppLanguage.ARABIC -> "يتطلب استيعاب $req+"
+            AppLanguage.ENGLISH -> "Requires Comprehension $req+"
+            AppLanguage.CHINESE -> "需要领悟 $req+"
         }
-    }
-    if (choice.minQi != null && character.stats.qi < choice.minQi) {
+    } }
+    choice.minQi?.let { req -> if (character.stats.qi < req) {
         return when (lang) {
-            AppLanguage.ARABIC -> "يتطلب تشي ${choice.minQi}+"
-            AppLanguage.ENGLISH -> "Requires Qi ${choice.minQi}+"
-            AppLanguage.CHINESE -> "需要真气 ${choice.minQi}+"
+            AppLanguage.ARABIC -> "يتطلب تشي $req+"
+            AppLanguage.ENGLISH -> "Requires Qi $req+"
+            AppLanguage.CHINESE -> "需要真气 $req+"
         }
-    }
-    if (choice.minSilver != null && character.stats.wealth < choice.minSilver) {
+    } }
+    choice.minSilver?.let { req -> if (character.stats.wealth < req) {
         return when (lang) {
-            AppLanguage.ARABIC -> "تحتاج ${choice.minSilver} فضة"
-            AppLanguage.ENGLISH -> "Needs ${choice.minSilver} Silver"
-            AppLanguage.CHINESE -> "需要 ${choice.minSilver} 银两"
+            AppLanguage.ARABIC -> "تحتاج $req فضة"
+            AppLanguage.ENGLISH -> "Needs $req Silver"
+            AppLanguage.CHINESE -> "需要 $req 银两"
         }
-    }
-    if (choice.minReputation != null && character.stats.reputation < choice.minReputation) {
+    } }
+    choice.minReputation?.let { req -> if (character.stats.reputation < req) {
         return when (lang) {
-            AppLanguage.ARABIC -> "يتطلب سمعة ${choice.minReputation}+"
-            AppLanguage.ENGLISH -> "Requires Reputation ${choice.minReputation}+"
-            AppLanguage.CHINESE -> "需要声望 ${choice.minReputation}+"
+            AppLanguage.ARABIC -> "يتطلب سمعة $req+"
+            AppLanguage.ENGLISH -> "Requires Reputation $req+"
+            AppLanguage.CHINESE -> "需要声望 $req+"
         }
-    }
-    if (choice.minRelationMeter != null && character.relationships.none { it.isAlive && it.meter >= choice.minRelationMeter }) {
+    } }
+    choice.minRelationMeter?.let { req -> if (character.relationships.none { it.isAlive && it.meter >= req }) {
         return when (lang) {
-            AppLanguage.ARABIC -> "يتطلب علاقة حليف ${choice.minRelationMeter}+"
-            AppLanguage.ENGLISH -> "Requires ally bond ${choice.minRelationMeter}+"
-            AppLanguage.CHINESE -> "需要挚友羁绊 ${choice.minRelationMeter}+"
+            AppLanguage.ARABIC -> "يتطلب علاقة حليف $req+"
+            AppLanguage.ENGLISH -> "Requires ally bond $req+"
+            AppLanguage.CHINESE -> "需要挚友羁绊 $req+"
         }
-    }
-    if (choice.requiredTalentId != null) {
-        val reqTalent = runCatching { InnateTalentId.valueOf(choice.requiredTalentId) }.getOrNull()
+    } }
+    choice.requiredTalentId?.let { reqTalentId ->
+        val reqTalent = runCatching { InnateTalentId.valueOf(reqTalentId) }.getOrNull()
         val hasTalent = reqTalent != null && (
             reqTalent in character.expansion.innateTalentIds ||
                 character.traits.any { it.name == reqTalent.name }
             )
         if (!hasTalent) {
-            val name = reqTalent?.let { BirthAndPhysiqueCatalog.specFor(it).name(lang) } ?: choice.requiredTalentId
+            val name = reqTalent?.let { BirthAndPhysiqueCatalog.specFor(it).name(lang) } ?: reqTalentId
             return when (lang) {
                 AppLanguage.ARABIC -> "يتطلب موهبة: $name"
                 AppLanguage.ENGLISH -> "Requires talent: $name"
@@ -581,8 +581,8 @@ private fun evaluateChoiceBlocker(
             }
         }
     }
-    if (choice.requiredMeridianStage != null) {
-        val reqStage = runCatching { MeridianStage.valueOf(choice.requiredMeridianStage) }.getOrNull()
+    choice.requiredMeridianStage?.let { reqStageName ->
+        val reqStage = runCatching { MeridianStage.valueOf(reqStageName) }.getOrNull()
         if (reqStage != null && character.expansion.meridianProfile.stage.order < reqStage.order) {
             return when (lang) {
                 AppLanguage.ARABIC -> "يتطلب: ${reqStage.labelAr}"
@@ -612,14 +612,14 @@ private fun evaluateChoiceBlocker(
             AppLanguage.CHINESE -> "需要体质：$physName"
         }
     }
-    if (choice.requiredFateStar != null && character.expansion.fateStar?.name != choice.requiredFateStar) {
-        val starName = runCatching { FateStarId.valueOf(choice.requiredFateStar).nameAr }.getOrDefault(choice.requiredFateStar)
+    choice.requiredFateStar?.let { reqStar -> if (character.expansion.fateStar?.name != reqStar) {
+        val starName = runCatching { FateStarId.valueOf(reqStar).nameAr }.getOrDefault(reqStar)
         return when (lang) {
             AppLanguage.ARABIC -> "يتطلب نجم: $starName"
             AppLanguage.ENGLISH -> "Requires Fate Star"
             AppLanguage.CHINESE -> "需要命星"
         }
-    }
+    } }
     if (choice.requiredResourceId != null && (character.expansion.specialResources[choice.requiredResourceId] ?: 0) <= 0) {
         val resName = BirthAndPhysiqueCatalog.resourcesById[choice.requiredResourceId]?.let {
             if (lang == AppLanguage.ARABIC) it.nameAr else it.nameEn

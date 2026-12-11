@@ -2,6 +2,8 @@ package com.example.domain.engine
 
 import com.example.data.model.ActionPointState
 import com.example.data.model.ActionPointType
+import com.example.data.model.Gender
+import com.example.data.model.Trait
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -13,19 +15,17 @@ class DeterministicSimulationTest {
     fun `seeded rng produces identical sequence for same seed`() {
         val rngA = SeededRNG(42L)
         val rngB = SeededRNG(42L)
-        val seqA = (1..25).map { rngA.nextInt(1000) }
-        val seqB = (1..25).map { rngB.nextInt(1000) }
+        val seqA = (1..25).map { rngA.nextInt(0..999) }
+        val seqB = (1..25).map { rngB.nextInt(0..999) }
         assertEquals(seqA, seqB)
     }
 
     @Test
-    fun `seeded rng fork is deterministic`() {
-        val parentA = SeededRNG(999L)
-        val parentB = SeededRNG(999L)
-        val childA = parentA.fork("combat_turn_1")
-        val childB = parentB.fork("combat_turn_1")
-        assertEquals(childA.nextDouble(), childB.nextDouble(), 0.0)
-        assertEquals(childA.nextInt(500), childB.nextInt(500))
+    fun `seeded rng life and age seeds are deterministic`() {
+        val seedA = SeededRNG.generateLifeSeed("Lin", Gender.MALE, 1024, listOf(Trait.BRAVE))
+        val seedB = SeededRNG.generateLifeSeed("Lin", Gender.MALE, 1024, listOf(Trait.BRAVE))
+        assertEquals(seedA, seedB)
+        assertEquals(SeededRNG.getAgeSeed(seedA, 18), SeededRNG.getAgeSeed(seedB, 18))
     }
 
     @Test
