@@ -259,49 +259,49 @@ class StoryEngine(
                 messageAr = "يتطلب هذا الخيار ذكاءً/فطنة لا تقل عن $req (الحالي ${character.stats.smarts}).",
                 messageEn = "Requires at least $req Smarts (current ${character.stats.smarts})."
             )
-        }
+        } }
         choice.minHealth?.let { req -> if (character.stats.health < req) {
             return StoryStepResult(
                 succeeded = false, character = character, nextNode = node,
                 messageAr = "يتطلب هذا الخيار جسداً/تحملاً لا يقل عن $req (الحالي ${character.stats.health}).",
                 messageEn = "Requires Body >= $req (current ${character.stats.health})."
             )
-        }
+        } }
         choice.minComprehension?.let { req -> if (character.cultivation.comprehension < req) {
             return StoryStepResult(
                 succeeded = false, character = character, nextNode = node,
                 messageAr = "يتطلب هذا الخيار فهماً واستيعاباً لا يقل عن $req (الحالي ${character.cultivation.comprehension}).",
                 messageEn = "Requires Comprehension >= $req (current ${character.cultivation.comprehension})."
             )
-        }
+        } }
         choice.minQi?.let { req -> if (character.stats.qi < req) {
             return StoryStepResult(
                 succeeded = false, character = character, nextNode = node,
                 messageAr = "يتطلب هذا الخيار تشي لا يقل عن $req (الحالي ${character.stats.qi}).",
                 messageEn = "Requires at least $req Qi."
             )
-        }
+        } }
         choice.minSilver?.let { req -> if (character.stats.wealth < req) {
             return StoryStepResult(
                 succeeded = false, character = character, nextNode = node,
                 messageAr = "تحتاج $req فضة لتنفيذ هذا القرار (تملك ${character.stats.wealth}).",
                 messageEn = "Requires $req silver."
             )
-        }
+        } }
         choice.minReputation?.let { req -> if (character.stats.reputation < req) {
             return StoryStepResult(
                 succeeded = false, character = character, nextNode = node,
                 messageAr = "يتطلب هذا المسار سمعة لا تقل عن $req (الحالية ${character.stats.reputation}).",
                 messageEn = "Requires Reputation >= $req."
             )
-        }
+        } }
         choice.minRelationMeter?.let { req -> if (character.relationships.none { it.isAlive && it.meter >= req }) {
             return StoryStepResult(
                 succeeded = false, character = character, nextNode = node,
                 messageAr = "يتطلب علاقة متينة مع حليف أو قريب بمودة لا تقل عن $req.",
                 messageEn = "Requires an alive relationship with meter >= $req."
             )
-        }
+        } }
         choice.requiredTalentId?.let { reqTalentId ->
             val reqTalent = runCatching { InnateTalentId.valueOf(reqTalentId) }.getOrNull()
             val hasTalent = reqTalent != null && (
