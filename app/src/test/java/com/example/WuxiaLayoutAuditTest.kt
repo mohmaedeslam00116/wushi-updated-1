@@ -447,11 +447,12 @@ class WuxiaLayoutAuditTest {
         assertTrue("EventDialog choices pane ${choicesBounds.height} exceeded 40% of 640dp (256dp)", choicesBounds.height.value <= 257f)
 
         // Requirements collapsed initially; expand on tap
-        composeRule.onNodeWithTag("choice_requirements_expanded").assertDoesNotExist()
+        composeRule.onNodeWithTag("choice_requirements_expanded", useUnmergedTree = true).assertDoesNotExist()
         composeRule.onAllNodesWithTag("choice_requirements_toggle").onFirst().performSemanticsAction(SemanticsActions.OnClick)
+        composeRule.mainClock.advanceTimeBy(100)
         composeRule.waitForIdle()
-        composeRule.onNodeWithTag("choice_requirements_expanded").assertExists()
-        composeRule.onNodeWithTag("choice_requirements_expanded").assertIsDisplayed()
+        composeRule.onNodeWithTag("choice_requirements_expanded", useUnmergedTree = true).assertExists()
+        composeRule.onNodeWithTag("choice_requirements_expanded", useUnmergedTree = true).assertIsDisplayed()
     }
 
     @Test

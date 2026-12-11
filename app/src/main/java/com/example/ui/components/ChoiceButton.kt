@@ -292,45 +292,9 @@ fun ChoiceButton(
                 }
             }
 
-            val reqContent: @Composable () -> Unit = {
-                Column(modifier = Modifier.fillMaxWidth().padding(top = 6.dp).testTag("choice_requirements_expanded")) {
-                    FlowRow(
-                        horizontalArrangement = Arrangement.spacedBy(6.dp),
-                        verticalArrangement = Arrangement.spacedBy(4.dp)
-                    ) {
-                        requirements.forEach { req ->
-                            val chipColor = if (req.met) semantic.positive else palette.dangerText
-                            Surface(
-                                shape = RoundedCornerShape(6.dp),
-                                color = chipColor.copy(alpha = if (req.met) 0.14f else 0.12f),
-                                shadowElevation = 0.dp,
-                                border = BorderStroke(0.5.dp, chipColor.copy(alpha = if (req.met) 0.55f else 0.50f))
-                            ) {
-                                Row(
-                                    modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(4.dp)
-                                ) {
-                                    Icon(
-                                        imageVector = if (req.met) Icons.Default.CheckCircle else Icons.Default.Lock,
-                                        contentDescription = null,
-                                        tint = chipColor,
-                                        modifier = Modifier.size(12.dp)
-                                    )
-                                    Text(
-                                        text = req.label,
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = if (req.met) semantic.positive else palette.dangerText
-                                    )
-                                }
-                            }
-                        }
-                    }
-                }
-            }
             if (reducedMotion) {
                 if (requirements.isNotEmpty() && showRequirements) {
-                    reqContent()
+                    ChoiceRequirementsBox(requirements = requirements)
                 }
             } else {
                 AnimatedVisibility(
@@ -340,7 +304,7 @@ fun ChoiceButton(
                     exit = fadeOut(WuxiaMotion.fastSpec(false)) +
                         shrinkVertically(WuxiaMotion.fastSpec(false))
                 ) {
-                    reqContent()
+                    ChoiceRequirementsBox(requirements = requirements)
                 }
             }
 
@@ -378,6 +342,53 @@ fun ChoiceButton(
                             text = "✕ $failSummary",
                             style = MaterialTheme.typography.labelSmall,
                             color = palette.dangerText
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ChoiceRequirementsBox(requirements: List<ChoiceRequirement>) {
+    val palette = WuxiaTheme.colors
+    val semantic = WuxiaTheme.semanticColors
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 6.dp)
+            .testTag("choice_requirements_expanded")
+    ) {
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            requirements.forEach { req ->
+                val chipColor = if (req.met) semantic.positive else palette.dangerText
+                Surface(
+                    shape = RoundedCornerShape(6.dp),
+                    color = chipColor.copy(alpha = if (req.met) 0.14f else 0.12f),
+                    shadowElevation = 0.dp,
+                    border = BorderStroke(0.5.dp, chipColor.copy(alpha = if (req.met) 0.55f else 0.50f))
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        Icon(
+                            imageVector = if (req.met) Icons.Default.CheckCircle else Icons.Default.Lock,
+                            contentDescription = null,
+                            tint = chipColor,
+                            modifier = Modifier.size(12.dp)
+                        )
+                        Text(
+                            text = req.label,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = if (req.met) semantic.positive else palette.dangerText
                         )
                     }
                 }
