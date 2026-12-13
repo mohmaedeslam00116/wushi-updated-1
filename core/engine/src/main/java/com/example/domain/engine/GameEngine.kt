@@ -153,7 +153,7 @@ class GameEngine(
         )
         val mother = NpcRelationship(
             npcId = "npc_mother_${rng.nextInt(100..999)}",
-            name = listOf("السيدة شين", "السيدة ليان", "السيدة باي", "السيدة تشينغ", "السيدة مو", "السيدة يو")[rng.nextInt(6)],
+            name = listOf("السيدة شين", "السيدة ليان", "السيدة باي", "السيدة تشينغ", "السيدة مو", "السيدة يو")[rng.nextInt(0..5)],
             gender = Gender.FEMALE,
             age = rng.nextInt(22..32),
             type = RelationshipType.PARENT,

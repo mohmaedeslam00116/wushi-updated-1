@@ -6,7 +6,11 @@ import com.example.data.model.Character
 import com.example.data.model.Cultivation
 import com.example.data.model.CultivationManualCatalog
 import com.example.data.model.CultivationManualInfo
+import com.example.data.model.CombatStatusEffect
 import com.example.data.model.CultivationMethodSpec
+import com.example.data.model.CustomTechniqueDef
+import com.example.data.model.ManualProgressState
+import com.example.data.model.TalentRarity
 import com.example.data.model.ElementRelation
 import com.example.data.model.InnateTalentId
 import com.example.data.model.LifeLogEntry
@@ -499,7 +503,7 @@ class CultivationEngine(
             CombatStatusEffect.STUN,
             CombatStatusEffect.QI_BURN,
             CombatStatusEffect.ARMOR_BREAK
-        )[rng.nextInt(4)]
+        )[rng.nextInt(0..3)]
         val dodge = if (isSupport) (0.14 + clampedRealm * 0.02).coerceAtMost(0.35) else 0.04
         val effectAr = when {
             category == "MOVEMENT" -> "يزيد المراوغة بنسبة ${(dodge * 100).toInt()}% دون نقاط قوة هجومية"
@@ -512,7 +516,7 @@ class CultivationEngine(
             else -> "Special effect: ${statusEffect?.labelEn ?: "Armor Break"}"
         }
         val custom = CustomTechniqueDef(
-            id = "custom_tech_${character.currentAge}_${rng.nextInt(10000)}",
+            id = "custom_tech_${character.currentAge}_${rng.nextInt(0..9999)}",
             nameEn = nameEn.ifBlank { "Custom ${category.lowercase()} Art" },
             nameAr = nameAr.ifBlank { "تقنية مبتكرة" },
             nameZh = "自创武学",

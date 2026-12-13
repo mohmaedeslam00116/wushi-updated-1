@@ -68,10 +68,10 @@ enum class AmbientMood(@RawRes val resId: Int) {
     companion object {
         fun forRegion(region: RegionId?): AmbientMood = when (region) {
             RegionId.MOUNTAINS, RegionId.IMMORTAL_SKY_DOMINION -> WIND
-            RegionId.FORESTS, RegionId.HEAVENLY_SOUTH_EXPANSE -> BIRDS
+            RegionId.FORESTS, RegionId.HEAVENLY_SOUTH_EXPANSE, RegionId.SOUTHERN_BORDER -> BIRDS
             RegionId.DESERTS -> DESERT
             RegionId.COASTS, RegionId.ABYSSAL_DEMON_SEA -> WAVES
-            RegionId.COLD_LANDS -> SNOW
+            RegionId.COLD_LANDS, RegionId.NORTHERN_PLAINS -> SNOW
             RegionId.CENTRAL_PLAINS, RegionId.EASTERN_SPIRIT_CONTINENT, null -> RAIN
         }
     }

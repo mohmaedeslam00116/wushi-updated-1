@@ -70,7 +70,7 @@ class WorldSimulationEngine(
         val archetypes = listOf("TALENTED_RASH", "PATIENT_OPPORTUNIST", "RIGHTEOUS_DISCIPLINED")
         val pickedNames = rivalNamesPool.shuffled(java.util.Random(seed)).take(3)
         val generatedRivals = pickedNames.mapIndexed { idx, rName ->
-            val bg = backgrounds[rng.nextInt(backgrounds.size)]
+            val bg = backgrounds[rng.nextInt(0 until backgrounds.size)]
             val arch = archetypes[idx % archetypes.size]
             AutonomousRival(
                 id = "rival_${seed}_${idx}",

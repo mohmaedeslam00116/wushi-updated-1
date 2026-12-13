@@ -165,6 +165,16 @@ fun BreakthroughRitualPage(
             AppLanguage.ENGLISH -> "Glacial North · Pure Stillness Concentration"
             AppLanguage.CHINESE -> "极北冰原 · 冰心净念入定"
         }
+        RegionId.NORTHERN_PLAINS -> when (lang) {
+            AppLanguage.ARABIC -> "السهول الشمالية · رياح صافية وثبات روحي"
+            AppLanguage.ENGLISH -> "Northern Plains · Crisp Winds & Spiritual Steadiness"
+            AppLanguage.CHINESE -> "北原风脉 · 气沉丹田"
+        }
+        RegionId.SOUTHERN_BORDER -> when (lang) {
+            AppLanguage.ARABIC -> "الحدود الجنوبية · طاقة برية متدفقة"
+            AppLanguage.ENGLISH -> "Southern Border · Untamed Verdant Qi"
+            AppLanguage.CHINESE -> "南疆灵境 · 生机盎然"
+        }
         RegionId.CENTRAL_PLAINS -> when (lang) {
             AppLanguage.ARABIC -> "السهول الوسطى · أساس فاني متوازن"
             AppLanguage.ENGLISH -> "Central Plains · Balanced Mortal Foundation"

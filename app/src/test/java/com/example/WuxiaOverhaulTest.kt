@@ -139,7 +139,7 @@ class WuxiaOverhaulTest {
             isFriendlyOrTournament = true
         )
         val (_, _, weaponRes) = combatEngine.resolveCombatTurn(fighter, session, CombatActionMode.STRIKE, swordTech, AppLanguage.ARABIC, SeededRNG(1L))
-        assertTrue(weaponRes.message.contains("سيف"))
+        assertTrue((weaponRes as? com.example.data.model.CombatResult.Failed)?.reason?.contains("سيف") == true)
 
         val (afterMistake, endedSession, _) = combatEngine.resolveCombatTurn(fighter, session, CombatActionMode.DELIBERATE_MISTAKE, null, AppLanguage.ARABIC, SeededRNG(1L))
         assertTrue(endedSession.isFinished)

@@ -4,6 +4,7 @@ import com.example.data.model.AppLanguage
 import com.example.data.model.AutonomousRival
 import com.example.data.model.BirthAndPhysiqueCatalog
 import com.example.data.model.Character
+import com.example.data.model.CharacterBackground
 import com.example.data.model.CombatEncounterInfo
 import com.example.data.model.CombatResult
 import com.example.data.model.CombatSession
@@ -31,9 +32,9 @@ class CombatEngine(
 
     fun terrainForRegion(region: RegionId): TerrainType = when (region) {
         RegionId.MOUNTAINS, RegionId.IMMORTAL_SKY_DOMINION -> TerrainType.MOUNTAIN
-        RegionId.FORESTS, RegionId.HEAVENLY_SOUTH_EXPANSE -> TerrainType.FOREST
+        RegionId.FORESTS, RegionId.HEAVENLY_SOUTH_EXPANSE, RegionId.SOUTHERN_BORDER -> TerrainType.FOREST
         RegionId.DESERTS -> TerrainType.DESERT
-        RegionId.CENTRAL_PLAINS, RegionId.COASTS, RegionId.COLD_LANDS,
+        RegionId.CENTRAL_PLAINS, RegionId.NORTHERN_PLAINS, RegionId.COASTS, RegionId.COLD_LANDS,
         RegionId.EASTERN_SPIRIT_CONTINENT, RegionId.ABYSSAL_DEMON_SEA -> TerrainType.CITY
     }
 
@@ -597,8 +598,9 @@ class CombatEngine(
     }
 
     fun hasMatchingWeapon(character: Character, tech: TechniqueInfo): Boolean {
-        if (tech.category != "WEAPON" || tech.requiredWeaponType.isNullOrBlank()) return true
-        val req = tech.requiredWeaponType.uppercase()
+        val reqType = tech.requiredWeaponType
+        if (tech.category != "WEAPON" || reqType.isNullOrBlank()) return true
+        val req = reqType.uppercase()
         return character.inventory.any { item ->
             if (item.quantity <= 0) return@any false
             val text = (item.id + " " + item.nameEn + " " + item.nameAr + " " + item.type).lowercase()
@@ -632,19 +634,20 @@ class CombatEngine(
             return false to "لم يبدأ اللاعب عداءً مُؤلِماً يدفع الخصم للمجازفة بالقتل."
         }
         var killScore = 40
-        val closeAllies = character.relationships.count { it.isAlive && it.intimacy >= 60 }
+        val closeAllies = character.relationships.count { it.isAlive && it.meter >= 60 }
         killScore -= closeAllies * 10
         if (character.expansion.background in listOf(
-                CharacterBackground.NOBLE_EXILE,
-                CharacterBackground.SECT_ORPHAN,
-                CharacterBackground.MERCHANT_HEIR
+                CharacterBackground.MARTIAL_FAMILY,
+                CharacterBackground.MERCHANT_FAMILY,
+                CharacterBackground.NOBLE_SERVANT,
+                CharacterBackground.SMALL_SCHOOL_STUDENT
             )
         ) {
             killScore -= 15
         }
         if (session.witnessesCount > 0) killScore -= session.witnessesCount * 12
         if (character.stats.reputation >= 50) killScore -= 15
-        val heirPower = character.expansion.disciples.maxOfOrNull { it.realm.order } ?: 0
+        val heirPower = character.expansion.disciples.maxOfOrNull { (it.talent / 20).coerceAtLeast(1) } ?: 0
         if (heirPower >= session.enemyRealmOrder) killScore -= 18
 
         val shouldKill = killScore > 0
@@ -670,10 +673,10 @@ class CombatEngine(
                 return Triple(
                     character,
                     session.copy(logs = session.logs + msg),
-                    CombatResult(playerWon = false, message = msg)
+                    CombatResult.Failed(msg)
                 )
             }
-            val scenarioRoll = rng.nextInt(3)
+            val scenarioRoll = rng.nextInt(0..2)
             val scenarioText = when (scenarioRoll) {
                 0 -> "تعمدتَ ترك ثغرة في وقفتك خلال النزال الودي ليحفظ الخصم ماء وجهه أمام الحضور؛ فكسبتَ احترامه وارتفعت سمعتك (+4 سمعة)."
                 1 -> "أبطأتَ ضربتك في اللحظة الأخيرة وأظهرتَ تراجعاً تكتيكياً؛ فظن الخصم أنه تفوّق وكشف عن أسلوبه الحقيقي (+3 ذكاء)."
@@ -693,7 +696,7 @@ class CombatEngine(
             return Triple(
                 character.copy(stats = updatedStats),
                 updatedSession,
-                CombatResult(playerWon = false, message = scenarioText)
+                CombatResult.Miss(qiSpent = 0)
             )
         }
 
@@ -703,7 +706,7 @@ class CombatEngine(
             return Triple(
                 character,
                 session.copy(logs = session.logs + msg),
-                CombatResult(playerWon = false, message = msg)
+                CombatResult.Failed(msg)
             )
         }
 
@@ -722,7 +725,7 @@ class CombatEngine(
                     cultivation = newCult
                 ),
                 session.copy(logs = session.logs + msg),
-                CombatResult(playerWon = false, message = msg)
+                CombatResult.Miss(qiSpent = qiSpend)
             )
         }
 
