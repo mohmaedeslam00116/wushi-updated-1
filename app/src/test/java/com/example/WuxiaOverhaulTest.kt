@@ -99,7 +99,7 @@ class WuxiaOverhaulTest {
             currentAge = 40,
             cultivation = lowRealm.cultivation.copy(realm = Realm.NASCENT_SOUL) // order 4
         )
-        val (forged, _) = cultivationEngine.createCustomTechnique(realm4, "سيف السماء", "Sky Sword", "EXTERNAL", 9, TalentRarity.EPIC, SeededRNG(2L))
+        val (forged, _) = cultivationEngine.createCustomTechnique(realm4, "سيف السماء", "Sky Sword", "EXTERNAL", 9, TalentRarity.PROFOUND, SeededRNG(2L))
         assertEquals(1, forged.expansion.customTechniques.size)
         assertTrue(forged.expansion.customTechniques.first().realmOrder <= 6) // max +2 realms
         assertEquals(90, forged.expansion.customTechniqueCooldownUntilAge)

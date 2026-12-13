@@ -489,20 +489,14 @@ class CultivationEngine(
         val maxAllowedRealm = (character.cultivation.realm.order + 2).coerceAtMost(9)
         val clampedRealm = targetRealmOrder.coerceIn(character.cultivation.realm.order, maxAllowedRealm)
         val isSupport = category == "MOVEMENT" || category == "DEFENSE"
-        val rarityMult = when (rarity) {
-            TalentRarity.MORTAL -> 1.0
-            TalentRarity.RARE -> 1.25
-            TalentRarity.EPIC -> 1.50
-            TalentRarity.LEGENDARY -> 1.85
-            TalentRarity.MYTHIC -> 2.25
-        }
+        val rarityMult = rarity.powerMultiplier
         val power = if (isSupport) 0 else ((35 + clampedRealm * 18) * rarityMult).toInt()
         val qiCost = (8 + clampedRealm * 3).coerceAtMost(45)
         val statusEffect = if (isSupport) null else listOf(
             CombatStatusEffect.BLEED,
             CombatStatusEffect.STUN,
-            CombatStatusEffect.QI_BURN,
-            CombatStatusEffect.ARMOR_BREAK
+            CombatStatusEffect.BURN,
+            CombatStatusEffect.POISON
         )[rng.nextInt(0..3)]
         val dodge = if (isSupport) (0.14 + clampedRealm * 0.02).coerceAtMost(0.35) else 0.04
         val effectAr = when {
