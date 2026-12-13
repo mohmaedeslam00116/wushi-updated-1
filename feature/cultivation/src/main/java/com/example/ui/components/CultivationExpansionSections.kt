@@ -33,6 +33,9 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -882,7 +885,7 @@ fun BodyTemperingAndGatesSection(
         }
 
         // 3) 12 Body Gates List
-        val nextLockedGate = BodyGateCatalog.gates.firstOrNull { it.index !in bodyState.unlockedGateIndices }
+        val nextLockedGate = BodyGateCatalog.gates.firstOrNull { it.index !in bt.openedGates }
         if (nextLockedGate == null) {
             Text(
                 text = if (lang == AppLanguage.ARABIC) "تم فتح جميع البوابات الاثنتي عشرة بنجاح!" else "All 12 Body Gates Unlocked!",

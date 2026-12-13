@@ -931,7 +931,7 @@ fun CharacterCreationScreen(
                                                 verticalArrangement = Arrangement.spacedBy(6.dp)
                                             ) {
                                                 seedPresets.forEach { (presetLabel, presetCode) ->
-                                                    val isSel = customSeedInput == presetCode
+                                                    val isSel = seedInput == presetCode
                                                     Surface(
                                                         shape = RoundedCornerShape(8.dp),
                                                         color = if (isSel) palette.cinnabar else palette.elevated,
@@ -939,7 +939,7 @@ fun CharacterCreationScreen(
                                                         modifier = Modifier.clickable {
                                                             feedback.tapTick()
                                                             useDailySeed = false
-                                                            customSeedInput = presetCode
+                                                            seedInput = presetCode
                                                         }
                                                     ) {
                                                         Text(
@@ -956,7 +956,7 @@ fun CharacterCreationScreen(
                                                     feedback.tapTick()
                                                     useDailySeed = false
                                                     val rnd = kotlin.random.Random(System.nanoTime()).nextInt(100000, 999999)
-                                                    customSeedInput = rnd.toString()
+                                                    seedInput = rnd.toString()
                                                     traits = Trait.entries.shuffled(kotlin.random.Random(rnd.toLong())).take(2)
                                                 },
                                                 text = when (lang) {

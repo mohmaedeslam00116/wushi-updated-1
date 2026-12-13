@@ -1491,19 +1491,24 @@ fun ActivitiesScreen(
                                     color = palette.accentGold
                                 )
                                 wildActs.forEach { act ->
+                                    val runnable = isActivityAvailableWithAp(character, act)
+                                    val (costIcon, costText) = compactActivityCost(act, arabicNumerals, lang)
                                     WuxiaRichActivityCard(
                                         title = act.name(lang),
-                                        subtitle = act.desc(lang),
+                                        subtitle = act.description(lang),
                                         leadingIcon = Icons.Default.Explore,
                                         leadingTint = palette.accentGold,
-                                        costIcon = Icons.Default.Bolt,
-                                        costLabel = if (lang == AppLanguage.ARABIC) "١ نقطة استكشاف" else "1 Exploration AP",
-                                        costTint = palette.textSecondary,
-                                        enabled = canPerformActivity(act),
+                                        costIcon = costIcon,
+                                        costLabel = costText,
+                                        costTint = if (runnable) palette.accentGold else palette.dangerText,
+                                        enabled = runnable,
                                         selected = false,
                                         onClick = {
-                                            quickModal = null
-                                            onPerformActivity(act)
+                                            if (runnable) {
+                                                practicedThisYearIds = practicedThisYearIds + act.id
+                                                onExecuteActivity(act)
+                                                quickModal = null
+                                            }
                                         }
                                     )
                                 }

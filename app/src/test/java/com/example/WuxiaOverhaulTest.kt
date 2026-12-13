@@ -6,6 +6,8 @@ import com.example.data.model.CultivationManualCatalog
 import com.example.data.model.LongTermInjury
 import com.example.data.model.Realm
 import com.example.data.model.RegionId
+import com.example.data.model.RegionInfo
+import com.example.data.model.Trait
 import com.example.data.model.TalentRarity
 import com.example.data.model.TechniqueInfo
 import com.example.domain.engine.CombatActionMode
@@ -25,6 +27,22 @@ class WuxiaOverhaulTest {
     private val cultivationEngine = CultivationEngine()
     private val combatEngine = CombatEngine()
     private val worldEngine = WorldSimulationEngine()
+
+    private val defaultRegion = RegionInfo(
+        id = "CENTRAL_PLAINS",
+        nameEn = "Central Plains",
+        nameAr = "القارة الوسطى",
+        nameZh = "中州",
+        descriptionEn = "",
+        descriptionAr = "",
+        descriptionZh = "",
+        locations = emptyList(),
+        dangerLevel = 1,
+        travelCost = 0L,
+        travelYears = 0,
+        specialty = "",
+        specialtyAr = ""
+    )
 
     @Test
     fun activeRegionsAreExactlyFive() {
@@ -50,9 +68,11 @@ class WuxiaOverhaulTest {
         val child = gameEngine.createNewCharacter(
             name = "تست",
             gender = com.example.data.model.Gender.MALE,
+            startingRegion = defaultRegion,
+            traits = listOf(Trait.BRAVE),
             customSeed = 108420L
         ).copy(currentAge = 4)
-        val (nextChild, _) = worldEngine.advanceWorldDay(child, SeededRNG(108420L))
+        val (nextChild, _) = worldEngine.tickDay(child, SeededRNG(108420L))
         assertTrue(nextChild.expansion.missedOpportunitiesLog.isEmpty())
     }
 
@@ -61,6 +81,8 @@ class WuxiaOverhaulTest {
         val base = gameEngine.createNewCharacter(
             name = "مقاتل",
             gender = com.example.data.model.Gender.MALE,
+            startingRegion = defaultRegion,
+            traits = listOf(Trait.BRAVE),
             customSeed = 12345L
         ).copy(
             currentAge = 16,
@@ -74,7 +96,7 @@ class WuxiaOverhaulTest {
         val withRoot = base.copy(
             stats = base.stats.copy(qi = 40),
             expansion = base.expansion.copy(
-                rootProfile = com.example.data.model.SpiritualRootProfile.fromLegacy(com.example.data.model.SpiritualRootType.SINGLE_FIRE),
+                rootProfile = com.example.data.model.SpiritualRootProfile.fromLegacy(com.example.data.model.SpiritualRootType.FIRE),
                 meridianProfile = com.example.data.model.MeridianProfile(stage = com.example.data.model.MeridianStage.OPEN)
             )
         )
@@ -90,7 +112,7 @@ class WuxiaOverhaulTest {
 
     @Test
     fun customTechniqueRequiresRealm4MaxPlus2And50YearCooldown() {
-        val lowRealm = gameEngine.createNewCharacter(name = "تلميذ", gender = com.example.data.model.Gender.MALE, customSeed = 555L)
+        val lowRealm = gameEngine.createNewCharacter(name = "تلميذ", gender = com.example.data.model.Gender.MALE, startingRegion = defaultRegion, traits = listOf(Trait.BRAVE), customSeed = 555L)
             .copy(currentAge = 20)
         val (_, lowMsg) = cultivationEngine.createCustomTechnique(lowRealm, "ضربة", "Strike", "EXTERNAL", 4, TalentRarity.RARE, SeededRNG(1L))
         assertTrue(lowMsg.contains("الرابع"))
@@ -107,7 +129,7 @@ class WuxiaOverhaulTest {
 
     @Test
     fun combatWeaponRequirementAndDeliberateMistakeWork() {
-        val fighter = gameEngine.createNewCharacter(name = "سياف", gender = com.example.data.model.Gender.MALE, customSeed = 999L)
+        val fighter = gameEngine.createNewCharacter(name = "سياف", gender = com.example.data.model.Gender.MALE, startingRegion = defaultRegion, traits = listOf(Trait.BRAVE), customSeed = 999L)
         val swordTech = TechniqueInfo(
             id = "tech_sword_test",
             nameEn = "Test Sword",

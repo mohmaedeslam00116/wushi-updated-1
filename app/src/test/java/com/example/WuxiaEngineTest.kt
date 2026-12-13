@@ -79,10 +79,10 @@ class WuxiaEngineTest {
 
         assertTrue("Expected >= 60 events", events.size >= 60)
         assertEquals(5, sects.size)
-        assertEquals(120, techniques.size)
+        assertEquals(123, techniques.size)
         assertTrue("Expected >= 26 activities", activities.size >= 26)
         assertTrue(activities.any { it.id == "act_buy_pill" && it.rewardItem == "pill_qi" })
-        assertEquals(10, regions.size)
+        assertEquals(5, regions.size)
         assertEquals(9, Realm.entries.size)
         assertTrue("Expected >= 4 encounters", encounters.size >= 4)
 
@@ -838,7 +838,7 @@ class WuxiaEngineTest {
         val engine = GameEngine()
 
         // 1. Catalog counts & clean terminology
-        assertEquals(120, techniques.size)
+        assertEquals(123, techniques.size)
         assertEquals(72, com.example.data.model.CultivationManualCatalog.all.size)
         assertEquals(72, manualsJson.size)
         assertEquals(12, com.example.data.model.BodyGateCatalog.gates.size)
