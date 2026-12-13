@@ -36,6 +36,7 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -106,6 +107,7 @@ enum class ProfileTab(
     GOSSIP("Gossip", "الشائعات", "风闻", Icons.Default.Campaign)
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ProfileScreen(
     character: Character,
@@ -398,10 +400,10 @@ fun ProfileScreen(
                                 val repScopes = listOf(
                                     (if (lang == AppLanguage.ARABIC) "السمعة المحلية" else "Local") to rep.local,
                                     (if (lang == AppLanguage.ARABIC) "سمعة الجيانغهو" else "Jianghu") to rep.jianghu,
-                                    (if (lang == AppLanguage.ARABIC) "الطوائف الصالحة" else "Righteous Sects") to rep.righteous,
-                                    (if (lang == AppLanguage.ARABIC) "الطوائف الشيطانية" else "Demonic Sects") to rep.demonic,
-                                    (if (lang == AppLanguage.ARABIC) "التجار والعائلات" else "Merchants & Clans") to rep.merchant,
-                                    (if (lang == AppLanguage.ARABIC) "الجهات الخفية" else "Hidden Powers") to rep.hidden
+                                    (if (lang == AppLanguage.ARABIC) "الطوائف الصالحة" else "Righteous Sects") to rep.righteousSects,
+                                    (if (lang == AppLanguage.ARABIC) "الطوائف الشيطانية" else "Demonic Sects") to rep.demonicSects,
+                                    (if (lang == AppLanguage.ARABIC) "التجار والعائلات" else "Merchants & Clans") to rep.merchantsFamilies,
+                                    (if (lang == AppLanguage.ARABIC) "الجهات الخفية" else "Hidden Powers") to rep.hiddenSecret
                                 )
                                 WuxiaSurfaceCard(shape = RoundedCornerShape(12.dp)) {
                                     Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
