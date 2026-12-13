@@ -156,6 +156,21 @@ enum class RegionId(
     }
 }
 
+enum class RelationshipType(val labelEn: String, val labelAr: String, val labelZh: String) {
+    PARENT("Parent", "والد", "父母"),
+    SIBLING("Sibling", "شقيق", "兄弟姐妹"),
+    FAMILY("Family", "قريب", "家人"),
+    FRIEND("Friend", "صديق", "挚友"),
+    LOVER("Lover", "حبيب", "恋人"),
+    SPOUSE("Spouse", "شريك حياة", "道侣"),
+    CHILD("Child", "ابن", "子女"),
+    MASTER("Master", "معلم", "师父"),
+    DISCIPLE("Disciple", "تلميذ", "弟子"),
+    RIVAL("Rival", "منافس", "劲敌"),
+    ENEMY("Enemy", "عدو", "仇敌"),
+    ACQUAINTANCE("Acquaintance", "معرفة", "故交")
+}
+
 enum class ActivityCategory(
     val labelEn: String,
     val labelAr: String,
