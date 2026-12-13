@@ -65,9 +65,9 @@ jobs:
           APK_FILE=$(find . -type f -name '*.apk' \( -path '*/outputs/apk/*' -o -path '*/outputs/flutter-apk/*' \) | head -n 1)
           if [ -n "$APK_FILE" ]; then
             TAG="v1.0.${{ github.run_number }}"
-            if [ -f .github/RELEASE_NOTES.md ]; then
+            if [ -s .github/RELEASE_NOTES.md ]; then
               gh release create "$TAG" "$APK_FILE" --title "BuildBox $TAG" --notes-file .github/RELEASE_NOTES.md || true
             else
-              gh release create "$TAG" "$APK_FILE" --title "BuildBox $TAG" --notes "تم النشر تلقائياً عبر BuildBox" || true
+              gh release create "$TAG" "$APK_FILE" --title "BuildBox $TAG" --generate-notes || gh release create "$TAG" "$APK_FILE" --title "BuildBox $TAG" --notes "تم النشر تلقائياً عبر BuildBox" || true
             fi
           fi

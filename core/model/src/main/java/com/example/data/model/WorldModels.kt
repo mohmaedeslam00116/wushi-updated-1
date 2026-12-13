@@ -225,8 +225,10 @@ data class TechniqueInfo(
     val dodgeBonus: Double = 0.0,
     val statusEffect: CombatStatusEffect? = null,
     val statusChance: Double = 0.0,
-    val statusDuration: Int = 2
+    val statusDuration: Int = 2,
+    val requiredWeaponType: String? = null
 ) {
+    fun isSupportOrDefense(): Boolean = category == "MOVEMENT" || category == "DEFENSE"
     fun name(lang: AppLanguage): String = when (lang) {
         AppLanguage.ARABIC -> nameAr
         AppLanguage.ENGLISH -> nameEn
@@ -358,7 +360,18 @@ data class CombatSession(
     val enemyStatuses: Map<String, Int> = emptyMap(),
     val playerShieldTurns: Int = 0,
     val playerDodgeBonusTurns: Int = 0,
-    val playerExtraDodge: Double = 0.0
+    val playerExtraDodge: Double = 0.0,
+    val isLethal: Boolean = false,
+    val playerInitiatedHostility: Boolean = false,
+    val opponentSufferedPain: Boolean = false,
+    val isFriendlyOrTournament: Boolean = false,
+    val witnessesCount: Int = 0,
+    val npcKillEvaluationReasonAr: String = "",
+    val npcKillEvaluationReasonEn: String = "",
+    val enemyNextSkillNameAr: String = "",
+    val enemyNextSkillNameEn: String = "",
+    val deliberateMistakesMade: Int = 0,
+    val enemyId: String? = null
 ) {
     fun enemyName(lang: AppLanguage): String = when (lang) {
         AppLanguage.ARABIC -> enemyNameAr

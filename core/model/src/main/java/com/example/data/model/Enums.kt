@@ -114,52 +114,77 @@ enum class RegionId(
     val labelEn: String,
     val labelAr: String,
     val labelZh: String,
-    val isOuterContinent: Boolean = false
+    val isOuterContinent: Boolean = false,
+    val isLegacy: Boolean = false
 ) {
-    CENTRAL_PLAINS("Central Plains", "السهول المركزية", "中原", false),
-    MOUNTAINS("Sacred Mountains", "الجبال المقدسة", "山岳", false),
-    DESERTS("Western Deserts", "الصحاري الغربية", "大漠", false),
-    FORESTS("Misty Forests", "الأحراش الضبابية", "密林", false),
-    COASTS("Eastern Coasts", "السواحل الشرقية", "东海", false),
-    COLD_LANDS("Frozen North", "الأراضي المتجمدة", "极北寒地", false),
-    EASTERN_SPIRIT_CONTINENT("Eastern Spirit Continent", "قارة الروح الشرقية", "东灵大陆", true),
-    HEAVENLY_SOUTH_EXPANSE("Heavenly South Expanse", "أراضي الجنوب السماوي", "天南圣域", true),
-    ABYSSAL_DEMON_SEA("Abyssal Demon Sea", "بحر الشياطين السحيق", "乱星魔海", true),
-    IMMORTAL_SKY_DOMINION("Immortal Sky Dominion", "قبة السماء الخالدة", "九天仙域", true)
+    CENTRAL_PLAINS("Central Continent", "القارة الوسطى", "中州", false, false),
+    NORTHERN_PLAINS("Northern Plains", "السهول الشمالية", "北原", false, false),
+    DESERTS("Western Desert", "الصحراء الغربية", "西漠", false, false),
+    SOUTHERN_BORDER("Southern Border", "الحدود الجنوبية", "南疆", false, false),
+    COASTS("Eastern Sea", "البحر الشرقي", "东海", false, false),
+    @Deprecated("Legacy region mapped to NORTHERN_PLAINS")
+    MOUNTAINS("Northern Plains", "السهول الشمالية", "北原", false, true),
+    @Deprecated("Legacy region mapped to SOUTHERN_BORDER")
+    FORESTS("Southern Border", "الحدود الجنوبية", "南疆", false, true),
+    @Deprecated("Legacy region mapped to NORTHERN_PLAINS")
+    COLD_LANDS("Northern Plains", "السهول الشمالية", "北原", false, true),
+    @Deprecated("Legacy region mapped to COASTS")
+    EASTERN_SPIRIT_CONTINENT("Eastern Sea", "البحر الشرقي", "东海", false, true),
+    @Deprecated("Legacy region mapped to SOUTHERN_BORDER")
+    HEAVENLY_SOUTH_EXPANSE("Southern Border", "الحدود الجنوبية", "南疆", false, true),
+    @Deprecated("Legacy region mapped to COASTS")
+    ABYSSAL_DEMON_SEA("Eastern Sea", "البحر الشرقي", "东海", false, true),
+    @Deprecated("Legacy region mapped to CENTRAL_PLAINS")
+    IMMORTAL_SKY_DOMINION("Central Continent", "القارة الوسطى", "中州", false, true);
+
+    fun canonical(): RegionId = when (this) {
+        CENTRAL_PLAINS, IMMORTAL_SKY_DOMINION -> CENTRAL_PLAINS
+        NORTHERN_PLAINS, MOUNTAINS, COLD_LANDS -> NORTHERN_PLAINS
+        DESERTS -> DESERTS
+        SOUTHERN_BORDER, FORESTS, HEAVENLY_SOUTH_EXPANSE -> SOUTHERN_BORDER
+        COASTS, EASTERN_SPIRIT_CONTINENT, ABYSSAL_DEMON_SEA -> COASTS
+    }
+
+    companion object {
+        val activeRegions: List<RegionId> = listOf(
+            CENTRAL_PLAINS,
+            NORTHERN_PLAINS,
+            DESERTS,
+            SOUTHERN_BORDER,
+            COASTS
+        )
+    }
 }
 
-enum class RelationshipType(val labelEn: String, val labelAr: String, val labelZh: String) {
-    FAMILY("Family", "عائلة", "家人"),
-    PARENT("Parent", "والد/ة", "父母"),
-    SIBLING("Sibling", "شقيق/ة", "手足"),
-    SPOUSE("Spouse", "زوج/ة", "配偶"),
-    CHILD("Child", "ابن/ابنة", "子女"),
-    MASTER("Master", "معلم", "师父"),
-    DISCIPLE("Disciple", "تلميذ", "徒弟"),
-    FRIEND("Friend", "صديق", "朋友"),
-    RIVAL("Rival", "منافس", "对手"),
-    ENEMY("Enemy", "عدو", "敌人"),
-    LOVER("Lover", "حبيب", "爱人"),
-    ACQUAINTANCE("Acquaintance", "معرفة", "相识")
-}
+enum class ActivityCategory(
+    val labelEn: String,
+    val labelAr: String,
+    val labelZh: String,
+    val isRemoved: Boolean = false
+) {
+    CULTIVATION("Cultivation", "الزراعة", "修炼", false),
+    SOCIAL("Social", "الاجتماعي", "社交", false),
+    CAREER("Career", "المهنة", "事业", true),
+    CRIME("Crime", "الجريمة", "犯罪", false),
+    HEALTH("Health", "الصحة", "健康", false),
+    TRAVEL("Travel", "السفر", "旅行", false),
+    KNOWLEDGE("Knowledge", "المعرفة", "知识", false),
+    COMBAT("Combat", "القتال", "战斗", false),
+    WEALTH("Wealth", "الثروة", "财富", false),
+    SPIRITUALITY("Spirituality", "الروحانية", "灵性", true);
 
-enum class ActivityCategory(val labelEn: String, val labelAr: String, val labelZh: String) {
-    CULTIVATION("Cultivation", "الزراعة", "修炼"),
-    SOCIAL("Social", "الاجتماعي", "社交"),
-    CAREER("Career", "المهنة", "事业"),
-    CRIME("Crime", "الجريمة", "犯罪"),
-    HEALTH("Health", "الصحة", "健康"),
-    TRAVEL("Travel", "السفر", "旅行"),
-    KNOWLEDGE("Knowledge", "المعرفة", "知识"),
-    COMBAT("Combat", "القتال", "战斗"),
-    WEALTH("Wealth", "الثروة", "财富"),
-    SPIRITUALITY("Spirituality", "الروحانية", "灵性")
+    companion object {
+        val visibleDailyCategories: List<ActivityCategory> = listOf(
+            SOCIAL, KNOWLEDGE, COMBAT, WEALTH, HEALTH
+        )
+    }
 }
 
 enum class TechniqueCategory(val labelEn: String, val labelAr: String, val labelZh: String) {
     EXTERNAL("External", "خارجي", "外功"),
     INTERNAL("Internal", "داخلي", "内功"),
-    MOVEMENT("Movement", "خفة", "轻功"),
+    MOVEMENT("Movement", "حركة وخفة", "轻功"),
+    DEFENSE("Defense", "دفاع", "防御"),
     WEAPON("Weapon", "أسلحة", "兵器"),
     BODY("Body Tempering", "صقل الجسد", "炼体"),
     ALCHEMY("Spirit Alchemy", "كيمياء روحية", "丹道"),

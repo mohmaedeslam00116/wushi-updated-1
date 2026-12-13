@@ -805,7 +805,8 @@ internal fun RegionsAndExplorationSection(
             }
         }
 
-        items(regions, key = { "reg_${it.id}" }) { reg ->
+        val activeIds = RegionId.activeRegions.map { it.name }.toSet()
+        items(regions.filter { it.id in activeIds }, key = { "reg_${it.id}" }) { reg ->
             val isCurrent = reg.id == character.location.region.name
             val realmMet = character.cultivation.realm.order >= reg.requiredRealmOrder
             val unlocked = isCurrent || (nascentUnlocked && realmMet)

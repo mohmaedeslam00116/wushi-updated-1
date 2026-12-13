@@ -41,14 +41,14 @@ class CultivationEngine(
         if (character.expansion.meridianProfile.stage == MeridianStage.CLOSED) return false
         val c = character.cultivation
         val atMax = c.realm == Realm.MAHAYANA && c.stage == Stage.PEAK && c.rank >= 9
-        val qiReady = c.qiCurrent >= (c.qiPool * 0.80).toInt()
+        val isInjured = character.expansion.injuries.isNotEmpty()
         val pillReady = !requiresPillForNextBreakthrough(character) || hasBreakthroughPill(character)
         return !atMax &&
+            !isInjured &&
             c.deviation == QiDeviationSeverity.NONE &&
             c.progress >= 100 &&
             character.stats.qi >= 25 &&
             character.currentAge >= 12 &&
-            qiReady &&
             pillReady
     }
 
@@ -57,8 +57,8 @@ class CultivationEngine(
         if (character.expansion.meridianProfile.stage == MeridianStage.CLOSED) return "MERIDIAN_CLOSED"
         val c = character.cultivation
         if (c.progress < 100 || character.currentAge < 12) return null
+        if (character.expansion.injuries.isNotEmpty()) return "INJURED"
         if (c.deviation != QiDeviationSeverity.NONE) return "DEV"
-        if (c.qiCurrent < (c.qiPool * 0.80).toInt()) return "QI"
         if (requiresPillForNextBreakthrough(character) && !hasBreakthroughPill(character)) return "PILL"
         return null
     }
@@ -382,4 +382,166 @@ class CultivationEngine(
             )
         }
     }
+
+    fun recordManualUsageComprehension(character: Character, gain: Int = 4): Character {
+        val activeId = character.expansion.activeCultivationManualId ?: return character
+        val currentMap = character.expansion.manualProgress.toMutableMap()
+        val prev = currentMap[activeId] ?: ManualProgressState(manualId = activeId)
+        currentMap[activeId] = prev.copy(comprehension = (prev.comprehension + gain).coerceAtMost(100))
+        return character.copy(expansion = character.expansion.copy(manualProgress = currentMap))
+    }
+
+    fun attemptManualUpgrade(
+        character: Character,
+        manual: CultivationManualInfo,
+        useComplementaryVolume: Boolean,
+        rng: SeededRNG
+    ): Pair<Character, String> {
+        if (manual.id !in character.expansion.learnedManuals) {
+            return character to "يجب أن تقتني دليل «${manual.nameAr}» أولاً."
+        }
+        val currentMap = character.expansion.manualProgress.toMutableMap()
+        val state = currentMap[manual.id] ?: ManualProgressState(manualId = manual.id)
+        if (character.currentAge < state.cooldownUntilAge) {
+            val left = state.cooldownUntilAge - character.currentAge
+            return character to "تحتاج إلى الانتظار $left سنوات قبل إعادة محاولة تطوير «${manual.nameAr}»."
+        }
+        if (state.upgradeLevel >= 5) {
+            return character to "وصل دليل «${manual.nameAr}» إلى أقصى مستوى إتقان."
+        }
+        val baseChance = 0.35 + (state.comprehension / 200.0) + (if (useComplementaryVolume) 0.30 else 0.0)
+        val success = rng.nextBoolean(baseChance.coerceIn(0.20, 0.95))
+        return if (success) {
+            val updatedState = state.copy(
+                upgradeLevel = state.upgradeLevel + 1,
+                complementaryVolumesFound = state.complementaryVolumesFound + (if (useComplementaryVolume) 1 else 0),
+                comprehension = (state.comprehension + 8).coerceAtMost(100)
+            )
+            currentMap[manual.id] = updatedState
+            val log = LifeLogEntry(
+                age = character.currentAge,
+                textEn = "Refined cultivation manual ${manual.nameEn} to Lv.${updatedState.upgradeLevel}.",
+                textAr = "طوّرت دليل الزراعة «${manual.nameAr}» إلى المستوى ${updatedState.upgradeLevel}.",
+                textZh = "推演功法《${manual.nameZh}》至第${updatedState.upgradeLevel}重。",
+                isMilestone = true
+            )
+            character.copy(
+                expansion = character.expansion.copy(manualProgress = currentMap),
+                lifeLog = (listOf(log) + character.lifeLog).take(120)
+            ) to "نجح تطوير دليل «${manual.nameAr}» إلى المستوى ${updatedState.upgradeLevel}!"
+        } else {
+            currentMap[manual.id] = state.copy(
+                lastFailedAge = character.currentAge,
+                cooldownUntilAge = character.currentAge + 5
+            )
+            character.copy(
+                expansion = character.expansion.copy(manualProgress = currentMap)
+            ) to "فشل تطوير الدليل؛ عليك الانتظار 5 سنوات قبل إعادة المحاولة."
+        }
+    }
+
+    fun customTechniqueBlocker(character: Character): String? {
+        if (character.cultivation.realm.order < 4) return "REALM_TOO_LOW"
+        if (character.expansion.customTechniques.isNotEmpty()) return "MUST_FORGET_EXISTING"
+        if (character.currentAge < character.expansion.customTechniqueCooldownUntilAge) return "COOLDOWN"
+        return null
+    }
+
+    fun forgetCustomTechnique(character: Character, techniqueId: String): Pair<Character, String> {
+        val remaining = character.expansion.customTechniques.filterNot { it.id == techniqueId }
+        if (remaining.size == character.expansion.customTechniques.size) {
+            return character to "التقنية غير موجودة."
+        }
+        val log = LifeLogEntry(
+            age = character.currentAge,
+            textEn = "Forgot custom technique to clear the Dao mind.",
+            textAr = "نسيت تقنيتك الخاصة لتفريغ ذهنك لصناعة تقنية جديدة.",
+            textZh = "散去自创武学，重归本心。"
+        )
+        return character.copy(
+            expansion = character.expansion.copy(customTechniques = remaining),
+            lifeLog = (listOf(log) + character.lifeLog).take(120)
+        ) to "تم نسيان التقنية الخاصة."
+    }
+
+    fun createCustomTechnique(
+        character: Character,
+        nameAr: String,
+        nameEn: String,
+        category: String,
+        targetRealmOrder: Int,
+        rarity: TalentRarity,
+        rng: SeededRNG
+    ): Pair<Character, String> {
+        val blocker = customTechniqueBlocker(character)
+        when (blocker) {
+            "REALM_TOO_LOW" -> return character to "صناعة التقنيات الخاصة تتطلب الوصول إلى العالم الرابع على الأقل."
+            "MUST_FORGET_EXISTING" -> return character to "يجب نسيان تقنيتك الخاصة الحالية قبل صناعة تقنية جديدة."
+            "COOLDOWN" -> {
+                val left = character.expansion.customTechniqueCooldownUntilAge - character.currentAge
+                return character to "يجب الانتظار $left سنة (50 سنة بين المحاولات) قبل صناعة تقنية جديدة."
+            }
+        }
+        val maxAllowedRealm = (character.cultivation.realm.order + 2).coerceAtMost(9)
+        val clampedRealm = targetRealmOrder.coerceIn(character.cultivation.realm.order, maxAllowedRealm)
+        val isSupport = category == "MOVEMENT" || category == "DEFENSE"
+        val rarityMult = when (rarity) {
+            TalentRarity.MORTAL -> 1.0
+            TalentRarity.RARE -> 1.25
+            TalentRarity.EPIC -> 1.50
+            TalentRarity.LEGENDARY -> 1.85
+            TalentRarity.MYTHIC -> 2.25
+        }
+        val power = if (isSupport) 0 else ((35 + clampedRealm * 18) * rarityMult).toInt()
+        val qiCost = (8 + clampedRealm * 3).coerceAtMost(45)
+        val statusEffect = if (isSupport) null else listOf(
+            CombatStatusEffect.BLEED,
+            CombatStatusEffect.STUN,
+            CombatStatusEffect.QI_BURN,
+            CombatStatusEffect.ARMOR_BREAK
+        )[rng.nextInt(4)]
+        val dodge = if (isSupport) (0.14 + clampedRealm * 0.02).coerceAtMost(0.35) else 0.04
+        val effectAr = when {
+            category == "MOVEMENT" -> "يزيد المراوغة بنسبة ${(dodge * 100).toInt()}% دون نقاط قوة هجومية"
+            category == "DEFENSE" -> "يمتص الضرر ويرفع الصد بنسبة ${(dodge * 100).toInt()}% دون نقاط قوة هجومية"
+            else -> "تأثير خاص: ${statusEffect?.labelAr ?: "اختراق الدرع"}"
+        }
+        val effectEn = when {
+            category == "MOVEMENT" -> "Boosts dodge by ${(dodge * 100).toInt()}% with 0 attack power"
+            category == "DEFENSE" -> "Mitigates incoming skills by ${(dodge * 100).toInt()}% with 0 attack power"
+            else -> "Special effect: ${statusEffect?.labelEn ?: "Armor Break"}"
+        }
+        val custom = CustomTechniqueDef(
+            id = "custom_tech_${character.currentAge}_${rng.nextInt(10000)}",
+            nameEn = nameEn.ifBlank { "Custom ${category.lowercase()} Art" },
+            nameAr = nameAr.ifBlank { "تقنية مبتكرة" },
+            nameZh = "自创武学",
+            category = category,
+            power = power,
+            qiCost = qiCost,
+            realmOrder = clampedRealm,
+            rarity = rarity,
+            specialEffectAr = effectAr,
+            specialEffectEn = effectEn,
+            statusEffect = statusEffect,
+            statusChance = if (isSupport) 0.0 else 0.30,
+            dodgeBonus = dodge,
+            createdAtAge = character.currentAge
+        )
+        val log = LifeLogEntry(
+            age = character.currentAge,
+            textEn = "Created custom technique: ${custom.nameEn} (${rarity.labelEn}).",
+            textAr = "ابتكرت تقنيتك الخاصة: «${custom.nameAr}» (${rarity.labelAr}) بمستوى عالم $clampedRealm.",
+            textZh = "自创武学《${custom.nameZh}》。",
+            isMilestone = true
+        )
+        return character.copy(
+            expansion = character.expansion.copy(
+                customTechniques = listOf(custom),
+                customTechniqueCooldownUntilAge = character.currentAge + 50
+            ),
+            lifeLog = (listOf(log) + character.lifeLog).take(120)
+        ) to "تم ابتكار التقنية الخاصة «${custom.nameAr}» بنجاح!"
+    }
+
 }

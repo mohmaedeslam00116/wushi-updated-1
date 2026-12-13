@@ -417,7 +417,37 @@ fun CultivationManualsSection(
             }
         }
 
-        filteredManuals.forEach { manual ->
+        val manualPageSize = 6
+        val manualTotalPages = ((filteredManuals.size + manualPageSize - 1) / manualPageSize).coerceAtLeast(1)
+        var manualPage by rememberSaveable(filteredManuals.size) { mutableIntStateOf(0) }
+        val safeManualPage = manualPage.coerceIn(0, manualTotalPages - 1)
+        val pagedManuals = filteredManuals.drop(safeManualPage * manualPageSize).take(manualPageSize)
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            TextButton(
+                onClick = { if (safeManualPage > 0) manualPage = safeManualPage - 1 },
+                enabled = safeManualPage > 0
+            ) {
+                Text(if (lang == AppLanguage.ARABIC) "السابق" else "Prev")
+            }
+            Text(
+                text = if (lang == AppLanguage.ARABIC) "صفحة ${safeManualPage + 1} / $manualTotalPages (٦ في الصفحة)" else "Page ${safeManualPage + 1} / $manualTotalPages",
+                style = MaterialTheme.typography.labelMedium,
+                color = palette.accentGold
+            )
+            TextButton(
+                onClick = { if (safeManualPage < manualTotalPages - 1) manualPage = safeManualPage + 1 },
+                enabled = safeManualPage < manualTotalPages - 1
+            ) {
+                Text(if (lang == AppLanguage.ARABIC) "التالي" else "Next")
+            }
+        }
+
+        pagedManuals.forEach { manual ->
             val isLearned = manual.id in learnedIds
             val isEquipped = activeId == manual.id
             val blocker = cultivationEngine.manualLearnBlocker(character, manual)
@@ -852,7 +882,15 @@ fun BodyTemperingAndGatesSection(
         }
 
         // 3) 12 Body Gates List
-        BodyGateCatalog.gates.forEach { gate ->
+        val nextLockedGate = BodyGateCatalog.gates.firstOrNull { it.index !in bodyState.unlockedGateIndices }
+        if (nextLockedGate == null) {
+            Text(
+                text = if (lang == AppLanguage.ARABIC) "تم فتح جميع البوابات الاثنتي عشرة بنجاح!" else "All 12 Body Gates Unlocked!",
+                style = MaterialTheme.typography.titleSmall,
+                color = palette.positiveText
+            )
+        }
+        listOfNotNull(nextLockedGate).forEach { gate ->
             val isOpened = gate.index in bt.openedGates
             val failStreak = (bt.gateFailStreaks[gate.index] ?: 0).coerceIn(0, 5)
             val realmReady = bt.realmOrder >= gate.minBodyRealm

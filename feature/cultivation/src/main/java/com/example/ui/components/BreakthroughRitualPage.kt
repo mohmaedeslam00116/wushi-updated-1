@@ -315,115 +315,43 @@ fun BreakthroughRitualPage(
                     }
                 }
 
-                // Requirements Checklist
-                item(key = "requirements") {
-                    val qiRequired = (c.qiPool * 0.80).toInt()
-                    val atMax = c.realm == Realm.MAHAYANA && c.stage == Stage.PEAK && c.rank >= 9
-                    val hasRoot = remember(character) { BirthDestinyEngine().hasSpiritualRoot(character) }
-                    val meridiansOpen = character.expansion.meridianProfile.stage.order >= MeridianStage.OPEN.order
-                    val checks = buildList {
-                        add(
-                            hasRoot to when (lang) {
-                                AppLanguage.ARABIC -> "امتلاك جذر روحي فعّال (${if (hasRoot) character.expansion.rootProfile.displayName(lang) else "بلا جذر"})"
-                                AppLanguage.ENGLISH -> "Active Spiritual Root (${if (hasRoot) character.expansion.rootProfile.displayName(lang) else "None"})"
-                                AppLanguage.CHINESE -> "拥有灵根"
-                            }
-                        )
-                        add(
-                            meridiansOpen to when (lang) {
-                                AppLanguage.ARABIC -> "انفتاح خطوط الطول (المرحلة ٢+ · الحالي: ${character.expansion.meridianProfile.stage.labelAr})"
-                                AppLanguage.ENGLISH -> "Open Meridians (Stage 2+ · Current: ${character.expansion.meridianProfile.stage.labelEn})"
-                                AppLanguage.CHINESE -> "经脉初通（第2境+）"
-                            }
-                        )
-                        add(
-                            (c.progress >= 100) to when (lang) {
-                                AppLanguage.ARABIC -> "تقدم الزراعة ١٠٠٪ (الحالي ${formatNumber(c.progress, arabicNumerals)}٪)"
-                                AppLanguage.ENGLISH -> "Cultivation Progress ${formatNumber(100, arabicNumerals)}% (Current ${formatNumber(c.progress, arabicNumerals)}%)"
-                                AppLanguage.CHINESE -> "修为进度需达 ${formatNumber(100, arabicNumerals)}%（当前 ${formatNumber(c.progress, arabicNumerals)}%）"
-                            }
-                        )
-                        add(
-                            (c.qiCurrent >= qiRequired) to when (lang) {
-                                AppLanguage.ARABIC -> "احتياطي التشي ٨٠٪+ (${formatNumber(c.qiCurrent, arabicNumerals)}/${formatNumber(qiRequired, arabicNumerals)})"
-                                AppLanguage.ENGLISH -> "Qi Pool ${formatNumber(80, arabicNumerals)}%+ (${formatNumber(c.qiCurrent, arabicNumerals)}/${formatNumber(qiRequired, arabicNumerals)})"
-                                AppLanguage.CHINESE -> "真气充盈 ${formatNumber(80, arabicNumerals)}%+（${formatNumber(c.qiCurrent, arabicNumerals)}/${formatNumber(qiRequired, arabicNumerals)}）"
-                            }
-                        )
-                        add(
-                            (character.stats.qi >= 25) to when (lang) {
-                                AppLanguage.ARABIC -> "مؤشر التشي ٢٥+ (الحالي ${formatNumber(character.stats.qi, arabicNumerals)})"
-                                AppLanguage.ENGLISH -> "Qi Stat ${formatNumber(25, arabicNumerals)}+ (Current ${formatNumber(character.stats.qi, arabicNumerals)})"
-                                AppLanguage.CHINESE -> "真气属性 ${formatNumber(25, arabicNumerals)}+（当前 ${formatNumber(character.stats.qi, arabicNumerals)}）"
-                            }
-                        )
-                        add(
-                            (character.currentAge >= 12) to when (lang) {
-                                AppLanguage.ARABIC -> "العمر ١٢+ (الحالي ${formatNumber(character.currentAge, arabicNumerals)})"
-                                AppLanguage.ENGLISH -> "Age ${formatNumber(12, arabicNumerals)}+ (Current ${formatNumber(character.currentAge, arabicNumerals)})"
-                                AppLanguage.CHINESE -> "年龄需满 ${formatNumber(12, arabicNumerals)} 岁（当前 ${formatNumber(character.currentAge, arabicNumerals)}）"
-                            }
-                        )
-                        add(
-                            (c.deviation == QiDeviationSeverity.NONE) to when (lang) {
-                                AppLanguage.ARABIC -> "مسارات خالية من انحراف التشي"
-                                AppLanguage.ENGLISH -> "No active Qi Deviation"
-                                AppLanguage.CHINESE -> "无走火入魔隐患"
-                            }
-                        )
-                        if (requiresPill) {
-                            add(
-                                hasPill to when (lang) {
-                                    AppLanguage.ARABIC -> "حبة تكثيف التشي مطلوبة لرتبة ٩ (${formatNumber(pillCount, arabicNumerals)} متوفرة)"
-                                    AppLanguage.ENGLISH -> "Qi Condensation Pill required at Rank ${formatNumber(9, arabicNumerals)} (Owned: ${formatNumber(pillCount, arabicNumerals)})"
-                                    AppLanguage.CHINESE -> "九重破大境需聚气丹 ${formatNumber(1, arabicNumerals)} 颗（拥有 ${formatNumber(pillCount, arabicNumerals)}）"
-                                }
-                            )
-                        }
-                        if (atMax) {
-                            add(
-                                false to when (lang) {
-                                    AppLanguage.ARABIC -> "بلغتَ ذروة الخلود بالفعل"
-                                    AppLanguage.ENGLISH -> "Already at Immortal Peak"
-                                    AppLanguage.CHINESE -> "已至武道巅峰"
-                                }
-                            )
-                        }
-                    }
-
-                    WuxiaSurfaceCard(shape = RoundedCornerShape(14.dp)) {
-                        Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Text(
-                                text = stringResource(R.string.activities_requirements),
-                                style = MaterialTheme.typography.titleLarge,
-                                color = palette.accentGold,
-                                modifier = Modifier.semantics { heading() }
-                            )
-                            checks.forEach { (met, label) ->
-                                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                    Icon(
-                                        imageVector = if (met) Icons.Default.CheckCircle else Icons.Default.Cancel,
-                                        contentDescription = null,
-                                        tint = if (met) palette.positiveText else palette.dangerText,
-                                        modifier = Modifier.size(18.dp)
-                                    )
-                                    Text(
-                                        text = label,
-                                        style = MaterialTheme.typography.bodyMedium,
-                                        color = if (met) palette.textPrimary else palette.dangerText
-                                    )
-                                }
-                            }
-                            if (c.deviation != QiDeviationSeverity.NONE) {
-                                WuxiaButton(
-                                    onClick = onTreatDeviation,
-                                    text = stringResource(R.string.qi_deviation_treat),
-                                    variant = WuxiaButtonVariant.Danger,
-                                    enabled = character.stats.wealth >= 100L,
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .testTag("treat_deviation_button")
+                // Injury Notice (replaces old Requirements Checklist & Qi Reserve)
+                if (character.expansion.injuries.isNotEmpty() || c.deviation != QiDeviationSeverity.NONE) {
+                    item(key = "injury_rest_notice") {
+                        WuxiaSurfaceCard(
+                            borderColor = palette.dangerText.copy(alpha = 0.7f),
+                            shape = RoundedCornerShape(14.dp)
+                        ) {
+                            Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Text(
+                                    text = when (lang) {
+                                        AppLanguage.ARABIC -> "تنبيه إصابة: لا يمكن الاختراق الآن"
+                                        AppLanguage.ENGLISH -> "Injury Warning: Cannot Break Through"
+                                        AppLanguage.CHINESE -> "伤势提醒：暂不可突破"
+                                    },
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = palette.dangerText
                                 )
+                                Text(
+                                    text = when (lang) {
+                                        AppLanguage.ARABIC -> "أنت مصاب حالياً أو تعاني من اضطراب التشي. يُرجى استخدام نشاط «الراحة» في قسم الأنشطة لاستعادة عافيتك قبل المحاولة."
+                                        AppLanguage.ENGLISH -> "You are currently injured or suffering Qi instability. Please use the 'Rest' activity in the Activities tab to recover first."
+                                        AppLanguage.CHINESE -> "你当前身负重伤或气脉紊乱，请先在活动中使用「休息」恢复。"
+                                    },
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = palette.textPrimary
+                                )
+                                if (c.deviation != QiDeviationSeverity.NONE) {
+                                    WuxiaButton(
+                                        onClick = onTreatDeviation,
+                                        text = stringResource(R.string.qi_deviation_treat),
+                                        variant = WuxiaButtonVariant.Danger,
+                                        enabled = character.stats.wealth >= 100L,
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .testTag("treat_deviation_button")
+                                    )
+                                }
                             }
                         }
                     }

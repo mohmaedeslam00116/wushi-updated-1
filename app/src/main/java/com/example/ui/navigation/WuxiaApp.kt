@@ -808,7 +808,7 @@ fun WuxiaApp(viewModel: GameViewModel) {
                                             shellMode = AppShellMode.SETTINGS
                                         },
                                         onOpenMainMenu = { shellMode = AppShellMode.MAIN_MENU },
-                                        onOpenStyleGuide = { showStyleGuide = true },
+                                        onOpenStyleGuide = {},
                                         onDismiss = { showMoreSheet = false }
                                     )
                                 }

@@ -314,7 +314,7 @@ fun PeopleScreen(
                                     Icon(Icons.Default.Hub, contentDescription = null, tint = palette.accentGold)
                                 },
                                 trailingIcon = {
-                                    if (viewMode == PeopleViewMode.CONSTELLATION) {
+                                    if (false) {
                                         Icon(Icons.Default.Check, contentDescription = null, tint = palette.positiveText)
                                     }
                                 },
@@ -388,20 +388,10 @@ fun PeopleScreen(
                             AppLanguage.ENGLISH -> "Contacts"
                             AppLanguage.CHINESE -> "名录"
                         },
-                        PeopleViewMode.CONSTELLATION to when (lang) {
-                            AppLanguage.ARABIC -> "الكوكبة"
-                            AppLanguage.ENGLISH -> "Constellation"
-                            AppLanguage.CHINESE -> "星图"
-                        },
                         PeopleViewMode.RIVALS_DISCIPLES to when (lang) {
                             AppLanguage.ARABIC -> "المنافسون والتلاميذ"
                             AppLanguage.ENGLISH -> "Rivals & Disciples"
                             AppLanguage.CHINESE -> "劲敌与弟子"
-                        },
-                        PeopleViewMode.REPUTATION_PERSONALITY to when (lang) {
-                            AppLanguage.ARABIC -> "السمعة والشخصية"
-                            AppLanguage.ENGLISH -> "Reputation"
-                            AppLanguage.CHINESE -> "声望性格"
                         }
                     )
                     items(modeItems, key = { it.first.name }) { (mode, modeLabel) ->
@@ -469,7 +459,7 @@ fun PeopleScreen(
                         message = stringResource(R.string.people_empty),
                         sealChar = "緣"
                     )
-                } else if (viewMode == PeopleViewMode.CONSTELLATION) {
+                } else if (false) {
                     RelationshipConstellationView(
                         character = character,
                         npcs = character.relationships,

@@ -90,7 +90,11 @@ class GameEngine(
         birthOmenId: String? = null,
         reincarnationUpgrades: Map<String, Int> = emptyMap()
     ): Character {
-        val cleanName = name.trim().ifEmpty { "Lin Feng" }
+        val defaultNames = listOf(
+            "لين فنغ", "تشين يان", "شياو تشن", "هان لي", "يي فان",
+            "مو تشينغ", "شو شوان", "لونغ تيان", "باي يي", "فانغ يوان"
+        )
+        val cleanName = name.trim().ifEmpty { defaultNames[(customSeed ?: 0L).let { kotlin.math.abs(it % defaultNames.size).toInt() }] }
         val birthYear = 1042
         val lifeSeed = customSeed ?: SeededRNG.generateLifeSeed(cleanName, gender, birthYear, traits)
         val rng = SeededRNG(lifeSeed)
@@ -140,7 +144,7 @@ class GameEngine(
 
         val father = NpcRelationship(
             npcId = "npc_father_${rng.nextInt(100..999)}",
-            name = "${cleanName.substringBefore(" ")} Bo",
+            name = "${cleanName.substringBefore(" ")} تشي",
             gender = Gender.MALE,
             age = rng.nextInt(25..36),
             type = RelationshipType.PARENT,
@@ -149,7 +153,7 @@ class GameEngine(
         )
         val mother = NpcRelationship(
             npcId = "npc_mother_${rng.nextInt(100..999)}",
-            name = "Lady Shen",
+            name = listOf("السيدة شين", "السيدة ليان", "السيدة باي", "السيدة تشينغ", "السيدة مو", "السيدة يو")[rng.nextInt(6)],
             gender = Gender.FEMALE,
             age = rng.nextInt(22..32),
             type = RelationshipType.PARENT,
@@ -201,7 +205,7 @@ class GameEngine(
             impurities = (34 + (omen?.dantianImpuritiesMod ?: 0)).coerceIn(0, 100),
             stability = (85 + (omen?.dantianStabilityMod ?: 0)).coerceIn(10, 100)
         )
-        val seededWorld = worldSimulationEngine.createInitialWorldState()
+        val seededWorld = worldSimulationEngine.createInitialWorldState(lifeSeed)
         val initialMarks = listOfNotNull(omen?.secretMark)
         val initialExpansion = CharacterExpansionState(
             background = background,

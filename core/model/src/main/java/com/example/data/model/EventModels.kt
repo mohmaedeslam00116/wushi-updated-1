@@ -37,7 +37,9 @@ data class EventConsequences(
     val bountyDelta: Long = 0L,
     val prisonYears: Int = 0,
     val consequenceSeverity: Int = 1,
-    val expiresInYears: Int? = null
+    val expiresInYears: Int? = null,
+    val outcomeEn: String? = null,
+    val outcomeAr: String? = null
 )
 @JsonClass(generateAdapter = true)
 data class EventChoice(

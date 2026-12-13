@@ -110,7 +110,7 @@ fun CombatDialog(
 
     WuxiaDialog(
         onDismissRequest = {},
-        properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false)
+        properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false, usePlatformDefaultWidth = false)
     ) {
         InkSpreadReveal(
             triggerKey = session.enemyNameEn,
@@ -623,113 +623,40 @@ fun CombatDialog(
                             WuxiaButton(
                                 onClick = {
                                     feedback.sealPress()
-                                    onStrike(selectedStance, selectedTech)
+                                    onStrike(CombatStance.BALANCED, selectedTech)
                                 },
-                                text = stringResource(R.string.combat_strike),
+                                text = if (lang == AppLanguage.ARABIC) "ضرب بمهارة" else "Strike",
                                 icon = Icons.Default.SportsMartialArts,
                                 variant = WuxiaButtonVariant.Primary,
                                 modifier = Modifier
                                     .weight(1f)
                                     .testTag("combat_strike_button")
                             )
-
-                            if (!session.isTournament) {
-                                WuxiaButton(
-                                    onClick = onFlee,
-                                    text = stringResource(R.string.combat_flee),
-                                    variant = WuxiaButtonVariant.Secondary,
-                                    modifier = Modifier.testTag("combat_flee_button")
-                                )
-                            }
-                        }
-
-                        if (!session.isTournament) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(8.dp)
-                            ) {
-                                WuxiaButton(
-                                    onClick = onNegotiate,
-                                    text = stringResource(R.string.combat_negotiate),
-                                    variant = WuxiaButtonVariant.Secondary,
-                                    modifier = Modifier
-                                        .weight(1f)
-                                        .testTag("combat_negotiate_button")
-                                )
-                                val canBribe = character.stats.wealth >= session.bribeCost && session.bribeCost < 5000
-                                if (session.bribeCost < 5000) {
-                                    WuxiaButton(
-                                        onClick = onBribe,
-                                        text = "${stringResource(R.string.combat_bribe)} (${formatNumber(session.bribeCost, arabicNumerals)})",
-                                        variant = WuxiaButtonVariant.Ghost,
-                                        enabled = canBribe,
-                                        modifier = Modifier
-                                            .weight(1f)
-                                            .testTag("combat_bribe_button")
-                                    )
-                                }
-                            }
-                        }
-                    } else {
-                        Surface(
-                            shape = RoundedCornerShape(10.dp),
-                            color = if (session.playerWon == true) {
-                                palette.positiveText.copy(alpha = 0.14f)
-                            } else {
-                                palette.dangerText.copy(alpha = 0.14f)
-                            },
-                            border = BorderStroke(
-                                0.8.dp,
-                                if (session.playerWon == true) palette.positiveText else palette.dangerText
-                            ),
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Text(
-                                text = when {
-                                    session.playerWon == true && lang == AppLanguage.ARABIC -> "حُسم النزال لصالحك!"
-                                    session.playerWon == true -> "Duel Victory!"
-                                    lang == AppLanguage.ARABIC -> "انتهى النزال."
-                                    else -> "Encounter Concluded."
+                            WuxiaButton(
+                                onClick = {
+                                    feedback.tapTick()
+                                    onStrike(CombatStance.DEFENSIVE, selectedTech)
                                 },
-                                style = MaterialTheme.typography.titleSmall,
-                                color = if (session.playerWon == true) palette.positiveText else palette.dangerText,
-                                fontWeight = FontWeight.Bold,
-                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
+                                text = if (lang == AppLanguage.ARABIC) "دفاع ضد المهارات" else "Defend Skill",
+                                icon = Icons.Default.Shield,
+                                variant = WuxiaButtonVariant.Secondary,
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .testTag("combat_defend_button")
                             )
                         }
-                        WuxiaButton(
-                            onClick = onClose,
-                            text = stringResource(R.string.event_continue),
-                            variant = if (session.playerWon == true) WuxiaButtonVariant.Primary else WuxiaButtonVariant.Danger,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .testTag("combat_close_button")
-                        )
-                    }
-
-                    if (session.logs.isNotEmpty()) {
-                        CloudDivider(color = CinnabarPrimary.copy(alpha = 0.5f))
-                        Surface(
-                            shape = RoundedCornerShape(10.dp),
-                            color = palette.base.copy(alpha = 0.65f),
-                            border = BorderStroke(0.5.dp, palette.hairline),
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            LazyColumn(
+                        if (session.isTournament || session.isFriendlyOrTournament) {
+                            WuxiaButton(
+                                onClick = {
+                                    feedback.tapTick()
+                                    onStrike(CombatStance.EVASIVE, null)
+                                },
+                                text = if (lang == AppLanguage.ARABIC) "خطأ متعمّد (نزال ودي)" else "Deliberate Mistake",
+                                variant = WuxiaButtonVariant.Ghost,
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .height(112.dp)
-                                    .padding(10.dp),
-                                verticalArrangement = Arrangement.spacedBy(5.dp)
-                            ) {
-                                items(session.logs) { line ->
-                                    Text(
-                                        text = "• $line",
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = palette.textSecondary
-                                    )
-                                }
-                            }
+                                    .testTag("combat_deliberate_mistake_button")
+                            )
                         }
                     }
                 }

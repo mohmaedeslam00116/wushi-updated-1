@@ -70,9 +70,9 @@ enum class ActionPointType(
     val labelAr: String,
     val labelZh: String
 ) {
-    GREEN("Daily Action", "نقطة عمل خضراء", "日常点"),
-    RED("Exploration", "نقطة استكشاف حمراء", "探索点"),
-    BLUE("Social", "نقطة تفاعل زرقاء", "社交点")
+    GREEN("Daily Action", "نقطة عمل", "日常点"),
+    RED("Exploration", "نقطة استكشاف", "探索点"),
+    BLUE("Social", "نقطة تفاعل", "社交点")
 }
 @JsonClass(generateAdapter = true)
 data class ActionPointState(
@@ -1294,6 +1294,42 @@ data class LegacyPointsBreakdown(
     val totalPoints: Int
 )
 @JsonClass(generateAdapter = true)
+data class ManualProgressState(
+    val manualId: String,
+    val comprehension: Int = 0,
+    val upgradeLevel: Int = 0,
+    val complementaryVolumesFound: Int = 0,
+    val lastFailedAge: Int? = null,
+    val cooldownUntilAge: Int = 0
+)
+
+@JsonClass(generateAdapter = true)
+data class CustomTechniqueDef(
+    val id: String,
+    val nameEn: String,
+    val nameAr: String,
+    val nameZh: String,
+    val category: String,
+    val power: Int,
+    val qiCost: Int,
+    val realmOrder: Int,
+    val rarity: TalentRarity = TalentRarity.RARE,
+    val specialEffectAr: String = "",
+    val specialEffectEn: String = "",
+    val statusEffect: CombatStatusEffect? = null,
+    val statusChance: Double = 0.25,
+    val dodgeBonus: Double = 0.0,
+    val requiredWeaponType: String? = null,
+    val createdAtAge: Int = 0
+) {
+    fun name(lang: AppLanguage): String = when (lang) {
+        AppLanguage.ARABIC -> nameAr
+        AppLanguage.ENGLISH -> nameEn
+        AppLanguage.CHINESE -> nameZh
+    }
+}
+
+@JsonClass(generateAdapter = true)
 data class CharacterExpansionState(
     val background: CharacterBackground = CharacterBackground.ORPHAN,
     val progressionTier: ProgressionTier = ProgressionTier.FANI,
@@ -1342,6 +1378,9 @@ data class CharacterExpansionState(
     val learnedManuals: List<String> = emptyList(),
     val activeCultivationManualId: String? = null,
     val bodyTempering: BodyTemperingState = BodyTemperingState(),
+    val manualProgress: Map<String, ManualProgressState> = emptyMap(),
+    val customTechniques: List<CustomTechniqueDef> = emptyList(),
+    val customTechniqueCooldownUntilAge: Int = 0,
     val legacyClaimed: Boolean = false
 )
 

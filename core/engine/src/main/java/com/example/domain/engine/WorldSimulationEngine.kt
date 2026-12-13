@@ -50,61 +50,48 @@ class WorldSimulationEngine(
     private val birthDestinyEngine: BirthDestinyEngine = BirthDestinyEngine()
 ) {
 
-    fun createInitialWorldState(): WorldSimulationState {
+    fun createInitialWorldState(seed: Long = 1042L): WorldSimulationState {
+        val rng = SeededRNG(seed xor 0x5A17C0DEL)
+        val rivalNamesPool = listOf(
+            "سو يان", "لين شياو", "هان مو", "تشاو يو", "باي تشي",
+            "فانغ لي", "شين ووجي", "يي تشينغ", "مو يانغ", "شو فينغ",
+            "تشين بو", "وانغ لين", "تانغ سان", "شياو يان", "لونغ هاو",
+            "تشو فان", "لي تشينغشان", "ناروكو باي", "غو تشانغ", "يانغ كاي",
+            "لويانغ تشين", "تشي يوان", "هوا ووجوي", "مينغ يي"
+        )
+        val backgrounds = listOf(
+            "موهوب متسرع من سهول الشمال" to "Talented & Rash Northern Youth",
+            "انتهازي صبور من قافلة الصحراء" to "Patient Desert Caravan Opportunist",
+            "تلميذ منضبط من طائفة صالحة" to "Disciplined Righteous Disciple",
+            "ناسك صامت من البحر الشرقي" to "Silent Eastern Sea Hermit",
+            "وريث عشيرة ساقطة في القارة الوسطى" to "Fallen Central Clan Heir",
+            "صياد وحوش من الحدود الجنوبية" to "Southern Border Beast Hunter"
+        )
+        val archetypes = listOf("TALENTED_RASH", "PATIENT_OPPORTUNIST", "RIGHTEOUS_DISCIPLINED")
+        val pickedNames = rivalNamesPool.shuffled(java.util.Random(seed)).take(3)
+        val generatedRivals = pickedNames.mapIndexed { idx, rName ->
+            val bg = backgrounds[rng.nextInt(backgrounds.size)]
+            val arch = archetypes[idx % archetypes.size]
+            AutonomousRival(
+                id = "rival_${seed}_${idx}",
+                name = rName,
+                age = rng.nextInt(15..22),
+                backgroundLabelAr = bg.first,
+                backgroundLabelEn = bg.second,
+                archetype = arch,
+                realmOrder = if (idx == 2) 2 else 1,
+                talent = rng.nextInt(55..88),
+                silver = rng.nextInt(120..260).toLong(),
+                goalAr = "السعي وراء المخطوطات والاختراق قبل أقرانه",
+                goalEn = "Pursue manuals and breakthroughs ahead of peers",
+                weaknessAr = if (arch == "TALENTED_RASH") "ينفد صبره في النزالات الطويلة" else "يتجنب المواجهات غير المضمونة",
+                weaknessEn = if (arch == "TALENTED_RASH") "Loses patience in long fights" else "Avoids uncalculated duels",
+                powerScore = rng.nextInt(32..55),
+                recentActions = listOf("يتدرّب بصمت في أطراف الإقليم.")
+            )
+        }
         return WorldSimulationState(
-            rivals = listOf(
-                AutonomousRival(
-                    id = "rival_lin_xiao",
-                    name = "لين شياو",
-                    age = 16,
-                    backgroundLabelAr = "موهوب متسرع من بلدة السيف",
-                    backgroundLabelEn = "Talented & Rash Sword Youth",
-                    archetype = "TALENTED_RASH",
-                    realmOrder = 1,
-                    talent = 78,
-                    silver = 140L,
-                    goalAr = "اقتحام غابة التشي بأسرع وقت",
-                    goalEn = "Rush Chi Forest breakthroughs",
-                    weaknessAr = "ينفد صبره في المعارك الطويلة",
-                    weaknessEn = "Loses patience in prolonged fights",
-                    powerScore = 42,
-                    recentActions = listOf("بدأ التدريب في سفوح غابة التشي.")
-                ),
-                AutonomousRival(
-                    id = "rival_su_yan",
-                    name = "سو يان",
-                    age = 18,
-                    backgroundLabelAr = "انتهازي صبور من قافلة الشمال",
-                    backgroundLabelEn = "Patient Caravan Opportunist",
-                    archetype = "PATIENT_OPPORTUNIST",
-                    realmOrder = 1,
-                    talent = 58,
-                    silver = 220L,
-                    goalAr = "اقتناص الفرص والمخطوطات الناقصة",
-                    goalEn = "Snatch timed rumors and manual fragments",
-                    weaknessAr = "يتجنب المواجهات المباشرة غير المضمونة",
-                    weaknessEn = "Avoids uncalculated direct duels",
-                    powerScore = 36,
-                    recentActions = listOf("يجمع إشاعات القوافل في السوق.")
-                ),
-                AutonomousRival(
-                    id = "rival_han_mo",
-                    name = "هان مو",
-                    age = 19,
-                    backgroundLabelAr = "تلميذ منضبط من طائفة صالحة",
-                    backgroundLabelEn = "Disciplined Righteous Disciple",
-                    archetype = "RIGHTEOUS_DISCIPLINED",
-                    realmOrder = 2,
-                    talent = 70,
-                    silver = 180L,
-                    goalAr = "دخول وادي الأشباح وحماية توازن الطائفة",
-                    goalEn = "Clear Ghost Valley and uphold sect standing",
-                    weaknessAr = "مقيد بقواعد الشرف الطائفي",
-                    weaknessEn = "Bound by strict sect protocol",
-                    powerScore = 48,
-                    recentActions = listOf("يتابع تدريبه اليومي بانضباط.")
-                )
-            ),
+            rivals = generatedRivals,
             opportunities = listOf(
                 TimedOpportunity(
                     id = "opp_landslide_cave",
@@ -613,11 +600,14 @@ class WorldSimulationEngine(
             )
         }
 
-        // 2. Tick Timed Opportunities (missed opportunities shift to rivals!)
+        // 2. Tick Timed Opportunities (disabled during childhood < 12 so rivals don't target a child)
         val missedLog = next.expansion.missedOpportunitiesLog.toMutableList()
-        val updatedOpps = world.opportunities.map { opp ->
-            if (opp.isClaimed || opp.isMissed) opp
-            else if (opp.remainingDays <= 1) {
+        val updatedOpps = if (next.currentAge < 12) {
+            world.opportunities
+        } else {
+            world.opportunities.map { opp ->
+                if (opp.isClaimed || opp.isMissed) opp
+                else if (opp.remainingDays <= 1) {
                 val thief = updatedRivals.firstOrNull { it.archetype == "PATIENT_OPPORTUNIST" }
                     ?: updatedRivals.firstOrNull()
                 val msgAr = "فاتتك فرصة «${opp.titleAr}» واستولى عليها المنافس ${thief?.name ?: "مجهول"}."
@@ -629,6 +619,7 @@ class WorldSimulationEngine(
             } else {
                 opp.copy(remainingDays = opp.remainingDays - 1)
             }
+        }
         }.toMutableList()
 
         // Spawn a fresh periodic opportunity every 4 days

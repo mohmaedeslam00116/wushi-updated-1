@@ -239,7 +239,7 @@ fun StyleGuideScreen(
                                     contentAlignment = Alignment.CenterStart
                                 ) {
                                     Text(
-                                        text = "Primary Cinnabar Gradient (#B3261E → #7A0F0F)",
+                                        text = "Primary Cinnabar Gradient (#B3261E / #7A0F0F)",
                                         style = MaterialTheme.typography.labelLarge,
                                         color = RicePaper
                                     )

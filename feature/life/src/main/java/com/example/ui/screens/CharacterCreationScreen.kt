@@ -204,8 +204,10 @@ fun CharacterCreationScreen(
     var name by rememberSaveable { mutableStateOf("Lin Feng") }
     var gender by rememberSaveable { mutableStateOf(Gender.MALE) }
     var selectedRegionId by rememberSaveable { mutableStateOf(regions.firstOrNull()?.id ?: "central") }
-    val selectedRegion = remember(regions, selectedRegionId) {
-        regions.find { it.id == selectedRegionId } ?: regions.firstOrNull()
+    val activeRegionIds = remember { RegionId.activeRegions.map { it.name }.toSet() }
+    val filteredRegions = remember(regions) { regions.filter { it.id in activeRegionIds }.ifEmpty { regions.take(5) } }
+    val selectedRegion = remember(filteredRegions, selectedRegionId) {
+        filteredRegions.find { it.id == selectedRegionId } ?: filteredRegions.firstOrNull()
     }
     var selectedBackground by rememberSaveable { mutableStateOf(CharacterBackground.ORPHAN) }
 
@@ -898,95 +900,69 @@ fun CharacterCreationScreen(
                                             horizontalAlignment = Alignment.CenterHorizontally,
                                             verticalArrangement = Arrangement.spacedBy(8.dp)
                                         ) {
-                                            Box(
-                                                modifier = Modifier
-                                                    .fillMaxWidth()
-                                                    .height(92.dp),
-                                                contentAlignment = Alignment.Center
-                                            ) {
-                                                Box(
-                                                    modifier = Modifier
-                                                        .fillMaxSize()
-                                                        .clearAndSetSemantics {}
-                                                        .drawWithCache {
-                                                            val maxR = size.minDimension * 0.45f
-                                                            val dropletRadius = (maxR * 0.65f).coerceAtLeast(1f)
-                                                            val dropletBrush = Brush.radialGradient(
-                                                                colors = listOf(
-                                                                    omenAccent.copy(alpha = 0.42f),
-                                                                    Color.Transparent
-                                                                ),
-                                                                center = Offset.Zero,
-                                                                radius = dropletRadius
-                                                            )
-                                                            val ringStroke = Stroke(width = 1.2.dp.toPx())
-                                                            val ringColor = omenAccent.copy(alpha = 0.52f)
-
-                                                            onDrawBehind {
-                                                                val progress = inkDropAnim.value.coerceIn(0f, 1f)
-                                                                val cx = size.width * 0.5f
-                                                                val cy = size.height * 0.5f
-                                                                val dist = maxR * 0.52f * progress
-                                                                dropletVectors.forEach { (ux, uy) ->
-                                                                    val dx = cx + dist * ux
-                                                                    val dy = cy + dist * uy
-                                                                    translate(left = dx, top = dy) {
-                                                                        drawCircle(
-                                                                            brush = dropletBrush,
-                                                                            radius = dropletRadius,
-                                                                            center = Offset.Zero,
-                                                                            alpha = progress
-                                                                        )
-                                                                    }
-                                                                }
-                                                                drawCircle(
-                                                                    color = ringColor,
-                                                                    radius = maxR * (0.35f + 0.45f * progress),
-                                                                    center = Offset(cx, cy),
-                                                                    style = ringStroke
-                                                                )
-                                                            }
-                                                        }
-                                                )
-                                                FateStarVectorEmblem(tint = omenAccent, size = 44.dp)
-                                            }
-
                                             Text(
                                                 text = when (lang) {
-                                                    AppLanguage.ARABIC -> "مرآة الطالع المقدّر"
-                                                    AppLanguage.ENGLISH -> "Mirror of Fated Omen"
-                                                    AppLanguage.CHINESE -> "天命星象仪"
+                                                    AppLanguage.ARABIC -> "وحدة التحكم ببذرة العالم"
+                                                    AppLanguage.ENGLISH -> "World Seed Control Center"
+                                                    AppLanguage.CHINESE -> "世界种子控制台"
                                                 },
                                                 style = MaterialTheme.typography.titleMedium,
-                                                color = omenAccent,
+                                                color = palette.accentGold,
                                                 fontWeight = FontWeight.Bold
                                             )
                                             Text(
                                                 text = when (lang) {
-                                                    AppLanguage.ARABIC -> "اضغط التالي لكشف طالع ولادتك وجذرك الروحي وخطوط طولك المقدّرة لهذه البذرة."
-                                                    AppLanguage.ENGLISH -> "Proceed to unveil the Birth Omen, Spiritual Root, Meridians, and Innate Talents sealed inside this seed."
-                                                    AppLanguage.CHINESE -> "点击下一步，揭晓此种子所承载的天兆、灵根与经脉命格。"
+                                                    AppLanguage.ARABIC -> "اختر بذرة جاهزة أو أدخل رقم بذرة مخصصاً لتوليد عالم ومنافسين وأقدار فريدة في كل حياة."
+                                                    AppLanguage.ENGLISH -> "Pick a curated preset or enter a custom seed to shape unique rivals, events, and destiny."
+                                                    AppLanguage.CHINESE -> "选择预设或输入自定义种子，生成独特的江湖与劲敌。"
                                                 },
                                                 style = MaterialTheme.typography.bodySmall,
                                                 color = palette.textSecondary,
                                                 textAlign = TextAlign.Center
                                             )
+                                            val seedPresets = listOf(
+                                                (if (lang == AppLanguage.ARABIC) "القارة الهادئة" else "Calm Continent") to "108420",
+                                                (if (lang == AppLanguage.ARABIC) "عاصفة الشمال" else "Northern Storm") to "773915",
+                                                (if (lang == AppLanguage.ARABIC) "أسرار الشرق" else "Eastern Secrets") to "559204",
+                                                (if (lang == AppLanguage.ARABIC) "قدر الأبطال" else "Heroic Fate") to "991042"
+                                            )
+                                            FlowRow(
+                                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                                verticalArrangement = Arrangement.spacedBy(6.dp)
+                                            ) {
+                                                seedPresets.forEach { (presetLabel, presetCode) ->
+                                                    val isSel = customSeedInput == presetCode
+                                                    Surface(
+                                                        shape = RoundedCornerShape(8.dp),
+                                                        color = if (isSel) palette.cinnabar else palette.elevated,
+                                                        border = BorderStroke(0.6.dp, if (isSel) palette.accentGold else palette.hairline),
+                                                        modifier = Modifier.clickable {
+                                                            feedback.tapTick()
+                                                            useDailySeed = false
+                                                            customSeedInput = presetCode
+                                                        }
+                                                    ) {
+                                                        Text(
+                                                            text = presetLabel,
+                                                            style = MaterialTheme.typography.labelMedium,
+                                                            color = palette.textPrimary,
+                                                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                                                        )
+                                                    }
+                                                }
+                                            }
                                             WuxiaButton(
                                                 onClick = {
                                                     feedback.tapTick()
-                                                    traits = Trait.entries.shuffled(kotlin.random.Random(System.nanoTime())).take(2)
-                                                    scope.launch {
-                                                        if (reducedMotion) inkDropAnim.snapTo(1f)
-                                                        else {
-                                                            inkDropAnim.snapTo(0.05f)
-                                                            inkDropAnim.animateTo(1f, tween(WuxiaMotion.SlowMs))
-                                                        }
-                                                    }
+                                                    useDailySeed = false
+                                                    val rnd = kotlin.random.Random(System.nanoTime()).nextInt(100000, 999999)
+                                                    customSeedInput = rnd.toString()
+                                                    traits = Trait.entries.shuffled(kotlin.random.Random(rnd.toLong())).take(2)
                                                 },
                                                 text = when (lang) {
-                                                    AppLanguage.ARABIC -> "تمويج حبر البذرة"
-                                                    AppLanguage.ENGLISH -> "Ripple Destiny Ink"
-                                                    AppLanguage.CHINESE -> "激荡命格星墨"
+                                                    AppLanguage.ARABIC -> "توليد بذرة عشوائية جديدة"
+                                                    AppLanguage.ENGLISH -> "Generate Random Seed"
+                                                    AppLanguage.CHINESE -> "生成随机种子"
                                                 },
                                                 icon = Icons.Default.AutoAwesome,
                                                 variant = WuxiaButtonVariant.Secondary,

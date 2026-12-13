@@ -259,7 +259,73 @@ fun TechniquesComboGrid(
             )
 
             // Two-column paired rows with cached combo bridges when techniques combo together
-            val rows = filteredTechniques.chunked(2)
+            val pageSize = 6
+    val totalPages = ((filteredTechniques.size + pageSize - 1) / pageSize).coerceAtLeast(1)
+    var currentPage by androidx.compose.runtime.saveable.rememberSaveable(filteredTechniques.size) { androidx.compose.runtime.mutableIntStateOf(0) }
+    val safePage = currentPage.coerceIn(0, totalPages - 1)
+    val pagedTechniques = filteredTechniques.drop(safePage * pageSize).take(pageSize)
+
+    // Separated Player-Created Techniques Section
+    if (character.expansion.customTechniques.isNotEmpty() || character.cultivation.realm.order >= 4) {
+        WuxiaSurfaceCard(
+            borderColor = palette.accentGold.copy(alpha = 0.6f),
+            shape = RoundedCornerShape(12.dp)
+        ) {
+            Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(
+                    text = if (lang == AppLanguage.ARABIC) "تقنياتك الخاصة المصنوعة (منفصلة عن تقنيات اللعبة)" else "Your Custom Techniques (Separated)",
+                    style = MaterialTheme.typography.titleSmall,
+                    color = palette.accentGold
+                )
+                if (character.expansion.customTechniques.isEmpty()) {
+                    val cdLeft = (character.expansion.customTechniqueCooldownUntilAge - character.currentAge).coerceAtLeast(0)
+                    Text(
+                        text = if (cdLeft > 0) {
+                            if (lang == AppLanguage.ARABIC) "متبقي $cdLeft سنة لصناعة تقنية جديدة (انتظار 50 سنة)." else "$cdLeft years until next custom technique."
+                        } else {
+                            if (lang == AppLanguage.ARABIC) "وصلتَ إلى العالم ${character.cultivation.realm.order} — يمكنك ابتكار تقنية خاصة بحد أقصى عالمين أعلى من عالمك." else "Realm ${character.cultivation.realm.order} reached — you can forge a custom technique up to +2 realms."
+                        },
+                        style = MaterialTheme.typography.bodySmall,
+                        color = palette.textSecondary
+                    )
+                } else {
+                    character.expansion.customTechniques.forEach { ct ->
+                        Text(
+                            text = "• ${ct.name(lang)} (${ct.rarity.label(lang)}) — ${if (lang == AppLanguage.ARABIC) ct.specialEffectAr else ct.specialEffectEn}",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = palette.textPrimary
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        androidx.compose.material3.TextButton(
+            onClick = { if (safePage > 0) currentPage = safePage - 1 },
+            enabled = safePage > 0
+        ) {
+            Text(if (lang == AppLanguage.ARABIC) "السابق" else "Prev")
+        }
+        Text(
+            text = if (lang == AppLanguage.ARABIC) "صفحة ${safePage + 1} / $totalPages (٦ تقنيات)" else "Page ${safePage + 1} / $totalPages",
+            style = MaterialTheme.typography.labelMedium,
+            color = palette.accentGold
+        )
+        androidx.compose.material3.TextButton(
+            onClick = { if (safePage < totalPages - 1) currentPage = safePage + 1 },
+            enabled = safePage < totalPages - 1
+        ) {
+            Text(if (lang == AppLanguage.ARABIC) "التالي" else "Next")
+        }
+    }
+
+    val rows = pagedTechniques.chunked(2)
             rows.forEach { pair ->
                 val left = pair.getOrNull(0)
                 val right = pair.getOrNull(1)

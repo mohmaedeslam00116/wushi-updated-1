@@ -332,7 +332,7 @@ fun DantianVisualCard(
                 WuxiaButton(
                     onClick = onCultivateDantian,
                     text = when (lang) {
-                        AppLanguage.ARABIC -> "تدريب الدانتيان (أخضر)"
+                        AppLanguage.ARABIC -> "تدريب الدانتيان (نقطة عمل)"
                         AppLanguage.ENGLISH -> "Train Dantian (Green)"
                         AppLanguage.CHINESE -> "温养丹田 (绿点)"
                     },
@@ -348,7 +348,7 @@ fun DantianVisualCard(
                 WuxiaButton(
                     onClick = onPurifyDantian,
                     text = when (lang) {
-                        AppLanguage.ARABIC -> "تنقية (${formatNumber(effectivePurifyCost, arabicNumerals)} فضة + أخضر)"
+                        AppLanguage.ARABIC -> "تنقية (${formatNumber(effectivePurifyCost, arabicNumerals)} فضة + نقطة عمل)"
                         AppLanguage.ENGLISH -> "Purify (${formatNumber(effectivePurifyCost, arabicNumerals)} Ag + Green)"
                         AppLanguage.CHINESE -> "淬炼洗髓 (${formatNumber(effectivePurifyCost, arabicNumerals)}银 + 绿点)"
                     },

@@ -18,6 +18,13 @@ import com.example.data.model.TerrainType
 import com.example.data.model.TournamentType
 import com.example.data.model.Trait
 
+
+enum class CombatActionMode(val labelAr: String, val labelEn: String) {
+    STRIKE("ضرب بمهارة", "Strike with Skill"),
+    DEFEND_SKILL("دفاع ضد المهارات", "Defend Against Skill"),
+    DELIBERATE_MISTAKE("خطأ متعمّد (نزال ودي)", "Deliberate Mistake")
+}
+
 class CombatEngine(
     private val birthDestinyEngine: BirthDestinyEngine = BirthDestinyEngine()
 ) {
@@ -587,5 +594,166 @@ class CombatEngine(
             cultivation = character.cultivation.copy(qiCurrent = newQiCurrent),
             techniques = updatedTechs
         )
+    }
+
+    fun hasMatchingWeapon(character: Character, tech: TechniqueInfo): Boolean {
+        if (tech.category != "WEAPON" || tech.requiredWeaponType.isNullOrBlank()) return true
+        val req = tech.requiredWeaponType.uppercase()
+        return character.inventory.any { item ->
+            if (item.quantity <= 0) return@any false
+            val text = (item.id + " " + item.nameEn + " " + item.nameAr + " " + item.type).lowercase()
+            when (req) {
+                "SWORD" -> "sword" in text || "سيف" in text
+                "SABER" -> "saber" in text || "blade" in text || "نصل" in text || "ساطور" in text
+                "SPEAR" -> "spear" in text || "lance" in text || "رمح" in text
+                "STAFF" -> "staff" in text || "rod" in text || "عصا" in text
+                "FAN" -> "fan" in text || "مروحة" in text
+                "DAGGER" -> "dagger" in text || "خنجر" in text
+                else -> "weapon" in text || item.type.equals("WEAPON", ignoreCase = true)
+            }
+        }
+    }
+
+    fun weaponTypeLabelAr(type: String?): String = when (type?.uppercase()) {
+        "SWORD" -> "سيف"
+        "SABER" -> "نصل / ساطور"
+        "SPEAR" -> "رمح"
+        "STAFF" -> "عصا"
+        "FAN" -> "مروحة قتالية"
+        "DAGGER" -> "خنجر"
+        else -> "سلاح قتالي"
+    }
+
+    fun evaluateNpcKillDecision(character: Character, session: CombatSession): Pair<Boolean, String> {
+        if (session.isFriendlyOrTournament || session.isTournament) {
+            return false to "هذا نزال ودي أو بطولة رسمية؛ لا يُسمح بالقتل."
+        }
+        if (!session.playerInitiatedHostility || !session.opponentSufferedPain) {
+            return false to "لم يبدأ اللاعب عداءً مُؤلِماً يدفع الخصم للمجازفة بالقتل."
+        }
+        var killScore = 40
+        val closeAllies = character.relationships.count { it.isAlive && it.intimacy >= 60 }
+        killScore -= closeAllies * 10
+        if (character.expansion.background in listOf(
+                CharacterBackground.NOBLE_EXILE,
+                CharacterBackground.SECT_ORPHAN,
+                CharacterBackground.MERCHANT_HEIR
+            )
+        ) {
+            killScore -= 15
+        }
+        if (session.witnessesCount > 0) killScore -= session.witnessesCount * 12
+        if (character.stats.reputation >= 50) killScore -= 15
+        val heirPower = character.expansion.disciples.maxOfOrNull { it.realm.order } ?: 0
+        if (heirPower >= session.enemyRealmOrder) killScore -= 18
+
+        val shouldKill = killScore > 0
+        val reason = if (shouldKill) {
+            "قيّم الخصم الموقف: بدأتَ العداء وآلمتَه، والشهود قلائل وحلفاؤك غير كافين للانتقام، فقرر حسم القتال بالموت."
+        } else {
+            "تردّد الخصم في قتلك خشية انتقام المقربين منك، أو وجود شهود، أو ثقل سمعتك وخليفتك."
+        }
+        return shouldKill to reason
+    }
+
+    fun resolveCombatTurn(
+        character: Character,
+        session: CombatSession,
+        mode: CombatActionMode,
+        technique: TechniqueInfo?,
+        lang: AppLanguage,
+        rng: SeededRNG
+    ): Triple<Character, CombatSession, CombatResult> {
+        if (mode == CombatActionMode.DELIBERATE_MISTAKE) {
+            if (!session.isFriendlyOrTournament && !session.isTournament) {
+                val msg = "الأخطاء المتعمّدة متاحة فقط في البطولات والنزالات الودية."
+                return Triple(
+                    character,
+                    session.copy(logs = session.logs + msg),
+                    CombatResult(playerWon = false, message = msg)
+                )
+            }
+            val scenarioRoll = rng.nextInt(3)
+            val scenarioText = when (scenarioRoll) {
+                0 -> "تعمدتَ ترك ثغرة في وقفتك خلال النزال الودي ليحفظ الخصم ماء وجهه أمام الحضور؛ فكسبتَ احترامه وارتفعت سمعتك (+4 سمعة)."
+                1 -> "أبطأتَ ضربتك في اللحظة الأخيرة وأظهرتَ تراجعاً تكتيكياً؛ فظن الخصم أنه تفوّق وكشف عن أسلوبه الحقيقي (+3 ذكاء)."
+                else -> "تعثّرتَ عمداً في حركة جانبية لتهدئة التوتر وتحويل النزال إلى درس متبادل (+3 علاقات)."
+            }
+            val updatedStats = character.stats.copy(
+                reputation = character.stats.reputation + if (scenarioRoll == 0) 4 else 1,
+                smarts = character.stats.smarts + if (scenarioRoll == 1) 3 else 0
+            ).clamped()
+            val updatedSession = session.copy(
+                isLethal = false,
+                isFinished = true,
+                playerWon = false,
+                deliberateMistakesMade = session.deliberateMistakesMade + 1,
+                logs = session.logs + scenarioText
+            )
+            return Triple(
+                character.copy(stats = updatedStats),
+                updatedSession,
+                CombatResult(playerWon = false, message = scenarioText)
+            )
+        }
+
+        if (technique != null && !hasMatchingWeapon(character, technique)) {
+            val wName = weaponTypeLabelAr(technique.requiredWeaponType)
+            val msg = "تقنية «${technique.nameAr}» تتطلب تجهيز/امتلاك سلاح ($wName) لتعمل!"
+            return Triple(
+                character,
+                session.copy(logs = session.logs + msg),
+                CombatResult(playerWon = false, message = msg)
+            )
+        }
+
+        val isSupportOrDefense = technique?.isSupportOrDefense() == true || mode == CombatActionMode.DEFEND_SKILL
+        if (isSupportOrDefense) {
+            val defenseBonus = (technique?.dodgeBonus ?: 0.15) + 0.25
+            val mitigatedDamage = ((session.enemyPower * 0.25) * (1.0 - defenseBonus.coerceAtMost(0.75))).toInt().coerceAtLeast(1)
+            val qiSpend = technique?.qiCost ?: 4
+            val newHealth = (character.stats.health - mitigatedDamage).coerceAtLeast(1)
+            val newCult = character.cultivation.copy(qiCurrent = (character.cultivation.qiCurrent - qiSpend).coerceAtLeast(0))
+            val techLabel = technique?.nameAr ?: "وقفة دفاعية"
+            val msg = "استخدمتَ «$techLabel» لصد مهارة الخصم دون نقاط قوة هجومية، فتقلّص الضرر إلى $mitigatedDamage فقط."
+            return Triple(
+                character.copy(
+                    stats = character.stats.copy(health = newHealth).clamped(),
+                    cultivation = newCult
+                ),
+                session.copy(logs = session.logs + msg),
+                CombatResult(playerWon = false, message = msg)
+            )
+        }
+
+        val updatedSession = session.copy(
+            playerInitiatedHostility = session.playerInitiatedHostility || (!session.isTournament && !session.isFriendlyOrTournament),
+            opponentSufferedPain = true
+        )
+        val (struckChar, nextSession, result) = resolvePlayerStrike(
+            character = character,
+            session = updatedSession,
+            stance = CombatStance.BALANCED,
+            technique = technique,
+            lang = lang,
+            rng = rng
+        )
+        val (shouldKill, reason) = evaluateNpcKillDecision(struckChar, nextSession)
+        val finalSession = nextSession.copy(
+            isLethal = shouldKill,
+            npcKillEvaluationReasonAr = reason
+        )
+        if (finalSession.isFinished && finalSession.playerWon == false && !shouldKill && !struckChar.isAlive) {
+            val sparedChar = struckChar.copy(
+                isAlive = true,
+                stats = struckChar.stats.copy(health = 10).clamped()
+            )
+            return Triple(
+                sparedChar,
+                finalSession.copy(logs = finalSession.logs + reason),
+                result
+            )
+        }
+        return Triple(struckChar, finalSession, result)
     }
 }

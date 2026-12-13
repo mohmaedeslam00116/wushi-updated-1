@@ -262,7 +262,7 @@
     "nameZh": "凌波微步",
     "category": "MOVEMENT",
     "style": "general",
-    "power": 12,
+    "power": 0,
     "qiCost": 5,
     "minQi": 20,
     "minSmarts": 35,
@@ -288,7 +288,7 @@
     "nameZh": "梯云纵",
     "category": "MOVEMENT",
     "style": "sect_wudang",
-    "power": 15,
+    "power": 0,
     "qiCost": 8,
     "minQi": 25,
     "minSmarts": 25,
@@ -314,7 +314,7 @@
     "nameZh": "神行百变",
     "category": "MOVEMENT",
     "style": "general",
-    "power": 14,
+    "power": 0,
     "qiCost": 10,
     "minQi": 20,
     "minSmarts": 30,
@@ -357,7 +357,8 @@
     "dodgeBonus": 0.1,
     "statusEffect": "SHIELD",
     "statusChance": 0.35,
-    "statusDuration": 2
+    "statusDuration": 2,
+    "requiredWeaponType": "SWORD"
   },
   {
     "id": "tech_damo_sword",
@@ -383,7 +384,8 @@
     "dodgeBonus": 0.06,
     "statusEffect": "STUN",
     "statusChance": 0.32,
-    "statusDuration": 1
+    "statusDuration": 1,
+    "requiredWeaponType": "SWORD"
   },
   {
     "id": "tech_tang_hidden",
@@ -409,7 +411,8 @@
     "dodgeBonus": 0.1,
     "statusEffect": "POISON",
     "statusChance": 0.45,
-    "statusDuration": 3
+    "statusDuration": 3,
+    "requiredWeaponType": "SWORD"
   },
   {
     "id": "tech_dog_staff",
@@ -435,7 +438,8 @@
     "dodgeBonus": 0.12,
     "statusEffect": "STUN",
     "statusChance": 0.3,
-    "statusDuration": 1
+    "statusDuration": 1,
+    "requiredWeaponType": "STAFF"
   },
   {
     "id": "tech_emei_sword",
@@ -461,7 +465,8 @@
     "dodgeBonus": 0.14,
     "statusEffect": "BLEED",
     "statusChance": 0.35,
-    "statusDuration": 2
+    "statusDuration": 2,
+    "requiredWeaponType": "SWORD"
   },
   {
     "id": "tech_star_absorption",
@@ -748,7 +753,7 @@
     "nameZh": "唐门鬼影步",
     "category": "MOVEMENT",
     "style": "sect_tang",
-    "power": 18,
+    "power": 0,
     "qiCost": 6,
     "minQi": 16,
     "minSmarts": 26,
@@ -774,7 +779,7 @@
     "nameZh": "逍遥游步",
     "category": "MOVEMENT",
     "style": "sect_beggar",
-    "power": 16,
+    "power": 0,
     "qiCost": 5,
     "minQi": 14,
     "minSmarts": 20,
@@ -817,7 +822,8 @@
     "dodgeBonus": 0.08,
     "statusEffect": "BLEED",
     "statusChance": 0.5,
-    "statusDuration": 3
+    "statusDuration": 3,
+    "requiredWeaponType": "SABER"
   },
   {
     "id": "tech_frost_moon_spear",
@@ -843,7 +849,8 @@
     "dodgeBonus": 0.04,
     "statusEffect": "FREEZE",
     "statusChance": 0.45,
-    "statusDuration": 2
+    "statusDuration": 2,
+    "requiredWeaponType": "SPEAR"
   },
   {
     "id": "tech_crimson_blood_sutra",
@@ -928,7 +935,7 @@
     "nameZh": "夜影步",
     "category": "MOVEMENT",
     "style": "general",
-    "power": 20,
+    "power": 0,
     "qiCost": 6,
     "minQi": 14,
     "minSmarts": 18,
@@ -1017,7 +1024,8 @@
     "dodgeBonus": 0.04,
     "statusEffect": "STUN",
     "statusChance": 0.15,
-    "statusDuration": 1
+    "statusDuration": 1,
+    "requiredWeaponType": "STAFF"
   },
   {
     "id": "tech_wild_goose_footwork",
@@ -1026,7 +1034,7 @@
     "nameZh": "鸿雁掠波步",
     "category": "MOVEMENT",
     "style": "general",
-    "power": 14,
+    "power": 0,
     "qiCost": 4,
     "minQi": 8,
     "minSmarts": 12,
@@ -1089,7 +1097,8 @@
     "dodgeBonus": 0.04,
     "statusEffect": "BLEED",
     "statusChance": 0.22,
-    "statusDuration": 2
+    "statusDuration": 2,
+    "requiredWeaponType": "SWORD"
   },
   {
     "id": "tech_stone_wall_stance",
@@ -1161,7 +1170,8 @@
     "dodgeBonus": 0.05,
     "statusEffect": "STUN",
     "statusChance": 0.18,
-    "statusDuration": 1
+    "statusDuration": 1,
+    "requiredWeaponType": "SWORD"
   },
   {
     "id": "tech_winter_reed_darts",
@@ -1218,7 +1228,7 @@
     "nameZh": "白鹭侧身步",
     "category": "MOVEMENT",
     "style": "general",
-    "power": 16,
+    "power": 0,
     "qiCost": 4,
     "minQi": 10,
     "minSmarts": 14,
@@ -1257,7 +1267,8 @@
     "dodgeBonus": 0.0,
     "statusEffect": "BLEED",
     "statusChance": 0.24,
-    "statusDuration": 2
+    "statusDuration": 2,
+    "requiredWeaponType": "SWORD"
   },
   {
     "id": "tech_frost_stream_palm",
@@ -1353,7 +1364,8 @@
     "dodgeBonus": 0.1,
     "statusEffect": "BLEED",
     "statusChance": 0.32,
-    "statusDuration": 2
+    "statusDuration": 2,
+    "requiredWeaponType": "DAGGER"
   },
   {
     "id": "tech_thunder_knuckle_snap",
@@ -1386,7 +1398,7 @@
     "nameZh": "松烟迷踪步",
     "category": "MOVEMENT",
     "style": "sect_wudang",
-    "power": 20,
+    "power": 0,
     "qiCost": 6,
     "minQi": 18,
     "minSmarts": 22,
@@ -1545,7 +1557,8 @@
     "dodgeBonus": 0.05,
     "statusEffect": "BLEED",
     "statusChance": 0.38,
-    "statusDuration": 2
+    "statusDuration": 2,
+    "requiredWeaponType": "SWORD"
   },
   {
     "id": "tech_temple_incense_shield",
@@ -1578,7 +1591,7 @@
     "nameZh": "风铃无声步",
     "category": "MOVEMENT",
     "style": "sect_emei",
-    "power": 22,
+    "power": 0,
     "qiCost": 7,
     "minQi": 18,
     "minSmarts": 24,
@@ -1665,7 +1678,8 @@
     "dodgeBonus": 0.04,
     "statusEffect": "BLEED",
     "statusChance": 0.45,
-    "statusDuration": 3
+    "statusDuration": 3,
+    "requiredWeaponType": "SWORD"
   },
   {
     "id": "tech_lightning_snake_whip",
@@ -1689,7 +1703,8 @@
     "dodgeBonus": 0.09,
     "statusEffect": "STUN",
     "statusChance": 0.38,
-    "statusDuration": 1
+    "statusDuration": 1,
+    "requiredWeaponType": "SWORD"
   },
   {
     "id": "tech_crimson_lotus_palm",
@@ -1746,7 +1761,7 @@
     "nameZh": "幻蛾夜舞步",
     "category": "MOVEMENT",
     "style": "general",
-    "power": 26,
+    "power": 0,
     "qiCost": 7,
     "minQi": 25,
     "minSmarts": 28,
@@ -1857,7 +1872,8 @@
     "dodgeBonus": 0.08,
     "statusEffect": "BLEED",
     "statusChance": 0.45,
-    "statusDuration": 2
+    "statusDuration": 2,
+    "requiredWeaponType": "SWORD"
   },
   {
     "id": "tech_cold_jade_aura",
@@ -1914,7 +1930,7 @@
     "nameZh": "九影遁形身法",
     "category": "MOVEMENT",
     "style": "general",
-    "power": 28,
+    "power": 0,
     "qiCost": 8,
     "minQi": 26,
     "minSmarts": 30,
@@ -2025,7 +2041,8 @@
     "dodgeBonus": 0.06,
     "statusEffect": "STUN",
     "statusChance": 0.44,
-    "statusDuration": 1
+    "statusDuration": 1,
+    "requiredWeaponType": "SABER"
   },
   {
     "id": "tech_glacier_phoenix_sword",
@@ -2049,7 +2066,8 @@
     "dodgeBonus": 0.15,
     "statusEffect": "FREEZE",
     "statusChance": 0.48,
-    "statusDuration": 2
+    "statusDuration": 2,
+    "requiredWeaponType": "SWORD"
   },
   {
     "id": "tech_hellfire_cauldron_burst",
@@ -2082,7 +2100,7 @@
     "nameZh": "七星幻影步",
     "category": "MOVEMENT",
     "style": "sect_wudang",
-    "power": 34,
+    "power": 0,
     "qiCost": 9,
     "minQi": 34,
     "minSmarts": 36,
@@ -2169,7 +2187,8 @@
     "dodgeBonus": 0.12,
     "statusEffect": "BLEED",
     "statusChance": 0.52,
-    "statusDuration": 3
+    "statusDuration": 3,
+    "requiredWeaponType": "DAGGER"
   },
   {
     "id": "tech_bone_crusher_thunder_foot",
@@ -2250,7 +2269,7 @@
     "nameZh": "大鹏扶摇步",
     "category": "MOVEMENT",
     "style": "general",
-    "power": 35,
+    "power": 0,
     "qiCost": 10,
     "minQi": 36,
     "minSmarts": 36,
@@ -2313,7 +2332,8 @@
     "dodgeBonus": 0.22,
     "statusEffect": "BLEED",
     "statusChance": 0.55,
-    "statusDuration": 3
+    "statusDuration": 3,
+    "requiredWeaponType": "SWORD"
   },
   {
     "id": "tech_vajra_subduing_dragon",
@@ -2346,7 +2366,7 @@
     "nameZh": "虚空九闪步",
     "category": "MOVEMENT",
     "style": "general",
-    "power": 44,
+    "power": 0,
     "qiCost": 12,
     "minQi": 50,
     "minSmarts": 48,
@@ -2385,7 +2405,8 @@
     "dodgeBonus": 0.06,
     "statusEffect": "STUN",
     "statusChance": 0.52,
-    "statusDuration": 1
+    "statusDuration": 1,
+    "requiredWeaponType": "SPEAR"
   },
   {
     "id": "tech_absolute_zero_palms",
@@ -2481,7 +2502,8 @@
     "dodgeBonus": 0.16,
     "statusEffect": "SHIELD",
     "statusChance": 0.78,
-    "statusDuration": 3
+    "statusDuration": 3,
+    "requiredWeaponType": "SWORD"
   },
   {
     "id": "tech_crimson_moon_devour",
@@ -2529,7 +2551,8 @@
     "dodgeBonus": 0.06,
     "statusEffect": "BURN",
     "statusChance": 0.56,
-    "statusDuration": 3
+    "statusDuration": 3,
+    "requiredWeaponType": "SABER"
   },
   {
     "id": "tech_mirage_wind_shadow",
@@ -2538,7 +2561,7 @@
     "nameZh": "蜃风幻影遁",
     "category": "MOVEMENT",
     "style": "general",
-    "power": 46,
+    "power": 0,
     "qiCost": 12,
     "minQi": 50,
     "minSmarts": 46,
@@ -2577,7 +2600,8 @@
     "dodgeBonus": 0.14,
     "statusEffect": "BLEED",
     "statusChance": 0.62,
-    "statusDuration": 3
+    "statusDuration": 3,
+    "requiredWeaponType": "SWORD"
   },
   {
     "id": "tech_celestial_thunder_seal",
@@ -2658,7 +2682,7 @@
     "nameZh": "踏虚龙行步",
     "category": "MOVEMENT",
     "style": "general",
-    "power": 58,
+    "power": 0,
     "qiCost": 14,
     "minQi": 66,
     "minSmarts": 58,
@@ -2769,7 +2793,8 @@
     "dodgeBonus": 0.1,
     "statusEffect": "BURN",
     "statusChance": 0.6,
-    "statusDuration": 3
+    "statusDuration": 3,
+    "requiredWeaponType": "SWORD"
   },
   {
     "id": "tech_apex_hongmeng_fist",
@@ -2817,7 +2842,8 @@
     "dodgeBonus": 0.18,
     "statusEffect": "BLEED",
     "statusChance": 0.7,
-    "statusDuration": 3
+    "statusDuration": 3,
+    "requiredWeaponType": "SWORD"
   },
   {
     "id": "tech_apex_spacetime_step",
@@ -2826,7 +2852,7 @@
     "nameZh": "咫尺天涯时空步",
     "category": "MOVEMENT",
     "style": "general",
-    "power": 72,
+    "power": 0,
     "qiCost": 16,
     "minQi": 85,
     "minSmarts": 75,
@@ -2937,6 +2963,78 @@
     "dodgeBonus": 0.16,
     "statusEffect": "STUN",
     "statusChance": 0.68,
+    "statusDuration": 2
+  },
+  {
+    "id": "tech_def_iron_bell",
+    "nameEn": "Golden Bell Guard",
+    "nameAr": "درع الجرس الذهبي",
+    "nameZh": "金钟护体",
+    "category": "DEFENSE",
+    "style": "universal",
+    "power": 0,
+    "qiCost": 6,
+    "minQi": 15,
+    "minSmarts": 15,
+    "descriptionEn": "Condenses protective qi around the body to absorb incoming skill strikes without counterattacking.",
+    "descriptionAr": "يكثّف هالة تشي صلبة حول الجسد لامتصاص ضربات المهارات المعادية دون نقاط قوة هجومية.",
+    "descriptionZh": "凝聚护体真气，稳固防御。",
+    "combos": [],
+    "buff": "defense_up",
+    "debuff": null,
+    "rarity": "MORTAL",
+    "isSecret": false,
+    "dodgeBonus": 0.1,
+    "statusEffect": null,
+    "statusChance": 0.0,
+    "statusDuration": 2
+  },
+  {
+    "id": "tech_def_water_mirror",
+    "nameEn": "Still Water Deflection",
+    "nameAr": "صدّ مرآة الماء الساكن",
+    "nameZh": "止水卸力",
+    "category": "DEFENSE",
+    "style": "universal",
+    "power": 0,
+    "qiCost": 8,
+    "minQi": 30,
+    "minSmarts": 30,
+    "descriptionEn": "Redirects enemy skill momentum sideways using soft circular qi, sharply reducing incoming damage.",
+    "descriptionAr": "يحوّل زخم مهارات الخصم جانبياً بتدفق تشي دائري ناعم لتقليل الضرر الحاد.",
+    "descriptionZh": "以柔克刚，卸去来势。",
+    "combos": [],
+    "buff": "defense_up",
+    "debuff": null,
+    "rarity": "RARE",
+    "isSecret": false,
+    "dodgeBonus": 0.16,
+    "statusEffect": null,
+    "statusChance": 0.0,
+    "statusDuration": 2
+  },
+  {
+    "id": "tech_def_jade_barrier",
+    "nameEn": "Jade Turtle Bastion",
+    "nameAr": "حصن السلحفاة اليشمية",
+    "nameZh": "玄龟玉壁",
+    "category": "DEFENSE",
+    "style": "universal",
+    "power": 0,
+    "qiCost": 12,
+    "minQi": 60,
+    "minSmarts": 40,
+    "descriptionEn": "Forms an unyielding jade qi shell that shields vital meridians against heavy martial bursts.",
+    "descriptionAr": "يشكّل درعاً يشمياً من التشي يحمي المسارات الحيوية من انفجارات المهارات الثقيلة.",
+    "descriptionZh": "凝玉成壁，固守丹田。",
+    "combos": [],
+    "buff": "defense_up",
+    "debuff": null,
+    "rarity": "EPIC",
+    "isSecret": false,
+    "dodgeBonus": 0.2,
+    "statusEffect": null,
+    "statusChance": 0.0,
     "statusDuration": 2
   }
 ]

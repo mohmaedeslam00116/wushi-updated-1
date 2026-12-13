@@ -159,7 +159,7 @@ internal fun compactActivityCost(
     val apTag = when (act.category.uppercase()) {
         "COMBAT", "ADVENTURE", "CRIME" -> if (lang == AppLanguage.ARABIC) "أحمر" else "Red"
         "SOCIAL" -> if (lang == AppLanguage.ARABIC) "أزرق" else "Blue"
-        else -> if (lang == AppLanguage.ARABIC) "أخضر" else "Green"
+        else -> if (lang == AppLanguage.ARABIC) "نقطة عمل" else "AP"
     }
     return when {
         act.wealthCost > 0L -> Icons.Default.MonetizationOn to "$apTag · ${formatNumber(act.wealthCost, arabicNumerals)}"

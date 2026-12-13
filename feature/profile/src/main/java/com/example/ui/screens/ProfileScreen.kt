@@ -95,6 +95,7 @@ enum class ProfileTab(
     val icon: ImageVector
 ) {
     OVERVIEW("Overview", "نظرة عامة", "总览", Icons.Default.Analytics),
+    REPUTATION("Reputation", "السمعة والشخصية", "声望性格", Icons.Default.EmojiEvents),
     BIOGRAPHY("Biography", "السيرة الذاتية", "人物生平", Icons.Default.AccountBox),
     ACHIEVEMENTS("Achievements", "الإنجازات", "成就", Icons.Default.EmojiEvents),
     LEGACY("Legacy", "الإرث", "传承", Icons.Default.AccountTree),
@@ -383,6 +384,137 @@ fun ProfileScreen(
 
             Box(modifier = Modifier.weight(1f).fillMaxWidth().testTag("profile_content_pane")) {
                 when (selectedTab) {
+                    ProfileTab.REPUTATION -> {
+                        LazyColumn(
+                            modifier = Modifier.fillMaxSize(),
+                            contentPadding = PaddingValues(vertical = 12.dp),
+                            verticalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            item(key = "profile_faction_rep") {
+                                val rep = character.expansion.factionReputation
+                                val repScopes = listOf(
+                                    (if (lang == AppLanguage.ARABIC) "السمعة المحلية" else "Local") to rep.local,
+                                    (if (lang == AppLanguage.ARABIC) "سمعة الجيانغهو" else "Jianghu") to rep.jianghu,
+                                    (if (lang == AppLanguage.ARABIC) "الطوائف الصالحة" else "Righteous Sects") to rep.righteous,
+                                    (if (lang == AppLanguage.ARABIC) "الطوائف الشيطانية" else "Demonic Sects") to rep.demonic,
+                                    (if (lang == AppLanguage.ARABIC) "التجار والعائلات" else "Merchants & Clans") to rep.merchant,
+                                    (if (lang == AppLanguage.ARABIC) "الجهات الخفية" else "Hidden Powers") to rep.hidden
+                                )
+                                WuxiaSurfaceCard(shape = RoundedCornerShape(12.dp)) {
+                                    Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                                        Text(
+                                            text = if (lang == AppLanguage.ARABIC) "السمعة المتفرعة" else "Faction Reputation",
+                                            style = MaterialTheme.typography.titleSmall,
+                                            color = palette.accentGold
+                                        )
+                                        repScopes.chunked(2).forEach { pair ->
+                                            Row(
+                                                modifier = Modifier.fillMaxWidth(),
+                                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                            ) {
+                                                pair.forEach { (label, score) ->
+                                                    Surface(
+                                                        modifier = Modifier.weight(1f),
+                                                        shape = RoundedCornerShape(10.dp),
+                                                        color = palette.elevated,
+                                                        border = BorderStroke(0.5.dp, palette.hairline)
+                                                    ) {
+                                                        Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                                            Text(text = label, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                                            Text(
+                                                                text = formatNumber(score, arabicNumerals),
+                                                                style = MaterialTheme.typography.titleMedium,
+                                                                color = if (score >= 0) semantic.positive else palette.dangerText
+                                                            )
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                            item(key = "profile_earned_titles") {
+                                val titles = character.expansion.earnedTitles
+                                WuxiaSurfaceCard(shape = RoundedCornerShape(12.dp)) {
+                                    Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        Text(
+                                            text = if (lang == AppLanguage.ARABIC) "الألقاب المكتسبة (${titles.size})" else "Earned Titles (${titles.size})",
+                                            style = MaterialTheme.typography.titleSmall,
+                                            color = palette.accentGold
+                                        )
+                                        if (titles.isEmpty()) {
+                                            Text(
+                                                text = if (lang == AppLanguage.ARABIC) "تُمنح الألقاب وفق قراراتك وسمعتك المتراكمة في الجيانغهو." else "Titles are earned through your choices and reputation.",
+                                                style = MaterialTheme.typography.bodySmall,
+                                                color = palette.textSecondary
+                                            )
+                                        } else {
+                                            FlowRow(
+                                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                                verticalArrangement = Arrangement.spacedBy(8.dp)
+                                            ) {
+                                                titles.forEach { t ->
+                                                    Surface(
+                                                        shape = RoundedCornerShape(999.dp),
+                                                        color = palette.cinnabar.copy(alpha = 0.22f),
+                                                        border = BorderStroke(0.6.dp, palette.accentGold.copy(alpha = 0.6f))
+                                                    ) {
+                                                        Text(
+                                                            text = t.title(lang),
+                                                            style = MaterialTheme.typography.labelMedium,
+                                                            color = palette.accentGold,
+                                                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                                                        )
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                            item(key = "profile_personality_traits") {
+                                val pScores = character.expansion.personalityScores
+                                WuxiaSurfaceCard(shape = RoundedCornerShape(12.dp)) {
+                                    Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        Text(
+                                            text = if (lang == AppLanguage.ARABIC) "السمات النفسية المتغيرة" else "Dynamic Personality Traits",
+                                            style = MaterialTheme.typography.titleSmall,
+                                            color = palette.accentGold
+                                        )
+                                        com.example.data.model.DynamicPersonalityTrait.entries.forEach { trait ->
+                                            val value = (pScores[trait.name] ?: 50).coerceIn(0, 100)
+                                            Row(
+                                                modifier = Modifier.fillMaxWidth(),
+                                                verticalAlignment = Alignment.CenterVertically,
+                                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                            ) {
+                                                Text(
+                                                    text = if (lang == AppLanguage.ARABIC) trait.labelAr else trait.labelEn,
+                                                    style = MaterialTheme.typography.bodySmall,
+                                                    color = palette.textPrimary,
+                                                    modifier = Modifier.width(104.dp),
+                                                    maxLines = 1,
+                                                    overflow = TextOverflow.Ellipsis
+                                                )
+                                                LinearProgressIndicator(
+                                                    progress = { value / 100f },
+                                                    modifier = Modifier.weight(1f).height(6.dp),
+                                                    color = palette.accentGold,
+                                                    trackColor = palette.elevated
+                                                )
+                                                Text(
+                                                    text = formatNumber(value, arabicNumerals),
+                                                    style = MaterialTheme.typography.labelSmall,
+                                                    color = palette.textSecondary
+                                                )
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
                     ProfileTab.OVERVIEW -> {
                         LazyColumn(
                             modifier = Modifier.fillMaxSize(),

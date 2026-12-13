@@ -594,10 +594,18 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         val current = _uiState.value.character ?: return
         val session = _uiState.value.activeCombatSession ?: return
         val rng = SeededRNG(System.nanoTime())
-        val (struckChar, updatedSession, _) = engine.combatEngine.resolvePlayerStrike(
+        val actionMode = when {
+            stance == CombatStance.EVASIVE && technique == null && (session.isTournament || session.isFriendlyOrTournament) ->
+                com.example.domain.engine.CombatActionMode.DELIBERATE_MISTAKE
+            stance == CombatStance.DEFENSIVE ->
+                com.example.domain.engine.CombatActionMode.DEFEND_SKILL
+            else ->
+                com.example.domain.engine.CombatActionMode.STRIKE
+        }
+        val (struckChar, updatedSession, _) = engine.combatEngine.resolveCombatTurn(
             character = current,
             session = session,
-            stance = stance,
+            mode = actionMode,
             technique = technique,
             lang = _uiState.value.preferences.language,
             rng = rng

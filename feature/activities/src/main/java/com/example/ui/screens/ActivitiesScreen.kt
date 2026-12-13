@@ -299,7 +299,7 @@ fun ActivitiesScreen(
                 activities.filter { it.category == selectedCategory!!.name }
             } else {
                 // Keep Crime inside the dedicated Crime modal/category rather than cluttering daily activities unless filtered
-                activities.filter { it.category != ActivityCategory.CRIME.name }
+                activities.filter { it.category !in setOf(ActivityCategory.CRIME.name, ActivityCategory.CAREER.name, ActivityCategory.SPIRITUALITY.name, ActivityCategory.CULTIVATION.name, ActivityCategory.TRAVEL.name) }
             }
             baseList.filter { act ->
                 val matchesSearch = searchQuery.isBlank() ||
@@ -585,36 +585,12 @@ fun ActivitiesScreen(
                             modifier = Modifier.testTag("activities_subtab_3")
                         )
                     }
-                    item(key = "cat_injuries_world") {
-                        CompactCategoryChip(
-                            label = when (lang) {
-                                AppLanguage.ARABIC -> "العلاج والذاكرة"
-                                AppLanguage.ENGLISH -> "Healing & World"
-                                AppLanguage.CHINESE -> "疗伤见闻"
-                            },
-                            selected = sectionMode == ActivitiesChipSelection.INJURIES_WORLD,
-                            onClick = {
-                                feedback.tapTick()
-                                sectionMode = ActivitiesChipSelection.INJURIES_WORLD
-                            },
-                            modifier = Modifier.testTag("activities_subtab_injuries")
-                        )
-                    }
+
                 }
 
                 // Secondary Daily Activity Category Strip (only visible in Daily Activities)
                 if (sectionMode == ActivitiesChipSelection.ALL_ACTIVITIES) {
-                    val orderedDailyCats = listOf(
-                        ActivityCategory.CULTIVATION,
-                        ActivityCategory.CAREER,
-                        ActivityCategory.WEALTH,
-                        ActivityCategory.HEALTH,
-                        ActivityCategory.KNOWLEDGE,
-                        ActivityCategory.SOCIAL,
-                        ActivityCategory.COMBAT,
-                        ActivityCategory.SPIRITUALITY,
-                        ActivityCategory.TRAVEL
-                    )
+                    val orderedDailyCats = ActivityCategory.visibleDailyCategories
                     LazyRow(
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
                         modifier = Modifier
@@ -769,7 +745,7 @@ fun ActivitiesScreen(
                                         val apType = requiredApForActivity(act)
                                         val (apLabel, apTint) = when (apType) {
                                             ActionPointType.GREEN -> (when (lang) {
-                                                AppLanguage.ARABIC -> "١ أخضر"
+                                                AppLanguage.ARABIC -> "١ نقطة عمل"
                                                 AppLanguage.ENGLISH -> "1 Green"
                                                 AppLanguage.CHINESE -> "1绿"
                                             }) to palette.positiveText
@@ -1500,14 +1476,47 @@ fun ActivitiesScreen(
                     }
 
                     ActivitiesQuickModal.OPPORTUNITIES_REALMS -> {
-                        Box(modifier = Modifier.fillMaxWidth().heightIn(max = 520.dp).padding(horizontal = 14.dp, vertical = 10.dp)) {
-                            LivingOpportunitiesAndRealmsList(
-                                character = character,
-                                lang = lang,
-                                arabicNumerals = arabicNumerals,
-                                onClaimOpportunity = onClaimOpportunity,
-                                onEnterSecretRealm = onEnterSecretRealm
-                            )
+                        val wildActs = activities.filter { it.category == ActivityCategory.TRAVEL.name }
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(max = 540.dp)
+                                .padding(horizontal = 14.dp, vertical = 10.dp),
+                            verticalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            if (wildActs.isNotEmpty()) {
+                                Text(
+                                    text = if (lang == AppLanguage.ARABIC) "مغامرة برية" else "Wilderness Adventure",
+                                    style = MaterialTheme.typography.titleSmall,
+                                    color = palette.accentGold
+                                )
+                                wildActs.forEach { act ->
+                                    WuxiaRichActivityCard(
+                                        title = act.name(lang),
+                                        subtitle = act.desc(lang),
+                                        leadingIcon = Icons.Default.Explore,
+                                        leadingTint = palette.accentGold,
+                                        costIcon = Icons.Default.Bolt,
+                                        costLabel = if (lang == AppLanguage.ARABIC) "١ نقطة استكشاف" else "1 Exploration AP",
+                                        costTint = palette.textSecondary,
+                                        enabled = canPerformActivity(act),
+                                        selected = false,
+                                        onClick = {
+                                            quickModal = null
+                                            onPerformActivity(act)
+                                        }
+                                    )
+                                }
+                            }
+                            Box(modifier = Modifier.weight(1f, fill = false)) {
+                                LivingOpportunitiesAndRealmsList(
+                                    character = character,
+                                    lang = lang,
+                                    arabicNumerals = arabicNumerals,
+                                    onClaimOpportunity = onClaimOpportunity,
+                                    onEnterSecretRealm = onEnterSecretRealm
+                                )
+                            }
                         }
                     }
                 }

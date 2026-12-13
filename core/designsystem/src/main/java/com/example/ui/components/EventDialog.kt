@@ -542,10 +542,26 @@ fun EventResultDialog(
                             modifier = Modifier.semantics { heading() }
                         )
                         Spacer(modifier = Modifier.height(6.dp))
+                        val appliedCons = if (result.isSuccess) result.choice.successConsequences else result.choice.failureConsequences
+                        val richOutcome = when (lang) {
+                            AppLanguage.ARABIC -> appliedCons?.outcomeAr?.takeIf { it.isNotBlank() }
+                                ?: if (result.isSuccess) {
+                                    "في حدث «${result.event.title(lang)}»، قررتَ أن «${result.choice.text(lang)}»؛ وقد نفّذتَ قرارك بثبات ونجحتَ في توجيه الموقف لصالحك."
+                                } else {
+                                    "في حدث «${result.event.title(lang)}»، حاولتَ أن «${result.choice.text(lang)}»؛ غير أن الظروف عاكستك ولم تسر الخطة كما أردت."
+                                }
+                            AppLanguage.ENGLISH -> appliedCons?.outcomeEn?.takeIf { it.isNotBlank() }
+                                ?: if (result.isSuccess) {
+                                    "During '${result.event.title(lang)}', you chose to ${result.choice.text(lang)} and carried it out decisively."
+                                } else {
+                                    "During '${result.event.title(lang)}', you attempted to ${result.choice.text(lang)}, but circumstances turned against you."
+                                }
+                            AppLanguage.CHINESE -> result.choice.text(lang)
+                        }
                         Text(
-                            text = result.choice.text(lang),
+                            text = richOutcome,
                             style = MaterialTheme.typography.bodyMedium,
-                            color = palette.textSecondary
+                            color = palette.textPrimary
                         )
 
                         if (badges.isNotEmpty()) {

@@ -10,22 +10,42 @@
     "descriptionZh": "你在老梅树下静坐吐纳时，忽然感到丹田之中有一缕温热气流缓缓涌动。",
     "minAge": 10,
     "maxAge": 16,
-    "conditions": {"forbiddenFlag": "first_qi_felt"},
+    "conditions": {
+      "forbiddenFlag": "first_qi_felt"
+    },
     "choices": [
       {
         "textEn": "Guide the current calmly",
         "textAr": "وجّه التيار بهدوء",
         "textZh": "顺势导引真气",
         "chance": 0.85,
-        "successConsequences": {"qi": 10, "comprehension": 6, "cultivationProgress": 25, "addFlags": ["first_qi_felt"]},
-        "failureConsequences": {"health": -4, "qi": 3, "addFlags": ["first_qi_felt"]}
+        "successConsequences": {
+          "qi": 10,
+          "comprehension": 6,
+          "cultivationProgress": 25,
+          "addFlags": [
+            "first_qi_felt"
+          ]
+        },
+        "failureConsequences": {
+          "health": -4,
+          "qi": 3,
+          "addFlags": [
+            "first_qi_felt"
+          ]
+        }
       },
       {
         "textEn": "Ignore it and keep playing",
         "textAr": "تجاهله وتابع اللعب",
         "textZh": "不予理会继续玩耍",
         "chance": 1.0,
-        "successConsequences": {"health": 3, "addFlags": ["first_qi_felt"]},
+        "successConsequences": {
+          "health": 3,
+          "addFlags": [
+            "first_qi_felt"
+          ]
+        },
         "failureConsequences": {}
       }
     ],
@@ -42,15 +62,32 @@
     "descriptionZh": "茶肆阶前，一位身穿旧道袍的白发老者正静静观察着你的步法。",
     "minAge": 9,
     "maxAge": 17,
-    "conditions": {"forbiddenFlag": "met_first_master"},
+    "conditions": {
+      "forbiddenFlag": "met_first_master"
+    },
     "choices": [
       {
         "textEn": "Bow respectfully and offer tea",
         "textAr": "انحنِ باحترام وقدّم له الشاي",
         "textZh": "恭敬行礼奉茶",
         "chance": 0.75,
-        "successConsequences": {"qi": 8, "comprehension": 5, "reputation": 4, "addFlags": ["met_first_master"], "learnTechniqueId": "tech_iron_palm", "relationshipType": "MASTER", "relationshipDelta": 35},
-        "failureConsequences": {"charisma": 2, "addFlags": ["met_first_master"]}
+        "successConsequences": {
+          "qi": 8,
+          "comprehension": 5,
+          "reputation": 4,
+          "addFlags": [
+            "met_first_master"
+          ],
+          "learnTechniqueId": "tech_iron_palm",
+          "relationshipType": "MASTER",
+          "relationshipDelta": 35
+        },
+        "failureConsequences": {
+          "charisma": 2,
+          "addFlags": [
+            "met_first_master"
+          ]
+        }
       },
       {
         "textEn": "Ask for a sparring pointer",
@@ -58,8 +95,19 @@
         "textZh": "请教一招半式",
         "minQi": 10,
         "chance": 0.65,
-        "successConsequences": {"qi": 12, "cultivationProgress": 20, "addFlags": ["met_first_master"], "relationshipType": "MASTER", "relationshipDelta": 30},
-        "failureConsequences": {"health": -5, "smarts": 2}
+        "successConsequences": {
+          "qi": 12,
+          "cultivationProgress": 20,
+          "addFlags": [
+            "met_first_master"
+          ],
+          "relationshipType": "MASTER",
+          "relationshipDelta": 30
+        },
+        "failureConsequences": {
+          "health": -5,
+          "smarts": 2
+        }
       }
     ],
     "followUp": null
@@ -82,8 +130,15 @@
         "textAr": "اثبت مكانك وقاتل",
         "textZh": "挺身而出反击",
         "chance": 0.65,
-        "successConsequences": {"reputation": 5, "health": 2, "qi": 3},
-        "failureConsequences": {"health": -10, "reputation": -2}
+        "successConsequences": {
+          "reputation": 5,
+          "health": 2,
+          "qi": 3
+        },
+        "failureConsequences": {
+          "health": -10,
+          "reputation": -2
+        }
       },
       {
         "textEn": "Outwit him with sharp words",
@@ -91,15 +146,23 @@
         "textZh": "巧言周旋智退",
         "minSmarts": 20,
         "chance": 0.85,
-        "successConsequences": {"smarts": 4, "charisma": 3},
-        "failureConsequences": {"wealth": -10}
+        "successConsequences": {
+          "smarts": 4,
+          "charisma": 3
+        },
+        "failureConsequences": {
+          "wealth": -10
+        }
       },
       {
         "textEn": "Yield peacefully",
         "textAr": "انسحب بسلام",
         "textZh": "忍气退让",
         "chance": 1.0,
-        "successConsequences": {"karma": 3, "reputation": -2},
+        "successConsequences": {
+          "karma": 3,
+          "reputation": -2
+        },
         "failureConsequences": {}
       }
     ],
@@ -123,7 +186,14 @@
         "textAr": "اقسم على سلوك طريق القتال",
         "textZh": "立誓习武闯荡江湖",
         "chance": 1.0,
-        "successConsequences": {"qi": 6, "health": 4, "cultivationProgress": 15, "addFlags": ["vowed_martial"]},
+        "successConsequences": {
+          "qi": 6,
+          "health": 4,
+          "cultivationProgress": 15,
+          "addFlags": [
+            "vowed_martial"
+          ]
+        },
         "failureConsequences": {}
       },
       {
@@ -131,7 +201,11 @@
         "textAr": "تعهّد بدراسة العلم والحكمة",
         "textZh": "承欢膝下发奋苦读",
         "chance": 1.0,
-        "successConsequences": {"smarts": 8, "karma": 3, "wealth": 30},
+        "successConsequences": {
+          "smarts": 8,
+          "karma": 3,
+          "wealth": 30
+        },
         "failureConsequences": {}
       }
     ],
@@ -155,16 +229,28 @@
         "textAr": "تدرّب على الحركات يومياً",
         "textZh": "勤学苦练剑姿",
         "chance": 0.9,
-        "successConsequences": {"comprehension": 6, "qi": 5, "looks": 2},
-        "failureConsequences": {"health": -3}
+        "successConsequences": {
+          "comprehension": 6,
+          "qi": 5,
+          "looks": 2
+        },
+        "failureConsequences": {
+          "health": -3
+        }
       },
       {
         "textEn": "Perform for the crowd",
         "textAr": "قدّم عرضاً أمام الحشد",
         "textZh": "登台献艺博喝彩",
         "chance": 0.8,
-        "successConsequences": {"charisma": 5, "wealth": 40, "reputation": 3},
-        "failureConsequences": {"reputation": -1}
+        "successConsequences": {
+          "charisma": 5,
+          "wealth": 40,
+          "reputation": 3
+        },
+        "failureConsequences": {
+          "reputation": -1
+        }
       }
     ],
     "followUp": null
@@ -187,16 +273,31 @@
         "textAr": "اقبل نزالاً شريفاً بالقبضات",
         "textZh": "堂堂正正比试拳脚",
         "chance": 0.7,
-        "successConsequences": {"health": 3, "reputation": 4, "relationshipType": "RIVAL", "relationshipDelta": 15},
-        "failureConsequences": {"health": -8, "relationshipType": "RIVAL", "relationshipDelta": -10}
+        "successConsequences": {
+          "health": 3,
+          "reputation": 4,
+          "relationshipType": "RIVAL",
+          "relationshipDelta": 15
+        },
+        "failureConsequences": {
+          "health": -8,
+          "relationshipType": "RIVAL",
+          "relationshipDelta": -10
+        }
       },
       {
         "textEn": "Turn rivalry into friendship",
         "textAr": "حوّل المنافسة إلى صداقة",
         "textZh": "化干戈为玉帛",
         "chance": 0.85,
-        "successConsequences": {"charisma": 4, "relationshipType": "FRIEND", "relationshipDelta": 25},
-        "failureConsequences": {"reputation": -2}
+        "successConsequences": {
+          "charisma": 4,
+          "relationshipType": "FRIEND",
+          "relationshipDelta": 25
+        },
+        "failureConsequences": {
+          "reputation": -2
+        }
       }
     ],
     "followUp": null
@@ -219,15 +320,26 @@
         "textAr": "نافس بجدية على المقعد",
         "textZh": "凭真本事竞争名额",
         "chance": 0.65,
-        "successConsequences": {"qi": 6, "cultivationProgress": 15, "relationshipType": "FAMILY", "relationshipDelta": -10},
-        "failureConsequences": {"smarts": 3}
+        "successConsequences": {
+          "qi": 6,
+          "cultivationProgress": 15,
+          "relationshipType": "FAMILY",
+          "relationshipDelta": -10
+        },
+        "failureConsequences": {
+          "smarts": 3
+        }
       },
       {
         "textEn": "Yield the spot to your sibling",
         "textAr": "تنازل عن المقعد لشقيقك",
         "textZh": "谦让手足成全彼此",
         "chance": 1.0,
-        "successConsequences": {"karma": 8, "relationshipType": "FAMILY", "relationshipDelta": 25},
+        "successConsequences": {
+          "karma": 8,
+          "relationshipType": "FAMILY",
+          "relationshipDelta": 25
+        },
         "failureConsequences": {}
       }
     ],
@@ -252,16 +364,28 @@
         "textZh": "挑战灯谜夺彩头",
         "minSmarts": 25,
         "chance": 0.75,
-        "successConsequences": {"smarts": 5, "wealth": 50, "reputation": 3},
-        "failureConsequences": {"charisma": 1}
+        "successConsequences": {
+          "smarts": 5,
+          "wealth": 50,
+          "reputation": 3
+        },
+        "failureConsequences": {
+          "charisma": 1
+        }
       },
       {
         "textEn": "Win the wooden sword ring",
         "textAr": "افز في حلبة السيوف الخشبية",
         "textZh": "参与木剑比试",
         "chance": 0.7,
-        "successConsequences": {"qi": 4, "reputation": 5, "wealth": 40},
-        "failureConsequences": {"health": -4}
+        "successConsequences": {
+          "qi": 4,
+          "reputation": 5,
+          "wealth": 40
+        },
+        "failureConsequences": {
+          "health": -4
+        }
       }
     ],
     "followUp": null
@@ -284,15 +408,23 @@
         "textAr": "تتبّع المسارات المتوهجة عند الاستيقاظ",
         "textZh": "醒后默记经脉走势",
         "chance": 0.8,
-        "successConsequences": {"comprehension": 8, "qi": 6, "cultivationProgress": 20},
-        "failureConsequences": {"smarts": 2}
+        "successConsequences": {
+          "comprehension": 8,
+          "qi": 6,
+          "cultivationProgress": 20
+        },
+        "failureConsequences": {
+          "smarts": 2
+        }
       },
       {
         "textEn": "Draw it and sell to a collector",
         "textAr": "ارسمها وبعها لجامع تحف",
         "textZh": "绘成图谱售予书肆",
         "chance": 0.9,
-        "successConsequences": {"wealth": 90},
+        "successConsequences": {
+          "wealth": 90
+        },
         "failureConsequences": {}
       }
     ],
@@ -316,16 +448,32 @@
         "textAr": "اتبع مجرى النهر للخروج",
         "textZh": "顺溪流辨向而出",
         "chance": 0.85,
-        "successConsequences": {"smarts": 4, "health": 2, "addItems": ["herb_spirit"]},
-        "failureConsequences": {"health": -8}
+        "successConsequences": {
+          "smarts": 4,
+          "health": 2,
+          "addItems": [
+            "herb_spirit"
+          ]
+        },
+        "failureConsequences": {
+          "health": -8
+        }
       },
       {
         "textEn": "Explore a mossy stone cave",
         "textAr": "استكشف كهفاً حجرياً مغطى بالطحلب",
         "textZh": "探查苔藓石洞",
         "chance": 0.6,
-        "successConsequences": {"qi": 7, "wealth": 60, "addItems": ["pill_qi"]},
-        "failureConsequences": {"health": -12}
+        "successConsequences": {
+          "qi": 7,
+          "wealth": 60,
+          "addItems": [
+            "pill_qi"
+          ]
+        },
+        "failureConsequences": {
+          "health": -12
+        }
       }
     ],
     "followUp": null
@@ -341,7 +489,9 @@
     "descriptionZh": "子时静修之际，体内真气激荡奔涌，隐隐冲击下一重关隘。",
     "minAge": 14,
     "maxAge": 65,
-    "conditions": {"minQi": 20},
+    "conditions": {
+      "minQi": 20
+    },
     "choices": [
       {
         "textEn": "Force a full breakthrough",
@@ -349,16 +499,33 @@
         "textZh": "全力冲关突破",
         "minQi": 30,
         "chance": 0.6,
-        "successConsequences": {"qi": 12, "cultivationProgress": 55, "comprehension": 5, "addFlags": ["breakthrough_boost"]},
-        "failureConsequences": {"health": -15, "qi": -8, "cultivationProgress": -10}
+        "successConsequences": {
+          "qi": 12,
+          "cultivationProgress": 55,
+          "comprehension": 5,
+          "addFlags": [
+            "breakthrough_boost"
+          ]
+        },
+        "failureConsequences": {
+          "health": -15,
+          "qi": -8,
+          "cultivationProgress": -10
+        }
       },
       {
         "textEn": "Consolidate steadily",
         "textAr": "رسّخ الطاقة بتأنٍّ وثبات",
         "textZh": "稳扎稳打温养经脉",
         "chance": 0.92,
-        "successConsequences": {"qi": 6, "cultivationProgress": 30, "health": 3},
-        "failureConsequences": {"qi": 1}
+        "successConsequences": {
+          "qi": 6,
+          "cultivationProgress": 30,
+          "health": 3
+        },
+        "failureConsequences": {
+          "qi": 1
+        }
       }
     ],
     "followUp": null
@@ -382,16 +549,28 @@
         "textZh": "守心抱一强行镇压",
         "minSmarts": 30,
         "chance": 0.7,
-        "successConsequences": {"comprehension": 6, "health": -5, "qi": 4},
-        "failureConsequences": {"health": -24, "cultivationProgress": -15}
+        "successConsequences": {
+          "comprehension": 6,
+          "health": -5,
+          "qi": 4
+        },
+        "failureConsequences": {
+          "health": -24,
+          "cultivationProgress": -15
+        }
       },
       {
         "textEn": "Expel excess Qi immediately",
         "textAr": "أفرغ فائض التشي فوراً",
         "textZh": "散功泄气保命",
         "chance": 0.95,
-        "successConsequences": {"qi": -10, "health": -6},
-        "failureConsequences": {"health": -18}
+        "successConsequences": {
+          "qi": -10,
+          "health": -6
+        },
+        "failureConsequences": {
+          "health": -18
+        }
       }
     ],
     "followUp": null
@@ -415,8 +594,15 @@
         "textZh": "出价八十银购入",
         "minWealth": 80,
         "chance": 0.85,
-        "successConsequences": {"wealth": -80, "comprehension": 8, "learnTechniqueId": "tech_lingbo_steps"},
-        "failureConsequences": {"wealth": -80, "smarts": 2}
+        "successConsequences": {
+          "wealth": -80,
+          "comprehension": 8,
+          "learnTechniqueId": "tech_lingbo_steps"
+        },
+        "failureConsequences": {
+          "wealth": -80,
+          "smarts": 2
+        }
       },
       {
         "textEn": "Memorize the opening stance",
@@ -424,8 +610,13 @@
         "textZh": "暗记开篇要诀",
         "minSmarts": 35,
         "chance": 0.65,
-        "successConsequences": {"comprehension": 5, "cultivationProgress": 15},
-        "failureConsequences": {"reputation": -3}
+        "successConsequences": {
+          "comprehension": 5,
+          "cultivationProgress": 15
+        },
+        "failureConsequences": {
+          "reputation": -3
+        }
       }
     ],
     "followUp": null
@@ -448,8 +639,15 @@
         "textAr": "اصمد تحت الشلال الجليدي",
         "textZh": "咬牙坚持到底",
         "chance": 0.72,
-        "successConsequences": {"health": 6, "qi": 8, "cultivationProgress": 30, "reputation": 6},
-        "failureConsequences": {"health": -12}
+        "successConsequences": {
+          "health": 6,
+          "qi": 8,
+          "cultivationProgress": 30,
+          "reputation": 6
+        },
+        "failureConsequences": {
+          "health": -12
+        }
       },
       {
         "textEn": "Use internal Qi to warm the body",
@@ -457,8 +655,14 @@
         "textZh": "运转内功抵御严寒",
         "minQi": 30,
         "chance": 0.88,
-        "successConsequences": {"comprehension": 7, "cultivationProgress": 25},
-        "failureConsequences": {"qi": -10, "health": -6}
+        "successConsequences": {
+          "comprehension": 7,
+          "cultivationProgress": 25
+        },
+        "failureConsequences": {
+          "qi": -10,
+          "health": -6
+        }
       }
     ],
     "followUp": null
@@ -481,15 +685,26 @@
         "textAr": "استعرض مهارتك القتالية أمامه",
         "textZh": "演练拳剑展现才华",
         "chance": 0.8,
-        "successConsequences": {"reputation": 10, "cultivationProgress": 20, "addFlags": ["sect_invited"]},
-        "failureConsequences": {"reputation": 1}
+        "successConsequences": {
+          "reputation": 10,
+          "cultivationProgress": 20,
+          "addFlags": [
+            "sect_invited"
+          ]
+        },
+        "failureConsequences": {
+          "reputation": 1
+        }
       },
       {
         "textEn": "Decline and stay independent",
         "textAr": "اعتذر وفضّل حرية الجيانغهو",
         "textZh": "谢绝好意自在江湖",
         "chance": 1.0,
-        "successConsequences": {"charisma": 3, "karma": 2},
+        "successConsequences": {
+          "charisma": 3,
+          "karma": 2
+        },
         "failureConsequences": {}
       }
     ],
@@ -513,15 +728,27 @@
         "textAr": "تعلّم فن امتصاص النجوم الخفي",
         "textZh": "修炼吸星大法",
         "chance": 0.7,
-        "successConsequences": {"qi": 18, "karma": -20, "learnTechniqueId": "tech_star_absorption", "cultivationProgress": 35},
-        "failureConsequences": {"health": -25, "karma": -15}
+        "successConsequences": {
+          "qi": 18,
+          "karma": -20,
+          "learnTechniqueId": "tech_star_absorption",
+          "cultivationProgress": 35
+        },
+        "failureConsequences": {
+          "health": -25,
+          "karma": -15
+        }
       },
       {
         "textEn": "Burn the cursed scroll",
         "textAr": "أحرق المخطوطة الملعونة",
         "textZh": "焚毁邪典守住本心",
         "chance": 1.0,
-        "successConsequences": {"karma": 15, "reputation": 6, "comprehension": 4},
+        "successConsequences": {
+          "karma": 15,
+          "reputation": 6,
+          "comprehension": 4
+        },
         "failureConsequences": {}
       }
     ],
@@ -545,16 +772,27 @@
         "textAr": "تأمل حتى الفجر",
         "textZh": "静坐参悟直至天明",
         "chance": 0.9,
-        "successConsequences": {"comprehension": 10, "cultivationProgress": 25, "qi": 5},
-        "failureConsequences": {"health": -4}
+        "successConsequences": {
+          "comprehension": 10,
+          "cultivationProgress": 25,
+          "qi": 5
+        },
+        "failureConsequences": {
+          "health": -4
+        }
       },
       {
         "textEn": "Carve the insight into sword practice",
         "textAr": "طبّق الإلهام فوراً بالسيف",
         "textZh": "拔剑演练印证心法",
         "chance": 0.8,
-        "successConsequences": {"qi": 8, "learnTechniqueId": "tech_heavenly_shift"},
-        "failureConsequences": {"qi": 2}
+        "successConsequences": {
+          "qi": 8,
+          "learnTechniqueId": "tech_heavenly_shift"
+        },
+        "failureConsequences": {
+          "qi": 2
+        }
       }
     ],
     "followUp": null
@@ -578,15 +816,25 @@
         "textZh": "花费百两银子药浴",
         "minWealth": 100,
         "chance": 0.88,
-        "successConsequences": {"wealth": -100, "health": 14, "qi": 8, "cultivationProgress": 20},
-        "failureConsequences": {"wealth": -100, "health": -6}
+        "successConsequences": {
+          "wealth": -100,
+          "health": 14,
+          "qi": 8,
+          "cultivationProgress": 20
+        },
+        "failureConsequences": {
+          "wealth": -100,
+          "health": -6
+        }
       },
       {
         "textEn": "Politely decline",
         "textAr": "اعتذر بلطف",
         "textZh": "婉言谢绝",
         "chance": 1.0,
-        "successConsequences": {"smarts": 1},
+        "successConsequences": {
+          "smarts": 1
+        },
         "failureConsequences": {}
       }
     ],
@@ -610,15 +858,26 @@
         "textAr": "تدرّبا معاً بانسجام واحترام",
         "textZh": "心意相通共同修炼",
         "chance": 0.85,
-        "successConsequences": {"qi": 12, "cultivationProgress": 30, "relationshipType": "LOVER", "relationshipDelta": 25},
-        "failureConsequences": {"qi": -4}
+        "successConsequences": {
+          "qi": 12,
+          "cultivationProgress": 30,
+          "relationshipType": "LOVER",
+          "relationshipDelta": 25
+        },
+        "failureConsequences": {
+          "qi": -4
+        }
       },
       {
         "textEn": "Exchange martial theory instead",
         "textAr": "تبادلا المعرفة النظرية فقط",
         "textZh": "仅切磋武道心得",
         "chance": 1.0,
-        "successConsequences": {"comprehension": 5, "relationshipType": "FRIEND", "relationshipDelta": 15},
+        "successConsequences": {
+          "comprehension": 5,
+          "relationshipType": "FRIEND",
+          "relationshipDelta": 15
+        },
         "failureConsequences": {}
       }
     ],
@@ -642,16 +901,27 @@
         "textAr": "تجول بين الناس لتصفية قلبك",
         "textZh": "入世红尘历练心境",
         "chance": 0.85,
-        "successConsequences": {"comprehension": 7, "charisma": 4, "cultivationProgress": 15},
-        "failureConsequences": {"cultivationProgress": -5}
+        "successConsequences": {
+          "comprehension": 7,
+          "charisma": 4,
+          "cultivationProgress": 15
+        },
+        "failureConsequences": {
+          "cultivationProgress": -5
+        }
       },
       {
         "textEn": "Consume a Qi Pill and push harder",
         "textAr": "تناول حبة تشي واضغط في التدريب",
         "textZh": "吞服丹药强行苦修",
         "chance": 0.65,
-        "successConsequences": {"qi": 8, "cultivationProgress": 25},
-        "failureConsequences": {"health": -10}
+        "successConsequences": {
+          "qi": 8,
+          "cultivationProgress": 25
+        },
+        "failureConsequences": {
+          "health": -10
+        }
       }
     ],
     "followUp": null
@@ -674,15 +944,27 @@
         "textAr": "اعقدا صداقة متينة",
         "textZh": "把酒言欢结为知交",
         "chance": 0.9,
-        "successConsequences": {"charisma": 4, "reputation": 3, "relationshipType": "FRIEND", "relationshipDelta": 35},
-        "failureConsequences": {"wealth": -15}
+        "successConsequences": {
+          "charisma": 4,
+          "reputation": 3,
+          "relationshipType": "FRIEND",
+          "relationshipDelta": 35
+        },
+        "failureConsequences": {
+          "wealth": -15
+        }
       },
       {
         "textEn": "Ask about rare weapons",
         "textAr": "اسأله عن الأسلحة النادرة",
         "textZh": "请教神兵锻造之道",
         "chance": 0.85,
-        "successConsequences": {"smarts": 3, "addItems": ["sword_iron"]},
+        "successConsequences": {
+          "smarts": 3,
+          "addItems": [
+            "sword_iron"
+          ]
+        },
         "failureConsequences": {}
       }
     ],
@@ -706,15 +988,25 @@
         "textAr": "ادعُه لتناول الشاي على ضوء القمر",
         "textZh": "相邀茶楼小叙",
         "chance": 0.8,
-        "successConsequences": {"charisma": 5, "looks": 2, "relationshipType": "LOVER", "relationshipDelta": 45},
-        "failureConsequences": {"charisma": 1}
+        "successConsequences": {
+          "charisma": 5,
+          "looks": 2,
+          "relationshipType": "LOVER",
+          "relationshipDelta": 45
+        },
+        "failureConsequences": {
+          "charisma": 1
+        }
       },
       {
         "textEn": "Thank them graciously and depart",
         "textAr": "اشكره بلباقة وانصرف",
         "textZh": "拱手道谢离去",
         "chance": 1.0,
-        "successConsequences": {"karma": 2, "reputation": 2},
+        "successConsequences": {
+          "karma": 2,
+          "reputation": 2
+        },
         "failureConsequences": {}
       }
     ],
@@ -738,8 +1030,15 @@
         "textAr": "اقبل المبارزة فوراً",
         "textZh": "拔剑应战",
         "chance": 0.7,
-        "successConsequences": {"reputation": 10, "qi": 4, "triggerCombatEncounterId": "enc_sect_rival"},
-        "failureConsequences": {"health": -10, "reputation": -8}
+        "successConsequences": {
+          "reputation": 10,
+          "qi": 4,
+          "triggerCombatEncounterId": "enc_sect_rival"
+        },
+        "failureConsequences": {
+          "health": -10,
+          "reputation": -8
+        }
       },
       {
         "textEn": "Humiliate him with quiet dignity",
@@ -747,8 +1046,13 @@
         "textZh": "谈笑间令其自惭",
         "minSmarts": 35,
         "chance": 0.8,
-        "successConsequences": {"reputation": 8, "charisma": 5},
-        "failureConsequences": {"reputation": -5}
+        "successConsequences": {
+          "reputation": 8,
+          "charisma": 5
+        },
+        "failureConsequences": {
+          "reputation": -5
+        }
       }
     ],
     "followUp": null
@@ -771,16 +1075,31 @@
         "textAr": "واجه الخائن بحزم",
         "textZh": "当面质问追讨公道",
         "chance": 0.7,
-        "successConsequences": {"reputation": 6, "relationshipType": "ENEMY", "relationshipDelta": -70},
-        "failureConsequences": {"health": -16, "wealth": -80, "relationshipType": "ENEMY", "relationshipDelta": -70}
+        "successConsequences": {
+          "reputation": 6,
+          "relationshipType": "ENEMY",
+          "relationshipDelta": -70
+        },
+        "failureConsequences": {
+          "health": -16,
+          "wealth": -80,
+          "relationshipType": "ENEMY",
+          "relationshipDelta": -70
+        }
       },
       {
         "textEn": "Vanish into the night and forgive nothing",
         "textAr": "انسحب في الظلام واحفظ الدرس",
         "textZh": "隐入夜色铭记此恨",
         "chance": 0.9,
-        "successConsequences": {"smarts": 5, "relationshipType": "ENEMY", "relationshipDelta": -50},
-        "failureConsequences": {"health": -8}
+        "successConsequences": {
+          "smarts": 5,
+          "relationshipType": "ENEMY",
+          "relationshipDelta": -50
+        },
+        "failureConsequences": {
+          "health": -8
+        }
       }
     ],
     "followUp": null
@@ -803,16 +1122,30 @@
         "textAr": "اقفز لإنقاذه فوراً",
         "textZh": "路见不平拔刀相助",
         "chance": 0.78,
-        "successConsequences": {"karma": 15, "reputation": 10, "wealth": 100, "relationshipType": "FRIEND", "relationshipDelta": 50},
-        "failureConsequences": {"health": -15, "karma": 8}
+        "successConsequences": {
+          "karma": 15,
+          "reputation": 10,
+          "wealth": 100,
+          "relationshipType": "FRIEND",
+          "relationshipDelta": 50
+        },
+        "failureConsequences": {
+          "health": -15,
+          "karma": 8
+        }
       },
       {
         "textEn": "Create a loud distraction from afar",
         "textAr": "أحدث إلهاءً من بعيد ليتسلل هارباً",
         "textZh": "暗中掷石引开山贼",
         "chance": 0.9,
-        "successConsequences": {"karma": 8, "smarts": 3},
-        "failureConsequences": {"reputation": -2}
+        "successConsequences": {
+          "karma": 8,
+          "smarts": 3
+        },
+        "failureConsequences": {
+          "reputation": -2
+        }
       }
     ],
     "followUp": null
@@ -828,22 +1161,34 @@
     "descriptionZh": "当地武林世家遣媒人登门，愿结秦晋之好。",
     "minAge": 18,
     "maxAge": 45,
-    "conditions": {"minReputation": 15},
+    "conditions": {
+      "minReputation": 15
+    },
     "choices": [
       {
         "textEn": "Welcome the courtship",
         "textAr": "رحّب بالتعارف والخطوبة",
         "textZh": "欣然相见共叙良缘",
         "chance": 0.85,
-        "successConsequences": {"reputation": 6, "wealth": 150, "relationshipType": "LOVER", "relationshipDelta": 65},
-        "failureConsequences": {"charisma": -2}
+        "successConsequences": {
+          "reputation": 6,
+          "wealth": 150,
+          "relationshipType": "LOVER",
+          "relationshipDelta": 65
+        },
+        "failureConsequences": {
+          "charisma": -2
+        }
       },
       {
         "textEn": "Decline politely — your heart belongs to the Dao",
         "textAr": "اعتذر بلباقة — قلبك مكرّس للطاو",
         "textZh": "一心向道婉拒婚约",
         "chance": 1.0,
-        "successConsequences": {"comprehension": 4, "qi": 4},
+        "successConsequences": {
+          "comprehension": 4,
+          "qi": 4
+        },
         "failureConsequences": {}
       }
     ],
@@ -867,15 +1212,26 @@
         "textAr": "تحدّث بصراحة وصفِّ النفوس",
         "textZh": "坦诚相待化解误会",
         "chance": 0.82,
-        "successConsequences": {"charisma": 4, "karma": 4, "relationshipType": "FRIEND", "relationshipDelta": 20},
-        "failureConsequences": {"relationshipType": "FRIEND", "relationshipDelta": -20}
+        "successConsequences": {
+          "charisma": 4,
+          "karma": 4,
+          "relationshipType": "FRIEND",
+          "relationshipDelta": 20
+        },
+        "failureConsequences": {
+          "relationshipType": "FRIEND",
+          "relationshipDelta": -20
+        }
       },
       {
         "textEn": "Stay silent out of pride",
         "textAr": "التزم الصمت بدافع الكبرياء",
         "textZh": "心高气傲不愿解释",
         "chance": 1.0,
-        "successConsequences": {"relationshipType": "RIVAL", "relationshipDelta": -25},
+        "successConsequences": {
+          "relationshipType": "RIVAL",
+          "relationshipDelta": -25
+        },
         "failureConsequences": {}
       }
     ],
@@ -899,7 +1255,12 @@
         "textAr": "تسلّم الإرث بكل إجلال",
         "textZh": "跪拜受教承接衣钵",
         "chance": 1.0,
-        "successConsequences": {"comprehension": 10, "qi": 10, "cultivationProgress": 35, "learnTechniqueId": "tech_nine_yang"},
+        "successConsequences": {
+          "comprehension": 10,
+          "qi": 10,
+          "cultivationProgress": 35,
+          "learnTechniqueId": "tech_nine_yang"
+        },
         "failureConsequences": {}
       }
     ],
@@ -923,16 +1284,29 @@
         "textAr": "احتفيا بالذكريات القديمة",
         "textZh": "共饮一杯叙旧",
         "chance": 0.9,
-        "successConsequences": {"charisma": 3, "reputation": 4, "wealth": 80, "relationshipType": "FRIEND", "relationshipDelta": 25},
-        "failureConsequences": {"wealth": -30}
+        "successConsequences": {
+          "charisma": 3,
+          "reputation": 4,
+          "wealth": 80,
+          "relationshipType": "FRIEND",
+          "relationshipDelta": 25
+        },
+        "failureConsequences": {
+          "wealth": -30
+        }
       },
       {
         "textEn": "Exchange friendly sword pointers",
         "textAr": "تبادلا تدريباً ودياً بالسيف",
         "textZh": "以武会友切磋一二",
         "chance": 0.85,
-        "successConsequences": {"qi": 5, "comprehension": 4},
-        "failureConsequences": {"health": -4}
+        "successConsequences": {
+          "qi": 5,
+          "comprehension": 4
+        },
+        "failureConsequences": {
+          "health": -4
+        }
       }
     ],
     "followUp": null
@@ -955,15 +1329,22 @@
         "textAr": "تقدّم ووضّح الحقيقة للجميع",
         "textZh": "现身澄清还原真相",
         "chance": 0.8,
-        "successConsequences": {"reputation": 6, "charisma": 3},
-        "failureConsequences": {"reputation": -5}
+        "successConsequences": {
+          "reputation": 6,
+          "charisma": 3
+        },
+        "failureConsequences": {
+          "reputation": -5
+        }
       },
       {
         "textEn": "Let the legend grow in mystery",
         "textAr": "دع الأسطورة تنمو في الغموض",
         "textZh": "一笑置之任其流传",
         "chance": 1.0,
-        "successConsequences": {"reputation": 3},
+        "successConsequences": {
+          "reputation": 3
+        },
         "failureConsequences": {}
       }
     ],
@@ -987,8 +1368,15 @@
         "textAr": "اسحب سلاحك وقاتل!",
         "textZh": "拔剑迎敌",
         "chance": 0.78,
-        "successConsequences": {"reputation": 7, "wealth": 120, "triggerCombatEncounterId": "enc_bandit"},
-        "failureConsequences": {"health": -18, "wealth": -90}
+        "successConsequences": {
+          "reputation": 7,
+          "wealth": 120,
+          "triggerCombatEncounterId": "enc_bandit"
+        },
+        "failureConsequences": {
+          "health": -18,
+          "wealth": -90
+        }
       },
       {
         "textEn": "Pay 60 silver to pass safely",
@@ -996,7 +1384,10 @@
         "textZh": "破财六十银消灾",
         "minWealth": 60,
         "chance": 1.0,
-        "successConsequences": {"wealth": -60, "reputation": -2},
+        "successConsequences": {
+          "wealth": -60,
+          "reputation": -2
+        },
         "failureConsequences": {}
       }
     ],
@@ -1020,15 +1411,25 @@
         "textAr": "لاقِهِ عند الفجر قرب الجناح الحجري",
         "textZh": "黎明赴约石亭一战",
         "chance": 0.72,
-        "successConsequences": {"reputation": 12, "qi": 6, "triggerCombatEncounterId": "enc_sect_rival"},
-        "failureConsequences": {"health": -16, "reputation": -6}
+        "successConsequences": {
+          "reputation": 12,
+          "qi": 6,
+          "triggerCombatEncounterId": "enc_sect_rival"
+        },
+        "failureConsequences": {
+          "health": -16,
+          "reputation": -6
+        }
       },
       {
         "textEn": "Decline with calm humility",
         "textAr": "ارفض بتواضع وهدوء",
         "textZh": "闭门谢战",
         "chance": 1.0,
-        "successConsequences": {"reputation": -3, "karma": 2},
+        "successConsequences": {
+          "reputation": -3,
+          "karma": 2
+        },
         "failureConsequences": {}
       }
     ],
@@ -1052,15 +1453,25 @@
         "textAr": "اقفز إلى منصة الحلبة",
         "textZh": "飞身登台夺魁",
         "chance": 0.65,
-        "successConsequences": {"reputation": 16, "wealth": 300, "qi": 5},
-        "failureConsequences": {"health": -12, "reputation": 2}
+        "successConsequences": {
+          "reputation": 16,
+          "wealth": 300,
+          "qi": 5
+        },
+        "failureConsequences": {
+          "health": -12,
+          "reputation": 2
+        }
       },
       {
         "textEn": "Observe and study rival styles",
         "textAr": "راقب وادرس أساليب الخصوم",
         "textZh": "台下观战偷师",
         "chance": 0.95,
-        "successConsequences": {"comprehension": 6, "smarts": 3},
+        "successConsequences": {
+          "comprehension": 6,
+          "smarts": 3
+        },
         "failureConsequences": {}
       }
     ],
@@ -1084,16 +1495,27 @@
         "textAr": "نفّذ هجوماً مضاداً في الظلام",
         "textZh": "听风辨位反击刺客",
         "chance": 0.68,
-        "successConsequences": {"reputation": 10, "wealth": 180, "triggerCombatEncounterId": "enc_assassin"},
-        "failureConsequences": {"health": -24}
+        "successConsequences": {
+          "reputation": 10,
+          "wealth": 180,
+          "triggerCombatEncounterId": "enc_assassin"
+        },
+        "failureConsequences": {
+          "health": -24
+        }
       },
       {
         "textEn": "Use lightness steps to escape the roof",
         "textAr": "استخدم خطوات الخفة للهرب عبر السطح",
         "textZh": "施展轻功跃出屋顶",
         "chance": 0.85,
-        "successConsequences": {"qi": -5, "smarts": 3},
-        "failureConsequences": {"health": -14}
+        "successConsequences": {
+          "qi": -5,
+          "smarts": 3
+        },
+        "failureConsequences": {
+          "health": -14
+        }
       }
     ],
     "followUp": null
@@ -1116,8 +1538,16 @@
         "textAr": "تقدّم للدفاع عن الممر",
         "textZh": "提剑赴边保家卫国",
         "chance": 0.72,
-        "successConsequences": {"reputation": 18, "karma": 12, "wealth": 260, "qi": 8},
-        "failureConsequences": {"health": -22, "reputation": 5}
+        "successConsequences": {
+          "reputation": 18,
+          "karma": 12,
+          "wealth": 260,
+          "qi": 8
+        },
+        "failureConsequences": {
+          "health": -22,
+          "reputation": 5
+        }
       },
       {
         "textEn": "Donate silver supplies instead",
@@ -1125,7 +1555,11 @@
         "textZh": "捐献银两资助军饷",
         "minWealth": 100,
         "chance": 1.0,
-        "successConsequences": {"wealth": -100, "karma": 8, "reputation": 6},
+        "successConsequences": {
+          "wealth": -100,
+          "karma": 8,
+          "reputation": 6
+        },
         "failureConsequences": {}
       }
     ],
@@ -1149,23 +1583,40 @@
         "textAr": "اسرق فضته ووزّع جزءاً على الفقراء",
         "textZh": "劫富济贫",
         "chance": 0.68,
-        "successConsequences": {"wealth": 200, "karma": 4, "reputation": 6},
-        "failureConsequences": {"health": -18, "reputation": -10, "karma": -8}
+        "successConsequences": {
+          "wealth": 200,
+          "karma": 4,
+          "reputation": 6
+        },
+        "failureConsequences": {
+          "health": -18,
+          "reputation": -10,
+          "karma": -8
+        }
       },
       {
         "textEn": "Keep every ingot for yourself",
         "textAr": "احتفظ بكل السبائك لنفسك",
         "textZh": "独吞金银",
         "chance": 0.65,
-        "successConsequences": {"wealth": 340, "karma": -18, "reputation": -8},
-        "failureConsequences": {"health": -20, "reputation": -15}
+        "successConsequences": {
+          "wealth": 340,
+          "karma": -18,
+          "reputation": -8
+        },
+        "failureConsequences": {
+          "health": -20,
+          "reputation": -15
+        }
       },
       {
         "textEn": "Leave silently",
         "textAr": "غادر بصمت",
         "textZh": "悄然退去",
         "chance": 1.0,
-        "successConsequences": {"karma": 3},
+        "successConsequences": {
+          "karma": 3
+        },
         "failureConsequences": {}
       }
     ],
@@ -1189,16 +1640,29 @@
         "textAr": "اقبل المهمة المظلمة",
         "textZh": "接下黑市买卖",
         "chance": 0.75,
-        "successConsequences": {"wealth": 320, "karma": -15, "reputation": -8},
-        "failureConsequences": {"health": -15, "reputation": -12}
+        "successConsequences": {
+          "wealth": 320,
+          "karma": -15,
+          "reputation": -8
+        },
+        "failureConsequences": {
+          "health": -15,
+          "reputation": -12
+        }
       },
       {
         "textEn": "Refuse and report the broker",
         "textAr": "ارفض وأبلغ الحراس",
         "textZh": "严词拒绝并告发",
         "chance": 0.85,
-        "successConsequences": {"karma": 10, "reputation": 6, "wealth": 80},
-        "failureConsequences": {"health": -10}
+        "successConsequences": {
+          "karma": 10,
+          "reputation": 6,
+          "wealth": 80
+        },
+        "failureConsequences": {
+          "health": -10
+        }
       }
     ],
     "followUp": null
@@ -1222,15 +1686,24 @@
         "textZh": "夜行刺杀",
         "minQi": 35,
         "chance": 0.62,
-        "successConsequences": {"wealth": 500, "karma": -12, "reputation": -6},
-        "failureConsequences": {"health": -30, "reputation": -15}
+        "successConsequences": {
+          "wealth": 500,
+          "karma": -12,
+          "reputation": -6
+        },
+        "failureConsequences": {
+          "health": -30,
+          "reputation": -15
+        }
       },
       {
         "textEn": "Burn the crow seal",
         "textAr": "أحرق الختم وارفض",
         "textZh": "焚信拒接",
         "chance": 1.0,
-        "successConsequences": {"karma": 8},
+        "successConsequences": {
+          "karma": 8
+        },
         "failureConsequences": {}
       }
     ],
@@ -1247,15 +1720,23 @@
     "descriptionZh": "遭贪官陷害，你被投入县衙大牢受尽盘问。",
     "minAge": 16,
     "maxAge": 70,
-    "conditions": {"maxKarma": 10},
+    "conditions": {
+      "maxKarma": 10
+    },
     "choices": [
       {
         "textEn": "Meditate and refine Qi in silence",
         "textAr": "تأمل وصقل التشي في صمت السجن",
         "textZh": "狱中静坐修心",
         "chance": 0.9,
-        "successConsequences": {"qi": 6, "comprehension": 5, "health": -6},
-        "failureConsequences": {"health": -14}
+        "successConsequences": {
+          "qi": 6,
+          "comprehension": 5,
+          "health": -6
+        },
+        "failureConsequences": {
+          "health": -14
+        }
       },
       {
         "textEn": "Bribe the jailer for release",
@@ -1263,8 +1744,14 @@
         "textZh": "贿赂狱卒脱身",
         "minWealth": 150,
         "chance": 0.9,
-        "successConsequences": {"wealth": -150, "reputation": -3},
-        "failureConsequences": {"wealth": -150, "health": -10}
+        "successConsequences": {
+          "wealth": -150,
+          "reputation": -3
+        },
+        "failureConsequences": {
+          "wealth": -150,
+          "health": -10
+        }
       }
     ],
     "followUp": null
@@ -1287,15 +1774,24 @@
         "textAr": "أنفق الفضة والتشي لإنقاذ القرويين",
         "textZh": "倾囊救灾护民",
         "chance": 0.9,
-        "successConsequences": {"karma": 22, "reputation": 14, "wealth": -80},
-        "failureConsequences": {"health": -8, "karma": 10}
+        "successConsequences": {
+          "karma": 22,
+          "reputation": 14,
+          "wealth": -80
+        },
+        "failureConsequences": {
+          "health": -8,
+          "karma": 10
+        }
       },
       {
         "textEn": "Walk past quietly",
         "textAr": "مرّ بجانبهم بصمت",
         "textZh": "漠然离去",
         "chance": 1.0,
-        "successConsequences": {"karma": -5},
+        "successConsequences": {
+          "karma": -5
+        },
         "failureConsequences": {}
       }
     ],
@@ -1319,15 +1815,24 @@
         "textAr": "ادعم الشيخ المحافظ المستقيم",
         "textZh": "支持守正长老",
         "chance": 0.8,
-        "successConsequences": {"karma": 8, "reputation": 8, "wealth": 100},
-        "failureConsequences": {"reputation": -5}
+        "successConsequences": {
+          "karma": 8,
+          "reputation": 8,
+          "wealth": 100
+        },
+        "failureConsequences": {
+          "reputation": -5
+        }
       },
       {
         "textEn": "Remain strictly neutral",
         "textAr": "حافظ على الحياد التام",
         "textZh": "两不相帮独善其身",
         "chance": 1.0,
-        "successConsequences": {"smarts": 3, "comprehension": 3},
+        "successConsequences": {
+          "smarts": 3,
+          "comprehension": 3
+        },
         "failureConsequences": {}
       }
     ],
@@ -1352,15 +1857,23 @@
         "textZh": "献策上书朝廷",
         "minSmarts": 40,
         "chance": 0.78,
-        "successConsequences": {"reputation": 14, "wealth": 260, "smarts": 4},
-        "failureConsequences": {"reputation": -2}
+        "successConsequences": {
+          "reputation": 14,
+          "wealth": 260,
+          "smarts": 4
+        },
+        "failureConsequences": {
+          "reputation": -2
+        }
       },
       {
         "textEn": "Stay loyal to free Jianghu",
         "textAr": "ابقَ وفياً لحرية الجيانغهو",
         "textZh": "不慕荣利笑傲江湖",
         "chance": 1.0,
-        "successConsequences": {"charisma": 4},
+        "successConsequences": {
+          "charisma": 4
+        },
         "failureConsequences": {}
       }
     ],
@@ -1377,23 +1890,36 @@
     "descriptionZh": "各大门派齐聚一堂，商议共抗魔教与匪患之盟约。",
     "minAge": 20,
     "maxAge": 65,
-    "conditions": {"minReputation": 20},
+    "conditions": {
+      "minReputation": 20
+    },
     "choices": [
       {
         "textEn": "Deliver an inspiring unity speech",
         "textAr": "ألقِ كلمة مؤثرة لتوحيد الصفوف",
         "textZh": "慷慨陈词倡议结盟",
         "chance": 0.8,
-        "successConsequences": {"reputation": 15, "charisma": 6, "karma": 8},
-        "failureConsequences": {"reputation": -4}
+        "successConsequences": {
+          "reputation": 15,
+          "charisma": 6,
+          "karma": 8
+        },
+        "failureConsequences": {
+          "reputation": -4
+        }
       },
       {
         "textEn": "Volunteer as alliance envoy",
         "textAr": "تطوّع كمبعوث للتحالف",
         "textZh": "自请担任盟约特使",
         "chance": 0.85,
-        "successConsequences": {"wealth": 180, "reputation": 10},
-        "failureConsequences": {"health": -6}
+        "successConsequences": {
+          "wealth": 180,
+          "reputation": 10
+        },
+        "failureConsequences": {
+          "health": -6
+        }
       }
     ],
     "followUp": null
@@ -1416,16 +1942,30 @@
         "textAr": "قُد هجوماً مضاداً سريعاً",
         "textZh": "率众夺回药园",
         "chance": 0.72,
-        "successConsequences": {"reputation": 12, "wealth": 160, "addItems": ["herb_spirit"]},
-        "failureConsequences": {"health": -16, "reputation": -6}
+        "successConsequences": {
+          "reputation": 12,
+          "wealth": 160,
+          "addItems": [
+            "herb_spirit"
+          ]
+        },
+        "failureConsequences": {
+          "health": -16,
+          "reputation": -6
+        }
       },
       {
         "textEn": "Demand arbitration before elders",
         "textAr": "اطلب التحكيم أمام شيوخ الجيانغهو",
         "textZh": "请武林前辈公断",
         "chance": 0.85,
-        "successConsequences": {"reputation": 6, "smarts": 4},
-        "failureConsequences": {"wealth": -50}
+        "successConsequences": {
+          "reputation": 6,
+          "smarts": 4
+        },
+        "failureConsequences": {
+          "wealth": -50
+        }
       }
     ],
     "followUp": null
@@ -1441,14 +1981,20 @@
     "descriptionZh": "你多年行侠仗义威望日隆，众侠士推举你主持一方武林事务。",
     "minAge": 28,
     "maxAge": 75,
-    "conditions": {"minReputation": 45},
+    "conditions": {
+      "minReputation": 45
+    },
     "choices": [
       {
         "textEn": "Accept the mantle of leadership",
         "textAr": "اقبل مسؤولية القيادة",
         "textZh": "肩负重任统领一方",
         "chance": 1.0,
-        "successConsequences": {"reputation": 18, "charisma": 8, "wealth": 300},
+        "successConsequences": {
+          "reputation": 18,
+          "charisma": 8,
+          "wealth": 300
+        },
         "failureConsequences": {}
       },
       {
@@ -1456,7 +2002,10 @@
         "textAr": "رشّح موهبة شابة بدلاً منك",
         "textZh": "举贤让能退居幕后",
         "chance": 1.0,
-        "successConsequences": {"karma": 15, "comprehension": 6},
+        "successConsequences": {
+          "karma": 15,
+          "comprehension": 6
+        },
         "failureConsequences": {}
       }
     ],
@@ -1480,16 +2029,29 @@
         "textAr": "قدّم له المأوى مجاناً",
         "textZh": "免费收留赠以热茶",
         "chance": 0.9,
-        "successConsequences": {"karma": 8, "wealth": 120, "addItems": ["pill_qi"]},
-        "failureConsequences": {"wealth": -20}
+        "successConsequences": {
+          "karma": 8,
+          "wealth": 120,
+          "addItems": [
+            "pill_qi"
+          ]
+        },
+        "failureConsequences": {
+          "wealth": -20
+        }
       },
       {
         "textEn": "Accept the locked iron box",
         "textAr": "اقبل الصندوق الحديدي",
         "textZh": "收下铁匣",
         "chance": 0.75,
-        "successConsequences": {"wealth": 180, "learnTechniqueId": "tech_hundred_changes"},
-        "failureConsequences": {"health": -10}
+        "successConsequences": {
+          "wealth": 180,
+          "learnTechniqueId": "tech_hundred_changes"
+        },
+        "failureConsequences": {
+          "health": -10
+        }
       }
     ],
     "followUp": null
@@ -1512,16 +2074,26 @@
         "textAr": "ادرس النقوش الحجرية",
         "textZh": "参悟石壁武学",
         "chance": 0.85,
-        "successConsequences": {"comprehension": 9, "qi": 8, "cultivationProgress": 25},
-        "failureConsequences": {"health": -8}
+        "successConsequences": {
+          "comprehension": 9,
+          "qi": 8,
+          "cultivationProgress": 25
+        },
+        "failureConsequences": {
+          "health": -8
+        }
       },
       {
         "textEn": "Collect the ancient jade coins",
         "textAr": "اجمع العملات اليشمية القديمة",
         "textZh": "取走古玉钱财",
         "chance": 0.8,
-        "successConsequences": {"wealth": 280},
-        "failureConsequences": {"health": -12}
+        "successConsequences": {
+          "wealth": 280
+        },
+        "failureConsequences": {
+          "health": -12
+        }
       }
     ],
     "followUp": null
@@ -1544,16 +2116,26 @@
         "textAr": "ساعد في إجلاء الجيران للمرتفعات",
         "textZh": "护送乡亲登上高地",
         "chance": 0.85,
-        "successConsequences": {"karma": 12, "reputation": 8, "health": -4},
-        "failureConsequences": {"health": -14}
+        "successConsequences": {
+          "karma": 12,
+          "reputation": 8,
+          "health": -4
+        },
+        "failureConsequences": {
+          "health": -14
+        }
       },
       {
         "textEn": "Secure your own shelter",
         "textAr": "أمّن مأواك الخاص أولاً",
         "textZh": "保全自身安危",
         "chance": 0.95,
-        "successConsequences": {"health": 2},
-        "failureConsequences": {"wealth": -40}
+        "successConsequences": {
+          "health": 2
+        },
+        "failureConsequences": {
+          "wealth": -40
+        }
       }
     ],
     "followUp": null
@@ -1577,15 +2159,25 @@
         "textZh": "付三十银问卜",
         "minWealth": 30,
         "chance": 0.8,
-        "successConsequences": {"wealth": -30, "comprehension": 6, "karma": 4},
-        "failureConsequences": {"wealth": -30, "smarts": 1}
+        "successConsequences": {
+          "wealth": -30,
+          "comprehension": 6,
+          "karma": 4
+        },
+        "failureConsequences": {
+          "wealth": -30,
+          "smarts": 1
+        }
       },
       {
         "textEn": "Smile and forge your own fate",
         "textAr": "ابتسم واصنع مصيرك بنفسك",
         "textZh": "我命由我不由天",
         "chance": 1.0,
-        "successConsequences": {"qi": 3, "charisma": 3},
+        "successConsequences": {
+          "qi": 3,
+          "charisma": 3
+        },
         "failureConsequences": {}
       }
     ],
@@ -1609,8 +2201,17 @@
         "textAr": "انحنِ بلطف وتقبّل العشبة الروحية",
         "textZh": "礼敬灵鹤受赠灵芝",
         "chance": 0.88,
-        "successConsequences": {"health": 15, "qi": 10, "karma": 6, "addItems": ["herb_spirit"]},
-        "failureConsequences": {"charisma": 2}
+        "successConsequences": {
+          "health": 15,
+          "qi": 10,
+          "karma": 6,
+          "addItems": [
+            "herb_spirit"
+          ]
+        },
+        "failureConsequences": {
+          "charisma": 2
+        }
       }
     ],
     "followUp": null
@@ -1626,22 +2227,33 @@
     "descriptionZh": "中原大运河画舫云集，文人墨客与富商名流共聚。",
     "minAge": 14,
     "maxAge": 75,
-    "conditions": {"requiredRegion": "CENTRAL_PLAINS"},
+    "conditions": {
+      "requiredRegion": "CENTRAL_PLAINS"
+    },
     "choices": [
       {
         "textEn": "Mingle with wealthy guild masters",
         "textAr": "خالط سادة النقابات الأثرياء",
         "textZh": "结交商行东家",
         "chance": 0.85,
-        "successConsequences": {"wealth": 180, "charisma": 5, "reputation": 4},
-        "failureConsequences": {"wealth": -30}
+        "successConsequences": {
+          "wealth": 180,
+          "charisma": 5,
+          "reputation": 4
+        },
+        "failureConsequences": {
+          "wealth": -30
+        }
       },
       {
         "textEn": "Watch imperial guard drills",
         "textAr": "راقب تدريبات الحرس الإمبراطوري",
         "textZh": "观摩御林军操练",
         "chance": 0.9,
-        "successConsequences": {"qi": 4, "smarts": 4},
+        "successConsequences": {
+          "qi": 4,
+          "smarts": 4
+        },
         "failureConsequences": {}
       }
     ],
@@ -1658,15 +2270,23 @@
     "descriptionZh": "名山绝顶之上，朝阳初升，天地灵气随云海翻涌。",
     "minAge": 12,
     "maxAge": 80,
-    "conditions": {"requiredRegion": "MOUNTAINS"},
+    "conditions": {
+      "requiredRegion": "MOUNTAINS"
+    },
     "choices": [
       {
         "textEn": "Absorb the morning mountain Qi",
         "textAr": "استوعب طاقة الجبل الصباحية",
         "textZh": "吐纳朝阳紫气",
         "chance": 0.92,
-        "successConsequences": {"qi": 10, "comprehension": 6, "cultivationProgress": 25},
-        "failureConsequences": {"health": -4}
+        "successConsequences": {
+          "qi": 10,
+          "comprehension": 6,
+          "cultivationProgress": 25
+        },
+        "failureConsequences": {
+          "health": -4
+        }
       }
     ],
     "followUp": null
@@ -1682,22 +2302,33 @@
     "descriptionZh": "敦煌狂沙漫天，一支西域商队在沙暴中迷失方向。",
     "minAge": 15,
     "maxAge": 70,
-    "conditions": {"requiredRegion": "DESERTS"},
+    "conditions": {
+      "requiredRegion": "DESERTS"
+    },
     "choices": [
       {
         "textEn": "Guide the caravan to Dunhuang oasis",
         "textAr": "قُد القافلة إلى واحة دونهوانغ",
         "textZh": "引领商队走出沙海",
         "chance": 0.8,
-        "successConsequences": {"wealth": 260, "reputation": 10, "karma": 8},
-        "failureConsequences": {"health": -15}
+        "successConsequences": {
+          "wealth": 260,
+          "reputation": 10,
+          "karma": 8
+        },
+        "failureConsequences": {
+          "health": -15
+        }
       },
       {
         "textEn": "Shelter inside ancient cave murals",
         "textAr": "احتمِ داخل كهوف الجداريات القديمة",
         "textZh": "入千佛洞避风参悟",
         "chance": 0.95,
-        "successConsequences": {"comprehension": 6, "smarts": 3},
+        "successConsequences": {
+          "comprehension": 6,
+          "smarts": 3
+        },
         "failureConsequences": {}
       }
     ],
@@ -1714,23 +2345,38 @@
     "descriptionZh": "密林深处毒瘴渐散，一头赤焰妖狼正守护着百年灵草。",
     "minAge": 15,
     "maxAge": 70,
-    "conditions": {"requiredRegion": "FORESTS"},
+    "conditions": {
+      "requiredRegion": "FORESTS"
+    },
     "choices": [
       {
         "textEn": "Battle the spirit beast",
         "textAr": "قاتل الوحش الروحي",
         "textZh": "激战妖狼夺取灵草",
         "chance": 0.7,
-        "successConsequences": {"qi": 10, "wealth": 220, "addItems": ["herb_spirit"], "triggerCombatEncounterId": "enc_beast"},
-        "failureConsequences": {"health": -22}
+        "successConsequences": {
+          "qi": 10,
+          "wealth": 220,
+          "addItems": [
+            "herb_spirit"
+          ],
+          "triggerCombatEncounterId": "enc_beast"
+        },
+        "failureConsequences": {
+          "health": -22
+        }
       },
       {
         "textEn": "Retreat quietly through the mist",
         "textAr": "تراجع بهدوء عبر الضباب",
         "textZh": "隐入雾中全身而退",
         "chance": 0.92,
-        "successConsequences": {"smarts": 2},
-        "failureConsequences": {"health": -8}
+        "successConsequences": {
+          "smarts": 2
+        },
+        "failureConsequences": {
+          "health": -8
+        }
       }
     ],
     "followUp": null
@@ -1746,22 +2392,33 @@
     "descriptionZh": "夜雾迷蒙，一伙海寇趁夜偷袭泉州码头货船。",
     "minAge": 15,
     "maxAge": 70,
-    "conditions": {"requiredRegion": "COASTS"},
+    "conditions": {
+      "requiredRegion": "COASTS"
+    },
     "choices": [
       {
         "textEn": "Repel the pirates on the pier",
         "textAr": "اصدّ القراصنة على الرصيف",
         "textZh": "登船破敌护港",
         "chance": 0.78,
-        "successConsequences": {"reputation": 12, "wealth": 240, "karma": 10},
-        "failureConsequences": {"health": -16}
+        "successConsequences": {
+          "reputation": 12,
+          "wealth": 240,
+          "karma": 10
+        },
+        "failureConsequences": {
+          "health": -16
+        }
       },
       {
         "textEn": "Trade with overseas captains after dawn",
         "textAr": "تاجر مع البحارة الأجانب بعد الفجر",
         "textZh": "天明后与海商交易",
         "chance": 0.9,
-        "successConsequences": {"wealth": 140, "smarts": 4},
+        "successConsequences": {
+          "wealth": 140,
+          "smarts": 4
+        },
         "failureConsequences": {}
       }
     ],
@@ -1778,23 +2435,40 @@
     "descriptionZh": "极北冰谷绝壁之上，一株晶莹剔透的天山雪莲迎风盛开。",
     "minAge": 16,
     "maxAge": 75,
-    "conditions": {"requiredRegion": "COLD_LANDS"},
+    "conditions": {
+      "requiredRegion": "COLD_LANDS"
+    },
     "choices": [
       {
         "textEn": "Scale the frozen cliff for the lotus",
         "textAr": "تسلّق الجرف الجليدي لقطفها",
         "textZh": "踏雪攀壁采摘雪莲",
         "chance": 0.75,
-        "successConsequences": {"qi": 14, "health": 15, "cultivationProgress": 35, "addItems": ["pill_qi"]},
-        "failureConsequences": {"health": -20}
+        "successConsequences": {
+          "qi": 14,
+          "health": 15,
+          "cultivationProgress": 35,
+          "addItems": [
+            "pill_qi"
+          ]
+        },
+        "failureConsequences": {
+          "health": -20
+        }
       },
       {
         "textEn": "Temper your breath in the blizzard",
         "textAr": "صقل أنفاسك في العاصفة الثلجية",
         "textZh": "迎风寒修磨炼内息",
         "chance": 0.92,
-        "successConsequences": {"qi": 8, "health": 4, "cultivationProgress": 20},
-        "failureConsequences": {"health": -8}
+        "successConsequences": {
+          "qi": 8,
+          "health": 4,
+          "cultivationProgress": 20
+        },
+        "failureConsequences": {
+          "health": -8
+        }
       }
     ],
     "followUp": null
@@ -1810,14 +2484,24 @@
     "descriptionZh": "游方药师见你根骨不俗，赠予一颗聚气丹助你日后破境。",
     "minAge": 12,
     "maxAge": 18,
-    "conditions": {"forbiddenFlag": "received_starter_pill"},
+    "conditions": {
+      "forbiddenFlag": "received_starter_pill"
+    },
     "choices": [
       {
         "textEn": "Accept respectfully and bow",
         "textAr": "تقبّل الحبة باحترام وانحنِ شكراً",
         "textZh": "恭敬行礼拜谢收下",
         "chance": 1.0,
-        "successConsequences": {"addItems": ["pill_qi"], "karma": 4, "addFlags": ["received_starter_pill"]},
+        "successConsequences": {
+          "addItems": [
+            "pill_qi"
+          ],
+          "karma": 4,
+          "addFlags": [
+            "received_starter_pill"
+          ]
+        },
         "failureConsequences": {}
       }
     ],
@@ -1834,15 +2518,30 @@
     "descriptionZh": "当年你冒犯宗门掌门之怨未消，其首席大弟子今日登门挑战！",
     "minAge": 18,
     "maxAge": 75,
-    "conditions": {"requiredFlag": "insulted_sect_leader", "forbiddenFlag": "settled_sect_grudge"},
+    "conditions": {
+      "requiredFlag": "insulted_sect_leader",
+      "forbiddenFlag": "settled_sect_grudge"
+    },
     "choices": [
       {
         "textEn": "Accept the duel with honor",
         "textAr": "اقبل المبارزة بشرف",
         "textZh": "欣然应战一决高下",
         "chance": 0.75,
-        "successConsequences": {"reputation": 15, "addFlags": ["settled_sect_grudge"], "triggerCombatEncounterId": "enc_sect_rival"},
-        "failureConsequences": {"health": -20, "reputation": -8, "addFlags": ["settled_sect_grudge"]}
+        "successConsequences": {
+          "reputation": 15,
+          "addFlags": [
+            "settled_sect_grudge"
+          ],
+          "triggerCombatEncounterId": "enc_sect_rival"
+        },
+        "failureConsequences": {
+          "health": -20,
+          "reputation": -8,
+          "addFlags": [
+            "settled_sect_grudge"
+          ]
+        }
       },
       {
         "textEn": "Bow and offer 150 silver peace gift",
@@ -1850,8 +2549,16 @@
         "textZh": "抱拳致歉赔礼百五十两",
         "minWealth": 150,
         "chance": 0.9,
-        "successConsequences": {"wealth": -150, "karma": 5, "addFlags": ["settled_sect_grudge"]},
-        "failureConsequences": {"wealth": -150}
+        "successConsequences": {
+          "wealth": -150,
+          "karma": 5,
+          "addFlags": [
+            "settled_sect_grudge"
+          ]
+        },
+        "failureConsequences": {
+          "wealth": -150
+        }
       }
     ],
     "followUp": null
@@ -1867,14 +2574,26 @@
     "descriptionZh": "昔年蒙你相救的老前辈重返江湖，特意前来传道报恩。",
     "minAge": 22,
     "maxAge": 80,
-    "conditions": {"requiredFlag": "saved_master", "forbiddenFlag": "master_returned_favor"},
+    "conditions": {
+      "requiredFlag": "saved_master",
+      "forbiddenFlag": "master_returned_favor"
+    },
     "choices": [
       {
         "textEn": "Receive their meridian guidance",
         "textAr": "تلقَّ إرشاده الروحي العميق",
         "textZh": "虚心受教参悟真传",
         "chance": 1.0,
-        "successConsequences": {"comprehension": 12, "cultivationProgress": 35, "addItems": ["pill_qi"], "addFlags": ["master_returned_favor"]},
+        "successConsequences": {
+          "comprehension": 12,
+          "cultivationProgress": 35,
+          "addItems": [
+            "pill_qi"
+          ],
+          "addFlags": [
+            "master_returned_favor"
+          ]
+        },
         "failureConsequences": {}
       }
     ],
@@ -1891,14 +2610,24 @@
     "descriptionZh": "前辈临行前将毕生绝学与半生积蓄尽数托付于你。",
     "minAge": 25,
     "maxAge": 85,
-    "conditions": {"requiredFlag": "master_returned_favor", "forbiddenFlag": "master_legacy_claimed"},
+    "conditions": {
+      "requiredFlag": "master_returned_favor",
+      "forbiddenFlag": "master_legacy_claimed"
+    },
     "choices": [
       {
         "textEn": "Vow to uphold their martial legacy",
         "textAr": "اقسم على صون إرثه القتالي",
         "textZh": "立誓弘扬师门绝学",
         "chance": 1.0,
-        "successConsequences": {"wealth": 350, "reputation": 15, "learnTechniqueId": "tech_taiji_sword", "addFlags": ["master_legacy_claimed"]},
+        "successConsequences": {
+          "wealth": 350,
+          "reputation": 15,
+          "learnTechniqueId": "tech_taiji_sword",
+          "addFlags": [
+            "master_legacy_claimed"
+          ]
+        },
         "failureConsequences": {}
       }
     ],
@@ -1915,22 +2644,35 @@
     "descriptionZh": "朝廷钦差传旨天下，特邀名动一方的侠士赴京参与盛会。",
     "minAge": 18,
     "maxAge": 65,
-    "conditions": {"minReputation": 25},
+    "conditions": {
+      "minReputation": 25
+    },
     "choices": [
       {
         "textEn": "Accept the imperial summons",
         "textAr": "لبِّ الدعوة الإمبراطورية",
         "textZh": "接榜赴会扬名天下",
         "chance": 0.9,
-        "successConsequences": {"reputation": 12, "wealth": 200, "addItems": ["pill_qi"]},
-        "failureConsequences": {"reputation": -4}
+        "successConsequences": {
+          "reputation": 12,
+          "wealth": 200,
+          "addItems": [
+            "pill_qi"
+          ]
+        },
+        "failureConsequences": {
+          "reputation": -4
+        }
       },
       {
         "textEn": "Decline modestly to roam free",
         "textAr": "اعتذر بتواضع واختر حرية الجيانغهو",
         "textZh": "淡泊名利婉拒皇恩",
         "chance": 1.0,
-        "successConsequences": {"karma": 6, "comprehension": 4},
+        "successConsequences": {
+          "karma": 6,
+          "comprehension": 4
+        },
         "failureConsequences": {}
       }
     ],
@@ -1947,7 +2689,9 @@
     "descriptionZh": "六扇门捕快持缉拿海捕文书将你围住，欲将你押入大牢！",
     "minAge": 16,
     "maxAge": 75,
-    "conditions": {"maxKarma": -20},
+    "conditions": {
+      "maxKarma": -20
+    },
     "choices": [
       {
         "textEn": "Pay 220 silver fine to clear your name",
@@ -1955,16 +2699,30 @@
         "textZh": "缴纳二百二十两罚银消案",
         "minWealth": 220,
         "chance": 0.95,
-        "successConsequences": {"wealth": -220, "bountyDelta": -200, "karma": 6},
-        "failureConsequences": {"prisonYears": 1}
+        "successConsequences": {
+          "wealth": -220,
+          "bountyDelta": -200,
+          "karma": 6
+        },
+        "failureConsequences": {
+          "prisonYears": 1
+        }
       },
       {
         "textEn": "Break through the blockade",
         "textAr": "قاتل لاختراق الطوق الأمني",
         "textZh": "强行突围杀出重围",
         "chance": 0.65,
-        "successConsequences": {"reputation": 6, "bountyDelta": 120, "triggerCombatEncounterId": "enc_assassin"},
-        "failureConsequences": {"health": -20, "prisonYears": 2, "bountyDelta": 100}
+        "successConsequences": {
+          "reputation": 6,
+          "bountyDelta": 120,
+          "triggerCombatEncounterId": "enc_assassin"
+        },
+        "failureConsequences": {
+          "health": -20,
+          "prisonYears": 2,
+          "bountyDelta": 100
+        }
       }
     ],
     "followUp": null
@@ -1987,15 +2745,25 @@
         "textAr": "انقش رمز سيف متقن على قاربك الورقي",
         "textZh": "在纸船上刻下一道小剑印",
         "chance": 0.92,
-        "successConsequences": {"qi": 3, "comprehension": 4, "charisma": 2},
-        "failureConsequences": {"smarts": 1}
+        "successConsequences": {
+          "qi": 3,
+          "comprehension": 4,
+          "charisma": 2
+        },
+        "failureConsequences": {
+          "smarts": 1
+        }
       },
       {
         "textEn": "Help younger children light their drifting lanterns",
         "textAr": "ساعد الأطفال الأصغر على إشعال فوانيسهم",
         "textZh": "帮年幼的孩童点亮河灯",
         "chance": 1.0,
-        "successConsequences": {"karma": 6, "reputation": 3, "charisma": 3},
+        "successConsequences": {
+          "karma": 6,
+          "reputation": 3,
+          "charisma": 3
+        },
         "failureConsequences": {}
       }
     ],
@@ -2019,15 +2787,25 @@
         "textAr": "أغمض عينيك ووائم أنفاسك مع إيقاع الناي",
         "textZh": "闭目随笛声吐纳共鸣",
         "chance": 0.85,
-        "successConsequences": {"comprehension": 6, "cultivationProgress": 18, "qi": 4},
-        "failureConsequences": {"health": -3}
+        "successConsequences": {
+          "comprehension": 6,
+          "cultivationProgress": 18,
+          "qi": 4
+        },
+        "failureConsequences": {
+          "health": -3
+        }
       },
       {
         "textEn": "Share warm wine with the stranded merchants",
         "textAr": "شارك التجار الشاي الدافئ ونسج العلاقات",
         "textZh": "邀商旅同饮热茶畅叙",
         "chance": 0.95,
-        "successConsequences": {"wealth": 90, "charisma": 4, "reputation": 4},
+        "successConsequences": {
+          "wealth": 90,
+          "charisma": 4,
+          "reputation": 4
+        },
         "failureConsequences": {}
       }
     ],
@@ -2052,15 +2830,25 @@
         "textZh": "以指尖循着碑上剑痕缓缓参悟",
         "minSmarts": 30,
         "chance": 0.78,
-        "successConsequences": {"qi": 8, "comprehension": 7, "cultivationProgress": 22},
-        "failureConsequences": {"health": -8, "comprehension": 2}
+        "successConsequences": {
+          "qi": 8,
+          "comprehension": 7,
+          "cultivationProgress": 22
+        },
+        "failureConsequences": {
+          "health": -8,
+          "comprehension": 2
+        }
       },
       {
         "textEn": "Clean the moss and bow out of reverence",
         "textAr": "نظّف الطحالب وانحنِ احتراماً للأسلاف",
         "textZh": "拂去青苔恭敬礼拜",
         "chance": 1.0,
-        "successConsequences": {"karma": 8, "reputation": 2},
+        "successConsequences": {
+          "karma": 8,
+          "reputation": 2
+        },
         "failureConsequences": {}
       }
     ],
@@ -2085,15 +2873,28 @@
         "textZh": "细辨残页中的草木配伍",
         "minSmarts": 35,
         "chance": 0.82,
-        "successConsequences": {"smarts": 4, "comprehension": 6, "addItems": ["herb_spirit"]},
-        "failureConsequences": {"health": -4}
+        "successConsequences": {
+          "smarts": 4,
+          "comprehension": 6,
+          "addItems": [
+            "herb_spirit"
+          ]
+        },
+        "failureConsequences": {
+          "health": -4
+        }
       },
       {
         "textEn": "Recover intact jade vials and seal the site",
         "textAr": "اجمع القوارير اليشمية السليمة وأغلق المكان",
         "textZh": "收拢完好玉瓶并封存残炉",
         "chance": 0.95,
-        "successConsequences": {"wealth": 130, "addItems": ["herb_spirit"]},
+        "successConsequences": {
+          "wealth": 130,
+          "addItems": [
+            "herb_spirit"
+          ]
+        },
         "failureConsequences": {}
       }
     ],
@@ -2117,8 +2918,14 @@
         "textAr": "اصعد بخفة إلى مقدمة القارب لاختبار توازنك",
         "textZh": "轻身踏上船头借势稳住下盘",
         "chance": 0.85,
-        "successConsequences": {"qi": 6, "charisma": 3, "cultivationProgress": 15},
-        "failureConsequences": {"health": -6}
+        "successConsequences": {
+          "qi": 6,
+          "charisma": 3,
+          "cultivationProgress": 15
+        },
+        "failureConsequences": {
+          "health": -6
+        }
       },
       {
         "textEn": "Offer copper coins and ask about downstream storms",
@@ -2126,7 +2933,11 @@
         "textZh": "奉上渡资虚心请教水路风信",
         "minWealth": 20,
         "chance": 1.0,
-        "successConsequences": {"wealth": -20, "smarts": 4, "karma": 5},
+        "successConsequences": {
+          "wealth": -20,
+          "smarts": 4,
+          "karma": 5
+        },
         "failureConsequences": {}
       }
     ],
@@ -2150,18 +2961,286 @@
         "textAr": "خض ثلاث جولات منظمة باحترام",
         "textZh": "拱手接招连过三式",
         "chance": 0.8,
-        "successConsequences": {"qi": 6, "reputation": 8, "comprehension": 5},
-        "failureConsequences": {"health": -8, "comprehension": 3}
+        "successConsequences": {
+          "qi": 6,
+          "reputation": 8,
+          "comprehension": 5
+        },
+        "failureConsequences": {
+          "health": -8,
+          "comprehension": 3
+        }
       },
       {
         "textEn": "Watch from the snowbank and analyze his footwork",
         "textAr": "راقب من حافة الثلج وحلّل خطواته",
         "textZh": "立于雪畔静观其步法虚实",
         "chance": 1.0,
-        "successConsequences": {"smarts": 3, "comprehension": 4},
+        "successConsequences": {
+          "smarts": 3,
+          "comprehension": 4
+        },
         "failureConsequences": {}
       }
     ],
     "followUp": null
+  },
+  {
+    "id": "evt_story_bamboo_lanterns_deep",
+    "category": "CHILDHOOD",
+    "titleEn": "Lanterns of Bamboo Creek",
+    "titleAr": "فوانيس جدول الخيزران",
+    "titleZh": "竹溪花灯",
+    "descriptionEn": "At dusk, village children gather along Bamboo Creek with paper lanterns, but a sudden gust extinguishes their wicks while an old hermit watches silently from the stone bridge.",
+    "descriptionAr": "عند الغسق، تجمّع أطفال القرية على ضفاف جدول الخيزران يحملون الفوانيس الورقية، غير أن هبّة ريح باردة أطفأت فتائلهم دفعة واحدة. من فوق الجسر الحجري، كان ناسكٌ مسنّ يراقب المشهد بصمتٍ ووقار، ينتظر ليرى من سيبادر لحفظ بهجة الليلة.",
+    "descriptionZh": "暮色降临，村童齐聚竹溪放灯，却被一阵晚风吹灭灯芯，桥上隐士静静注视。",
+    "minAge": 6,
+    "maxAge": 13,
+    "conditions": {
+      "forbiddenFlag": "bamboo_lanterns_story_done"
+    },
+    "choices": [
+      {
+        "textEn": "Shield the wicks with your sleeves and relight them one by one",
+        "textAr": "احمِ الفتائل بكمّيك وأعد إشعالها واحداً تلو الآخر",
+        "textZh": "以衣袖挡风重燃花灯",
+        "chance": 0.9,
+        "successConsequences": {
+          "reputation": 4,
+          "karma": 8,
+          "comprehension": 3,
+          "addFlags": [
+            "bamboo_lanterns_story_done"
+          ],
+          "outcomeEn": "You knelt beside the creek, shielding the sparks with your sleeves until every child's lantern glowed again; the hermit nodded in quiet approval.",
+          "outcomeAr": "جثوتَ على ضفة الجدول وحميتَ الشرر بكمّيك من الريح حتى أضاءت فوانيس الأطفال واحداً بعد الآخر. ابتسم الناسك من فوق الجسر وألقى نحوك نظرة تقدير صامتة زادت من وقارك في القرية."
+        },
+        "failureConsequences": {
+          "karma": 3,
+          "addFlags": [
+            "bamboo_lanterns_story_done"
+          ],
+          "outcomeEn": "The damp breeze snuffed the sparks repeatedly, yet your persistence warmed the children's hearts.",
+          "outcomeAr": "حاولتَ مراراً إشعال الفتائل وسط الرطوبة والريح؛ ورغم انطفائها مرتين، قدّر الأطفال إصرارك وتكاتفوا معك حتى عادوا إلى بيوتهم راضين."
+        }
+      },
+      {
+        "textEn": "Fold paper wind-shields using clever folds and teach the children",
+        "textAr": "اصنع حواجز ورقية للريح وعلّم الأطفال طيّها",
+        "textZh": "折纸护风并教导孩童",
+        "chance": 0.85,
+        "successConsequences": {
+          "smarts": 5,
+          "reputation": 3,
+          "addFlags": [
+            "bamboo_lanterns_story_done"
+          ],
+          "outcomeEn": "You quickly folded angled paper shields that channeled the wind away from the flames, turning a spoiled evening into a lively lesson.",
+          "outcomeAr": "ابتكرتَ حواجز ورقية مطوية بزاوية ذكية تصرف الريح عن اللهب، وعلّمتَ الأطفال طيّها في دقائق. تحوّلت الليلة إلى موكب مضيء أثار إعجاب الكبار قبل الصغار."
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_story_broken_stele",
+    "category": "CULTIVATION",
+    "titleEn": "The Split Sword Stele",
+    "titleAr": "المسلة المشقوقة في الوادي الصامت",
+    "titleZh": "断剑碑悟",
+    "descriptionEn": "Half-buried beneath moss stands a weathered stone stele cleaved cleanly in two by a single ancient strike; faint sword intent still hums inside the fracture.",
+    "descriptionAr": "تحت طبقة كثيفة من الطحالب، تقف مسلّة حجرية عتيقة مشقوقة إلى نصفين بضربة سيف واحدة منذ قرون. ما تزال نبرة حادة من نية السيف تتردد داخل الشق الصخري، تهمس لمن يملك الصبر الكافي لفهم إيقاعها.",
+    "descriptionZh": "荒谷青苔之下立着一尊被古剑一分为二的石碑，裂痕中仍隐隐传出剑鸣。",
+    "minAge": 14,
+    "maxAge": 80,
+    "conditions": {
+      "forbiddenFlag": "split_stele_comprehended"
+    },
+    "choices": [
+      {
+        "textEn": "Trace the fracture slowly with your palm to read the sword rhythm",
+        "textAr": "تتبّع الشق ببطء بكفّك لقراءة إيقاع الضربة القديمة",
+        "textZh": "以掌抚碑感悟剑意",
+        "chance": 0.72,
+        "successConsequences": {
+          "comprehension": 8,
+          "cultivationProgress": 18,
+          "qi": 12,
+          "addFlags": [
+            "split_stele_comprehended"
+          ],
+          "outcomeEn": "You traced the hairline fracture from dusk until midnight, suddenly grasping how stillness gives birth to explosive speed.",
+          "outcomeAr": "مرّرتَ كفّك على طول الشق الصخري من الغروب حتى منتصف الليل دون أن تستعجل النتيجة. وفجأةً انكشف أمام ذهنك سرّ التحوّل من السكون التام إلى الانقضاض الخاطف، فتفتّحت بصيرتك القتالية."
+        },
+        "failureConsequences": {
+          "health": -6,
+          "addFlags": [
+            "split_stele_comprehended"
+          ],
+          "outcomeEn": "The lingering sword intent grazed your meridians, forcing you to withdraw and nurse the ache.",
+          "outcomeAr": "حاولتَ محاكاة إيقاع الضربة قبل أن تستوعب عمقها، فارتدّت عليك نية السيف الحادة بجرح خفيف في معصمك، ما أجبرك على التراجع والراحة."
+        }
+      },
+      {
+        "textEn": "Sketch the surrounding calligraphy and sell the rubbing to scholars",
+        "textAr": "انسخ النقوش المحيطة وبعها لهواة المخطوطات",
+        "textZh": "拓印碑文换取银两",
+        "chance": 0.9,
+        "successConsequences": {
+          "wealth": 95,
+          "smarts": 3,
+          "addFlags": [
+            "split_stele_comprehended"
+          ],
+          "outcomeEn": "You carefully copied the ancient inscriptions onto fine paper and sold them to a collector in the market.",
+          "outcomeAr": "نسختَ النقوش المحيطة بالمسلة بدقة على ورق حريري متين، ثم بعتَ النسخة إلى جامع آثار في السوق القريب مقابل مبلغ مجزٍ من الفضة."
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_story_night_auction_scroll",
+    "category": "JIANGHU",
+    "titleEn": "Whispered Bid at the Lantern Auction",
+    "titleAr": "مزايدة منتصف الليل في جناح الفوانيس",
+    "titleZh": "夜灯拍卖暗流",
+    "descriptionEn": "Inside a dimly lit pavilion, an auctioneer unveils a charred wooden box containing a half-burned cultivation scroll; two cloaked elders eye the box tensely.",
+    "descriptionAr": "داخل جناح خشبي خافت الإضاءة، كشف الدلّال عن صندوق أرزٍ متفحّم يضم لفافة زراعة احترقت أطرافها لكن جوهرها ما يزال سليماً. في الصفوف الخلفية، تبادل شيخان متلفّعان بالعباءات نظراتٍ متوترة، وكأن اللفافة تخفي سراً أكبر من ثمنها.",
+    "descriptionZh": "夜灯阁内，拍卖师揭开焦木匣，半卷残缺功法引得两名神秘老者暗中角力。",
+    "minAge": 15,
+    "maxAge": 120,
+    "conditions": {
+      "forbiddenFlag": "night_auction_scroll_done"
+    },
+    "choices": [
+      {
+        "textEn": "Bid decisively and slip out through the back canal",
+        "textAr": "زايد بحزم ثم انسحب عبر القناة الخلفية فور الفوز",
+        "textZh": "果断拍下后从水路撤离",
+        "chance": 0.7,
+        "successConsequences": {
+          "wealth": -80,
+          "comprehension": 7,
+          "reputation": 4,
+          "addFlags": [
+            "night_auction_scroll_done"
+          ],
+          "outcomeEn": "You placed a sharp final bid, claimed the charred box, and vanished along the misty canal before anyone could tail you.",
+          "outcomeAr": "رفعتَ المزايدة في اللحظة الحاسمة ثم التقطتَ الصندوق المتفحم وانسللتَ عبر القناة المائية الخلفية تحت جنح الضباب قبل أن يتمكن أي من المتلفّعين من تتبع خطاك."
+        },
+        "failureConsequences": {
+          "health": -8,
+          "addFlags": [
+            "night_auction_scroll_done"
+          ],
+          "outcomeEn": "One of the elders intercepted you near the bridge, forcing a brief clash before you broke away empty-handed.",
+          "outcomeAr": "رغم حذرك، اعترضك أحد الشيخين عند مخرج الجسر واضطررتَ لتبادل ضربتين سريعتين قبل أن تفلت منه دون الصندوق."
+        }
+      },
+      {
+        "textEn": "Observe who wins the scroll and trade information with the rival",
+        "textAr": "راقب الفائز وبادل المعلومة مع الطرف الخاسر",
+        "textZh": "观望局势与落败者交易消息",
+        "chance": 0.88,
+        "successConsequences": {
+          "wealth": 70,
+          "reputation": 3,
+          "addFlags": [
+            "night_auction_scroll_done"
+          ],
+          "outcomeEn": "You stayed out of the bidding war, noted the winner's crest, and sold that lead discreetly to the losing faction.",
+          "outcomeAr": "فضّلتَ عدم الدخول في صراع مكلف؛ فراقبتَ شعار الفائز في الظلام وبعتَ تلك المعلومة بهدوء للجهة المنافسة، لتخرج بربحٍ آمن دون عداء مباشر."
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_story_injured_courier",
+    "category": "JIANGHU",
+    "titleEn": "The Bloodied Courier at Red Leaf Pass",
+    "titleAr": "الساعي الجريح عند ممر الأوراق الحمراء",
+    "titleZh": "红叶关伤信使",
+    "descriptionEn": "Rain lashes the mountain pass as a wounded escort courier collapses beside an overturned cart, clutching a sealed jade tube.",
+    "descriptionAr": "تحت أمطارٍ غزيرة تضرب ممر الأوراق الحمراء، انهار ساعي قوافل جريح بجوار عربة مقلوبة وهو يشدّ بقبضته على أنبوب يشمي مختوم بالشمع الأحمر، طالباً إيصاله قبل أن يدركه مطاردوه.",
+    "descriptionZh": "暴雨倾盆，红叶关口一名重伤镖师倒在翻覆的马车旁，死死护着一枚玉筒。",
+    "minAge": 14,
+    "maxAge": 100,
+    "conditions": {
+      "forbiddenFlag": "red_leaf_courier_done"
+    },
+    "choices": [
+      {
+        "textEn": "Bandage his wounds and escort him to the nearest inn",
+        "textAr": "ضمّد جراحه ورافقه إلى أقرب نزل آمن",
+        "textZh": "包扎伤势并护送至客栈",
+        "chance": 0.85,
+        "successConsequences": {
+          "karma": 10,
+          "reputation": 6,
+          "wealth": 60,
+          "addFlags": [
+            "red_leaf_courier_done"
+          ],
+          "outcomeEn": "You stopped his bleeding with clean cloth, carried him through the rain, and earned the lasting gratitude of his escort guild.",
+          "outcomeAr": "أوقفتَ نزيف الساعي برباط محكم وحملته تحت المطر حتى أوصلته إلى النزل الآمن؛ فشكرك رئيس نقابة الحراسة ومنحك مكافأة فضية وسمعة طيبة في الإقليم."
+        },
+        "failureConsequences": {
+          "health": -10,
+          "karma": 5,
+          "addFlags": [
+            "red_leaf_courier_done"
+          ],
+          "outcomeEn": "Pursuers ambushed you halfway down the pass, leaving you bruised though the courier escaped.",
+          "outcomeAr": "هاجمكما مطاردون في منتصف الطريق؛ ورغم تمكن الساعي من الفرار بالأنبوب، أصبتَ بكدمات خلال تغطية انسحابه."
+        }
+      },
+      {
+        "textEn": "Demand the jade tube as payment for letting him pass",
+        "textAr": "اطلب الأنبوب اليشمي ثمناً لتركه يمضي",
+        "textZh": "索要玉筒作为通行代价",
+        "chance": 0.8,
+        "successConsequences": {
+          "karma": -12,
+          "wealth": 130,
+          "addFlags": [
+            "red_leaf_courier_done"
+          ],
+          "outcomeEn": "You pried the jade tube from his weakened grasp and traded its contents in the underworld market.",
+          "outcomeAr": "استغللتَ ضعف الساعي وانتزعتَ الأنبوب اليشمي من يده، ثم بعتَ ما بداخله لتجار الظل مقابل ربح كبير وثمنٍ باهظ على سمعتك الأخلاقية."
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_story_tea_house_debate",
+    "category": "KNOWLEDGE",
+    "titleEn": "Debate at the Cloud-Mist Teahouse",
+    "titleAr": "مناظرة مقهى ضباب السحاب",
+    "titleZh": "云雾茶楼论道",
+    "descriptionEn": "Scholars and wandering swordsmen argue loudly over whether rigid sect discipline or free intuition produces stronger Dao hearts.",
+    "descriptionAr": "في الطابق العلوي لمقهى ضباب السحاب، احتدم النقاش بين علماء البلاط وسيّافين جوّالين حول أيهما يصقل قلب الطاو بصورة أعمق: الانضباط الصارم داخل الطوائف أم الحدس الحر في براري الجيانغهو.",
+    "descriptionZh": "云雾茶楼二层，儒生与游侠就宗门戒律与江湖随心孰更能砺炼道心展开激辩。",
+    "minAge": 13,
+    "maxAge": 120,
+    "conditions": {
+      "forbiddenFlag": "teahouse_debate_done"
+    },
+    "choices": [
+      {
+        "textEn": "Synthesize both views with a clear martial metaphor",
+        "textAr": "اجمع بين الرأيين بمثال قتالي متوازن",
+        "textZh": "以武喻道调和两说",
+        "chance": 0.82,
+        "successConsequences": {
+          "smarts": 6,
+          "charisma": 5,
+          "reputation": 5,
+          "addFlags": [
+            "teahouse_debate_done"
+          ],
+          "outcomeEn": "You compared discipline to the scabbard and intuition to the blade's edge, silencing the room in thoughtful applause.",
+          "outcomeAr": "شبّهتَ الانضباط بالغمد والحدس بحدّ النصل؛ فلا يثبت السيف بلا غمد ولا يقطع بلا حرية الحركة. صمتت القاعة للحظة ثم دوّى التصفيق والتقدير لرجاحة عقلك."
+        }
+      }
+    ]
   }
 ]
