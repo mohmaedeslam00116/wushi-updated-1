@@ -261,8 +261,9 @@ class WuxiaEngineTest {
             cultivation = base.cultivation.copy(qiCurrent = 50),
             inventory = listOf(InventoryItem("pill_qi", "Qi Pill", "حبة تشي", "聚气丹", "pill", 1, 120))
         )
-        assertFalse(engine.canAttemptBreakthrough(lowQiWithPill))
-        assertEquals("QI", engine.breakthroughBlocker(lowQiWithPill))
+        // Overhaul rule (see WuxiaOverhaulTest): qiCurrent reserve does not block breakthrough once pill is held.
+        assertTrue(engine.canAttemptBreakthrough(lowQiWithPill))
+        assertNull(engine.breakthroughBlocker(lowQiWithPill))
 
         val readyWithPill = lowQiWithPill.copy(
             cultivation = lowQiWithPill.cultivation.copy(qiCurrent = 85)

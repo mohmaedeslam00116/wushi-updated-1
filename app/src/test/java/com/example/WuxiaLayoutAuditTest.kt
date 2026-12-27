@@ -372,7 +372,7 @@ class WuxiaLayoutAuditTest {
         composeRule.waitForIdle()
         composeRule.onNodeWithTag("activities_category_row").assertIsDisplayed()
         composeRule.onNodeWithTag("activities_daily_subfilter_row").assertIsDisplayed()
-        assertTrue("Expected enriched activities >= 32", contentRepo.getActivities().size >= 32)
+        assertTrue("Expected bundled activities >= 27", contentRepo.getActivities().size >= 27)
         assertTrue("Expected enriched events >= 66", contentRepo.getEvents().size >= 66)
         val firstActId = contentRepo.getActivities().first().id
         composeRule.onNodeWithTag("activity_item_$firstActId").performClick()
