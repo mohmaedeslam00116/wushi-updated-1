@@ -1,0 +1,217 @@
+[
+  {
+    "id": "sect_azure_cloud",
+    "nameEn": "Azure Cloud Sect",
+    "nameAr": "طائفة السحابة الزرقاء",
+    "nameZh": "青云派",
+    "type": "orthodox_sword",
+    "location": "azure_cloud_peak",
+    "region": "CENTRAL_PLAINS",
+    "specialtyEn": "Light sword forms, mist footwork, and calm-heart cultivation",
+    "specialtyAr": "حركات سيف خفيفة، خطوات ضبابية، وتربية قلب هادئ",
+    "specialtyZh": "轻灵剑法、云雾步法、静心养气",
+    "descriptionEn": "A righteous sword sect on a misty peak above the Central Continent, famed for light blades, lighter hearts, and envoys who settle disputes before swords are drawn.",
+    "descriptionAr": "طائفة سيف مستقيمة على قمة ضبابية فوق القارة الوسطى، تشتهر بسيوف خفيفة وقلوب أخفّ ومبعوثين يفضّون النزاعات قبل أن تُستل السيوف.",
+    "descriptionZh": "中州雾峰之上的正道剑派，以剑轻心更轻闻名，使者常在拔剑之前化解纷争。",
+    "minAge": 13,
+    "minReputation": 15,
+    "femaleOnly": false,
+    "stipend": 55,
+    "reputationBonus": 10,
+    "ranks": [
+      "Outer Disciple",
+      "Inner Disciple",
+      "Sword Disciple",
+      "Elder",
+      "Sect Master"
+    ],
+    "ranksAr": [
+      "تلميذ خارجي",
+      "تلميذ داخلي",
+      "تلميذ السيف",
+      "شيخ الطائفة",
+      "رئيس الطائفة"
+    ],
+    "ranksZh": [
+      "外门弟子",
+      "内门弟子",
+      "剑弟子",
+      "长老",
+      "掌门"
+    ],
+    "obligations": [
+      "discipline",
+      "mediation",
+      "no_cruelty"
+    ],
+    "allies": [
+      "sect_wudang",
+      "sect_emerald_valley"
+    ],
+    "enemies": [
+      "sect_crimson_lotus"
+    ]
+  },
+  {
+    "id": "sect_iron_fist",
+    "nameEn": "Iron Fist Sect",
+    "nameAr": "طائفة القبضة الحديدية",
+    "nameZh": "铁拳派",
+    "type": "orthodox_fist",
+    "location": "iron_fist_yard",
+    "region": "NORTHERN_PLAINS",
+    "specialtyEn": "Body tempering, sandbag fist conditioning, and unyielding stances",
+    "specialtyAr": "صقل الجسد، تقوية القبضة على أكياس الرمل، ووقفات لا تنكسر",
+    "specialtyZh": "淬炼体魄、沙袋练拳、站桩如山",
+    "descriptionEn": "A hardy orthodox sect of the Northern Plains where disciples temper fists on sandbags and stone, believing the body must be forged before energy can flow.",
+    "descriptionAr": "طائفة مستقيمة صلبة في السهول الشمالية، يصقل تلاميذها قبضاتهم على أكياس الرمل والحجر، مؤمنين أن الجسد يُصاغ قبل أن تتدفق الطاقة.",
+    "descriptionZh": "北原的正道硬派，弟子以沙袋与石块淬炼双拳，相信先铸体魄，气机方能畅通。",
+    "minAge": 12,
+    "minReputation": 5,
+    "femaleOnly": false,
+    "stipend": 45,
+    "reputationBonus": 8,
+    "ranks": [
+      "Yard Disciple",
+      "Fist Disciple",
+      "Iron Disciple",
+      "Elder",
+      "Sect Master"
+    ],
+    "ranksAr": [
+      "تلميذ الساحة",
+      "تلميذ القبضة",
+      "تلميذ الحديد",
+      "شيخ الطائفة",
+      "رئيس الطائفة"
+    ],
+    "ranksZh": [
+      "场中弟子",
+      "拳弟子",
+      "铁弟子",
+      "长老",
+      "掌门"
+    ],
+    "obligations": [
+      "endurance",
+      "brotherhood",
+      "protect_villages"
+    ],
+    "allies": [
+      "sect_shaolin",
+      "sect_azure_cloud"
+    ],
+    "enemies": [
+      "sect_crimson_lotus",
+      "sect_tang"
+    ]
+  },
+  {
+    "id": "sect_emerald_valley",
+    "nameEn": "Emerald Valley Sect",
+    "nameAr": "طائفة الوادي الزمردي",
+    "nameZh": "翡翠谷派",
+    "type": "orthodox_medicine",
+    "location": "emerald_valley",
+    "region": "SOUTHERN_BORDER",
+    "specialtyEn": "Healing herbs, needle arts, and clinics open to the poor",
+    "specialtyAr": "أعشاب الشفاء، فنون الإبر، وعيادات مفتوحة للفقراء",
+    "specialtyZh": "疗伤草药、针术、为穷人敞开的医馆",
+    "descriptionEn": "A righteous medicine sect hidden in a green Southern Border valley, running clinics for poor villages and guarding rare herbs from poachers.",
+    "descriptionAr": "طائفة طب مستقيمة مختبئة في وادٍ أخضر على الحدود الجنوبية، تدير عيادات لقرى الفقراء وتحرس الأعشاب النادرة من الصيادين غير الشرعيين.",
+    "descriptionZh": "南疆绿谷中的正道医派，为贫村开设医馆，守护珍稀草药免遭偷采。",
+    "minAge": 13,
+    "minReputation": 10,
+    "femaleOnly": false,
+    "stipend": 50,
+    "reputationBonus": 10,
+    "ranks": [
+      "Herb Disciple",
+      "Clinic Disciple",
+      "Needle Disciple",
+      "Elder",
+      "Valley Master"
+    ],
+    "ranksAr": [
+      "تلميذ الأعشاب",
+      "تلميذ العيادة",
+      "تلميذ الإبر",
+      "شيخ الطائفة",
+      "رئيس الوادي"
+    ],
+    "ranksZh": [
+      "药弟子",
+      "医馆弟子",
+      "针弟子",
+      "长老",
+      "谷主"
+    ],
+    "obligations": [
+      "heal_the_poor",
+      "protect_herbs",
+      "no_poison_for_gain"
+    ],
+    "allies": [
+      "sect_emei",
+      "sect_azure_cloud"
+    ],
+    "enemies": [
+      "sect_tang",
+      "sect_crimson_lotus"
+    ]
+  },
+  {
+    "id": "sect_crimson_lotus",
+    "nameEn": "Crimson Lotus Sect",
+    "nameAr": "طائفة اللوتس القرمزي",
+    "nameZh": "红莲派",
+    "type": "unorthodox_lotus",
+    "location": "crimson_oasis",
+    "region": "DESERTS",
+    "specialtyEn": "Heat-channeling palm arts, debt collection, and oasis trade leverage",
+    "specialtyAr": "فنون كفّ توجّه الحرارة، تحصيل الديون، ونفوذ في تجارة الواحات",
+    "specialtyZh": "导热掌法、讨债手段、绿洲贸易势力",
+    "descriptionEn": "An unorthodox sect ruling a desert oasis, where crimson lotus palms channel scorching heat and every debt is remembered until paid.",
+    "descriptionAr": "طائفة غير مستقيمة تحكم واحة صحراوية، توجّه أكفّ اللوتس القرمزي فيها حرارة لاهبة، ولا يُنسى فيها دين حتى يُسدّد.",
+    "descriptionZh": "统治沙漠绿洲的非正道门派，红莲掌导引灼热之气，欠债必记，偿清方止。",
+    "minAge": 15,
+    "minReputation": -10,
+    "femaleOnly": false,
+    "stipend": 85,
+    "reputationBonus": 5,
+    "ranks": [
+      "Oasis Runner",
+      "Lotus Disciple",
+      "Crimson Disciple",
+      "Elder",
+      "Lotus Master"
+    ],
+    "ranksAr": [
+      "عدّاء الواحة",
+      "تلميذ اللوتس",
+      "تلميذ القرمزي",
+      "شيخ الطائفة",
+      "رئيس اللوتس"
+    ],
+    "ranksZh": [
+      "绿洲行者",
+      "莲弟子",
+      "红莲弟子",
+      "长老",
+      "莲主"
+    ],
+    "obligations": [
+      "collect_debts",
+      "secrecy",
+      "loyalty"
+    ],
+    "allies": [
+      "sect_tang"
+    ],
+    "enemies": [
+      "sect_azure_cloud",
+      "sect_iron_fist",
+      "sect_emerald_valley"
+    ]
+  }
+]

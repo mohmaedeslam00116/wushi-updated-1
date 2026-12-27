@@ -1,0 +1,6407 @@
+[
+  {
+    "id": "evt2_c01_kite",
+    "category": "CHILDHOOD",
+    "titleEn": "A Kite in the Wind",
+    "titleAr": "طائرة ورقية في الريح",
+    "titleZh": "风筝飞上天",
+    "descriptionEn": "Your grandfather made you a kite of bamboo and colored paper, and today the wind is strong on the hill behind the house.",
+    "descriptionAr": "صنع لك جدك طائرة ورقية من قصب وورق ملوّن، والريح اليوم قوية فوق التلة خلف البيت.",
+    "descriptionZh": "爷爷为你扎了一只竹骨彩纸风筝，今天屋后山丘上的风正劲。",
+    "minAge": 4,
+    "maxAge": 5,
+    "conditions": {},
+    "choices": [
+      {
+        "textEn": "Fly it high and run with it",
+        "textAr": "أطلقها عالياً واركض معها",
+        "textZh": "放得高高的，跟着跑",
+        "chance": 0.8,
+        "successConsequences": {
+          "health": 2,
+          "charisma": 1
+        },
+        "failureConsequences": {
+          "health": -3
+        }
+      },
+      {
+        "textEn": "Hold the string calmly and watch",
+        "textAr": "أمسك الخيط بهدوء وراقبها",
+        "textZh": "稳稳牵着线看它飞",
+        "chance": 1.0,
+        "successConsequences": {
+          "smarts": 1,
+          "comprehension": 2
+        },
+        "failureConsequences": {}
+      }
+    ],
+    "followUp": "evt2_c02_kite_maker"
+  },
+  {
+    "id": "evt2_c02_kite_maker",
+    "category": "CHILDHOOD",
+    "titleEn": "The Kite Maker Returns",
+    "titleAr": "صانع الطائرات يعود",
+    "titleZh": "扎风筝的人回来了",
+    "descriptionEn": "The old kite maker returned to the village and remembered you at once. He offered to teach you to tie bamboo and build your own kite.",
+    "descriptionAr": "عاد صانع الطائرات العجوز إلى القرية، وتذكّرك فوراً. عرض أن يعلّمك كيف تربط القصب وتصنع طائرتك بنفسك.",
+    "descriptionZh": "扎风筝的老人回到村里，一眼认出了你，提出教你绑竹骨、亲手做一只风筝。",
+    "minAge": 5,
+    "maxAge": 8,
+    "conditions": {},
+    "choices": [
+      {
+        "textEn": "Learn the craft patiently",
+        "textAr": "تعلّم الصنعة بصبر",
+        "textZh": "耐心学手艺",
+        "chance": 0.85,
+        "successConsequences": {
+          "smarts": 2,
+          "comprehension": 3
+        },
+        "failureConsequences": {
+          "smarts": 1
+        }
+      },
+      {
+        "textEn": "Make one for your younger sibling",
+        "textAr": "اصنع واحدة لأخيك الأصغر",
+        "textZh": "给弟弟妹妹做一只",
+        "chance": 0.9,
+        "successConsequences": {
+          "karma": 3,
+          "charisma": 1,
+          "relationshipDelta": 6,
+          "relationshipType": "SIBLING"
+        },
+        "failureConsequences": {
+          "wealth": -5
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_c03_puppy",
+    "category": "SOCIAL",
+    "titleEn": "A Puppy at the Door",
+    "titleAr": "جرو عند الباب",
+    "titleZh": "门口的小狗",
+    "descriptionEn": "On a cold morning you found a small puppy shivering at the door, looking up at you with wide eyes.",
+    "descriptionAr": "في صباح بارد وجدت جرواً صغيراً يرتجف عند باب البيت، ينظر إليك بعينين واسعتين.",
+    "descriptionZh": "一个寒冷的清晨，你发现一只小狗在门口发抖，睁着大眼睛望着你。",
+    "minAge": 5,
+    "maxAge": 6,
+    "conditions": {
+      "forbiddenFlag": "evt2_done_c03_puppy"
+    },
+    "choices": [
+      {
+        "textEn": "Feed it and hide it in the shed",
+        "textAr": "أطعمه وخبّئه في الحظيرة",
+        "textZh": "喂它，把它藏进柴房",
+        "chance": 0.85,
+        "successConsequences": {
+          "karma": 4,
+          "addFlags": [
+            "evt2_flag_puppy_friend",
+            "evt2_done_c03_puppy"
+          ]
+        },
+        "failureConsequences": {
+          "health": -2,
+          "addFlags": [
+            "evt2_flag_puppy_friend",
+            "evt2_done_c03_puppy"
+          ]
+        }
+      },
+      {
+        "textEn": "Look for its owner in the village",
+        "textAr": "ابحث عن صاحبه في القرية",
+        "textZh": "在村里寻找它的主人",
+        "chance": 0.75,
+        "successConsequences": {
+          "karma": 3,
+          "reputation": 1,
+          "addFlags": [
+            "evt2_done_c03_puppy"
+          ]
+        },
+        "failureConsequences": {
+          "charisma": -1,
+          "addFlags": [
+            "evt2_done_c03_puppy"
+          ]
+        }
+      },
+      {
+        "textEn": "Leave it and go play",
+        "textAr": "اتركه وامضِ إلى لعبك",
+        "textZh": "不管它，去玩耍",
+        "chance": 1.0,
+        "successConsequences": {
+          "karma": -3,
+          "addFlags": [
+            "evt2_done_c03_puppy"
+          ]
+        },
+        "failureConsequences": {}
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_c04_bully",
+    "category": "SOCIAL",
+    "titleEn": "The New Boy",
+    "titleAr": "الولد الجديد",
+    "titleZh": "新来的孩子",
+    "descriptionEn": "A new boy came to the village, and the biggest lad mocks and shoves him whenever he passes the well.",
+    "descriptionAr": "وصل ولد جديد إلى القرية، وصار أكبر الأولاد يسخر منه ويدفعه كلما مرّ قرب البئر.",
+    "descriptionZh": "村里来了个新孩子，个头最大的男孩每次在井边遇见他都要嘲笑推搡。",
+    "minAge": 6,
+    "maxAge": 8,
+    "conditions": {
+      "forbiddenFlag": "evt2_done_c04_bully"
+    },
+    "choices": [
+      {
+        "textEn": "Step between them and say enough",
+        "textAr": "قف بينهما وقل كفى",
+        "textZh": "挡在中间说够了",
+        "chance": 0.65,
+        "successConsequences": {
+          "charisma": 2,
+          "reputation": 2,
+          "addFlags": [
+            "evt2_flag_rival_childhood",
+            "evt2_done_c04_bully"
+          ],
+          "relationshipDelta": 8,
+          "relationshipType": "FRIEND"
+        },
+        "failureConsequences": {
+          "health": -5,
+          "addFlags": [
+            "evt2_flag_rival_childhood",
+            "evt2_done_c04_bully"
+          ]
+        }
+      },
+      {
+        "textEn": "Quietly befriend the new boy",
+        "textAr": "صاحب الولد الجديد بهدوء",
+        "textZh": "悄悄和新孩子做朋友",
+        "chance": 0.9,
+        "successConsequences": {
+          "karma": 3,
+          "relationshipDelta": 8,
+          "relationshipType": "FRIEND",
+          "addFlags": [
+            "evt2_done_c04_bully"
+          ]
+        },
+        "failureConsequences": {
+          "charisma": -1,
+          "addFlags": [
+            "evt2_done_c04_bully"
+          ]
+        }
+      },
+      {
+        "textEn": "Watch from afar",
+        "textAr": "تفرّج من بعيد",
+        "textZh": "远远看着",
+        "chance": 1.0,
+        "successConsequences": {
+          "karma": -2,
+          "addFlags": [
+            "evt2_done_c04_bully"
+          ]
+        },
+        "failureConsequences": {}
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_c05_medicine",
+    "category": "HEALTH",
+    "titleEn": "The Bitter Medicine",
+    "titleAr": "الدواء المرّ",
+    "titleZh": "苦药",
+    "descriptionEn": "A fever took you, and your mother brewed a bitter herbal soup, saying drinking it all would put you back on your feet tomorrow.",
+    "descriptionAr": "أصابتك حمّى، فأعدّت أمك حساء أعشاب مرّاً وقالت إن شربه كاملاً سيجعلك تقف على قدميك غداً.",
+    "descriptionZh": "你发了烧，母亲熬了一碗苦草药汤，说喝完明天就能下地。",
+    "minAge": 5,
+    "maxAge": 6,
+    "conditions": {},
+    "choices": [
+      {
+        "textEn": "Drink it all without complaint",
+        "textAr": "اشربه كاملاً دون تذمّر",
+        "textZh": "一口气喝完不抱怨",
+        "chance": 0.9,
+        "successConsequences": {
+          "health": 3,
+          "addFlags": [
+            "evt2_flag_herb_taste"
+          ]
+        },
+        "failureConsequences": {
+          "health": 1,
+          "addFlags": [
+            "evt2_flag_herb_taste"
+          ]
+        }
+      },
+      {
+        "textEn": "Pretend to drink and pour it away",
+        "textAr": "تظاهر بالشرب واسكبه خفية",
+        "textZh": "假装喝，偷偷倒掉",
+        "chance": 0.6,
+        "successConsequences": {
+          "health": -4
+        },
+        "failureConsequences": {
+          "karma": -2,
+          "health": -2
+        }
+      },
+      {
+        "textEn": "Ask for honey to soften the bitterness",
+        "textAr": "اطلب عسلاً يخفف المرارة",
+        "textZh": "求一点蜂蜜压苦味",
+        "chance": 0.85,
+        "successConsequences": {
+          "health": 2,
+          "charisma": 1
+        },
+        "failureConsequences": {
+          "health": -1
+        }
+      }
+    ],
+    "followUp": "evt2_c06_herb_aunt"
+  },
+  {
+    "id": "evt2_c06_herb_aunt",
+    "category": "HEALTH",
+    "titleEn": "Your Aunt and Her Herbs",
+    "titleAr": "خالتك والأعشاب",
+    "titleZh": "姨母与草药",
+    "descriptionEn": "Your aunt noticed you no longer fear bitter herbs, so she took you to her small garden to teach you the names of useful plants.",
+    "descriptionAr": "لاحظت خالتك أنك لم تعد تخاف مرارة الأعشاب، فأخذتك إلى حديقتها الصغيرة تعلّمك أسماء النباتات النافعة.",
+    "descriptionZh": "姨母发现你不再怕草药的苦，便带你去她的小园子，教你认有用的草木。",
+    "minAge": 6,
+    "maxAge": 9,
+    "conditions": {},
+    "choices": [
+      {
+        "textEn": "Memorize every herb name",
+        "textAr": "احفظ أسماء الأعشاب كلها",
+        "textZh": "把草药名字都记住",
+        "chance": 0.8,
+        "successConsequences": {
+          "smarts": 2,
+          "comprehension": 3,
+          "addItems": [
+            "herb_spirit"
+          ]
+        },
+        "failureConsequences": {
+          "smarts": 1
+        }
+      },
+      {
+        "textEn": "Plant a small row yourself",
+        "textAr": "ازرع صفاً صغيراً بنفسك",
+        "textZh": "亲手种一小畦",
+        "chance": 0.85,
+        "successConsequences": {
+          "health": 2,
+          "karma": 2,
+          "addFlags": [
+            "evt2_flag_herb_garden"
+          ]
+        },
+        "failureConsequences": {
+          "health": -2
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_c07_old_book",
+    "category": "KNOWLEDGE",
+    "titleEn": "Grandfather’s Picture Book",
+    "titleAr": "كتاب الجد المصوّر",
+    "titleZh": "爷爷的图册",
+    "descriptionEn": "In an old chest you found a worn book full of drawings of men moving in strange stances, with lines and arrows beside each figure.",
+    "descriptionAr": "في صندوق قديم وجدت كتاباً مهترئاً مليئاً برسوم رجال يتحركون في أوضاع غريبة، وبجانب كل رسم خطوط وأسهم.",
+    "descriptionZh": "你在旧箱子里找到一本破旧的书，里面画着姿势奇特的人形，旁边还有线条箭头。",
+    "minAge": 6,
+    "maxAge": 9,
+    "conditions": {
+      "forbiddenFlag": "evt2_done_c07_old_book"
+    },
+    "choices": [
+      {
+        "textEn": "Study the drawings and copy them",
+        "textAr": "ادرس الرسوم وحاول تقليدها",
+        "textZh": "研究图画并模仿",
+        "chance": 0.75,
+        "successConsequences": {
+          "comprehension": 4,
+          "qi": 2,
+          "addFlags": [
+            "evt2_flag_old_book",
+            "evt2_done_c07_old_book"
+          ]
+        },
+        "failureConsequences": {
+          "health": -3,
+          "addFlags": [
+            "evt2_flag_old_book",
+            "evt2_done_c07_old_book"
+          ]
+        }
+      },
+      {
+        "textEn": "Ask your grandfather about it",
+        "textAr": "اسأل جدك عن الكتاب",
+        "textZh": "向爷爷打听这本书",
+        "chance": 0.9,
+        "successConsequences": {
+          "smarts": 2,
+          "relationshipDelta": 6,
+          "relationshipType": "FAMILY",
+          "addFlags": [
+            "evt2_flag_old_book",
+            "evt2_done_c07_old_book"
+          ]
+        },
+        "failureConsequences": {
+          "smarts": 1,
+          "addFlags": [
+            "evt2_done_c07_old_book"
+          ]
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_c08_stream",
+    "category": "ADVENTURE",
+    "titleEn": "Stones Across the Stream",
+    "titleAr": "حجارة الجدول",
+    "titleZh": "溪中石",
+    "descriptionEn": "After the rain the stream grew wider and the stepping stones are under water. Your friends wait on the far bank.",
+    "descriptionAr": "بعد المطر صار الجدول أوسع، والحجارة التي تعبر عليها كل يوم غمرها الماء. أصدقاؤك ينتظرونك على الضفة الأخرى.",
+    "descriptionZh": "雨后溪水涨宽，平日踩的石头都淹没了，朋友们在对岸等你。",
+    "minAge": 7,
+    "maxAge": 9,
+    "conditions": {},
+    "choices": [
+      {
+        "textEn": "Leap from stone to stone",
+        "textAr": "اقفز من حجر إلى حجر",
+        "textZh": "在石头间跳跃过去",
+        "chance": 0.7,
+        "successConsequences": {
+          "health": 2,
+          "charisma": 1
+        },
+        "failureConsequences": {
+          "health": -6
+        }
+      },
+      {
+        "textEn": "Take off your shoes and wade",
+        "textAr": "اخلع حذاءك وخض الماء",
+        "textZh": "脱鞋涉水而过",
+        "chance": 0.9,
+        "successConsequences": {
+          "health": 1,
+          "karma": 1
+        },
+        "failureConsequences": {
+          "health": -3
+        }
+      },
+      {
+        "textEn": "Build a bridge of branches",
+        "textAr": "اصنع جسراً من الأغصان",
+        "textZh": "用树枝搭一座桥",
+        "chance": 0.8,
+        "successConsequences": {
+          "smarts": 2,
+          "reputation": 1,
+          "relationshipDelta": 5,
+          "relationshipType": "FRIEND"
+        },
+        "failureConsequences": {
+          "health": -2
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_c09_market_lost",
+    "category": "CHILDHOOD",
+    "titleEn": "Lost in the Market",
+    "titleAr": "ضائع في السوق",
+    "titleZh": "在集市走失",
+    "descriptionEn": "In the market crowd your mother’s hand slipped from yours for a moment, and when you turned she was gone. Noise and color surround you.",
+    "descriptionAr": "في زحام السوق أفلتت يد أمك لحظة، وحين التفتّ لم تجدها. الأصوات والألوان تحيط بك من كل جهة.",
+    "descriptionZh": "集市拥挤，你一时松开了母亲的手，回头便不见了她，四周全是声响与色彩。",
+    "minAge": 4,
+    "maxAge": 7,
+    "conditions": {},
+    "choices": [
+      {
+        "textEn": "Stay put and call her name",
+        "textAr": "قف مكانك ونادِ اسمها",
+        "textZh": "站在原地喊她的名字",
+        "chance": 0.85,
+        "successConsequences": {
+          "smarts": 1,
+          "charisma": 1
+        },
+        "failureConsequences": {
+          "health": -2
+        }
+      },
+      {
+        "textEn": "Ask a stall keeper for help",
+        "textAr": "اطلب مساعدة صاحب كشك",
+        "textZh": "向摊主求助",
+        "chance": 0.9,
+        "successConsequences": {
+          "charisma": 2,
+          "karma": 1
+        },
+        "failureConsequences": {
+          "wealth": -5
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_c10_coins",
+    "category": "WEALTH",
+    "titleEn": "Coins in the Dust",
+    "titleAr": "عملات في التراب",
+    "titleZh": "尘土中的铜钱",
+    "descriptionEn": "Playing near the candy stall you spotted a small pouch dropped by a passing merchant, coins glinting inside.",
+    "descriptionAr": "بينما تلعب قرب كشك الحلوى لمحت كيساً صغيراً سقط من تاجر عابر، وفيه عملات تلمع.",
+    "descriptionZh": "你在糖摊边玩耍时，看见一个过路商人掉下的小钱袋，里面的铜钱闪着光。",
+    "minAge": 8,
+    "maxAge": 11,
+    "conditions": {
+      "forbiddenFlag": "evt2_done_c10_coins"
+    },
+    "choices": [
+      {
+        "textEn": "Return the pouch to the merchant",
+        "textAr": "أعد الكيس إلى التاجر",
+        "textZh": "把钱袋还给商人",
+        "chance": 0.9,
+        "successConsequences": {
+          "karma": 5,
+          "reputation": 2,
+          "wealth": 15,
+          "addFlags": [
+            "evt2_done_c10_coins"
+          ]
+        },
+        "failureConsequences": {
+          "karma": 2,
+          "addFlags": [
+            "evt2_done_c10_coins"
+          ]
+        }
+      },
+      {
+        "textEn": "Keep the coins in secret",
+        "textAr": "احتفظ بالعملات سراً",
+        "textZh": "悄悄把钱留下",
+        "chance": 0.8,
+        "successConsequences": {
+          "wealth": 40,
+          "karma": -5,
+          "addFlags": [
+            "evt2_done_c10_coins"
+          ]
+        },
+        "failureConsequences": {
+          "reputation": -2,
+          "karma": -4,
+          "addFlags": [
+            "evt2_done_c10_coins"
+          ]
+        }
+      },
+      {
+        "textEn": "Share them with your siblings",
+        "textAr": "تقاسمها مع إخوتك",
+        "textZh": "和兄弟姐妹分了",
+        "chance": 0.85,
+        "successConsequences": {
+          "wealth": 15,
+          "relationshipDelta": 6,
+          "relationshipType": "SIBLING",
+          "karma": -2,
+          "addFlags": [
+            "evt2_done_c10_coins"
+          ]
+        },
+        "failureConsequences": {
+          "karma": -3,
+          "addFlags": [
+            "evt2_done_c10_coins"
+          ]
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_c11_storyteller",
+    "category": "REGION",
+    "titleEn": "The Traveling Storyteller",
+    "titleAr": "الحكواتي العابر",
+    "titleZh": "说书人",
+    "descriptionEn": "A traveling storyteller sat under the village tree telling of far cities, seas, and markets that never sleep, children around him unblinking.",
+    "descriptionAr": "جلس حكواتي عابر تحت شجرة القرية يحكي عن مدن بعيدة وبحار وأسواق لا تنام، والأطفال حوله لا يرمشون.",
+    "descriptionZh": "一位过路说书人坐在村口树下，讲远方的城、海和不夜的市集，孩子们围着他眼睛都不眨。",
+    "minAge": 6,
+    "maxAge": 7,
+    "conditions": {},
+    "choices": [
+      {
+        "textEn": "Listen to the very end",
+        "textAr": "استمع حتى آخر الحكاية",
+        "textZh": "听到故事讲完",
+        "chance": 0.9,
+        "successConsequences": {
+          "smarts": 2,
+          "comprehension": 2
+        },
+        "failureConsequences": {
+          "smarts": 1
+        }
+      },
+      {
+        "textEn": "Ask about the farthest place he saw",
+        "textAr": "اسأله عن أبعد مكان رآه",
+        "textZh": "问他去过最远的地方",
+        "chance": 0.85,
+        "successConsequences": {
+          "charisma": 2,
+          "smarts": 1
+        },
+        "failureConsequences": {
+          "charisma": -1
+        }
+      },
+      {
+        "textEn": "Help carry his bags for a coin",
+        "textAr": "ساعده في حمل أمتعته مقابل عملة",
+        "textZh": "帮他提行李换一枚铜钱",
+        "chance": 0.8,
+        "successConsequences": {
+          "wealth": 8,
+          "health": 1
+        },
+        "failureConsequences": {
+          "health": -2
+        }
+      }
+    ],
+    "followUp": "evt2_c12_retell"
+  },
+  {
+    "id": "evt2_c12_retell",
+    "category": "SOCIAL",
+    "titleEn": "Your Tale at the Festival",
+    "titleAr": "حكايتك في المهرجان",
+    "titleZh": "你在节庆上讲故事",
+    "descriptionEn": "At the village festival the elders asked you to retell the tale you heard, and young and old gathered around you.",
+    "descriptionAr": "في مهرجان القرية طلب منك الكبار أن تعيد الحكاية التي سمعتها، واجتمع حولك الصغار والكبار.",
+    "descriptionZh": "村里节庆上，长辈让你复述听过的故事，老少都围了过来。",
+    "minAge": 7,
+    "maxAge": 10,
+    "conditions": {},
+    "choices": [
+      {
+        "textEn": "Tell it boldly, adding your own touches",
+        "textAr": "احكِها بثقة وأضف من عندك",
+        "textZh": "自信地讲，还添上自己的想象",
+        "chance": 0.75,
+        "successConsequences": {
+          "charisma": 3,
+          "reputation": 2
+        },
+        "failureConsequences": {
+          "charisma": -2
+        }
+      },
+      {
+        "textEn": "Tell it exactly as you heard it",
+        "textAr": "احكِها كما سمعتها تماماً",
+        "textZh": "原样复述",
+        "chance": 0.9,
+        "successConsequences": {
+          "smarts": 2,
+          "reputation": 1
+        },
+        "failureConsequences": {
+          "charisma": -1
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_c13_breathing",
+    "category": "CULTIVATION",
+    "titleEn": "The Breathing Game",
+    "titleAr": "لعبة التنفس",
+    "titleZh": "呼吸游戏",
+    "descriptionEn": "Your older sibling taught you a game: sit still and breathe slowly until you feel a small warmth in your belly. Fighters begin this way, they say.",
+    "descriptionAr": "علّمك أخوك الأكبر لعبة: اجلس ساكناً وتنفس ببطء حتى تشعر بدفء صغير في بطنك. يقول إن المقاتلين يبدأون هكذا.",
+    "descriptionZh": "哥哥姐姐教你一个游戏：静坐慢呼吸，直到小腹微微发热。听说练武的人都是这样入门的。",
+    "minAge": 8,
+    "maxAge": 11,
+    "conditions": {},
+    "choices": [
+      {
+        "textEn": "Focus until you feel the warmth",
+        "textAr": "ركّز حتى تشعر بالدفء",
+        "textZh": "专注到感到暖意",
+        "chance": 0.7,
+        "successConsequences": {
+          "qi": 2,
+          "comprehension": 3,
+          "cultivationProgress": 8
+        },
+        "failureConsequences": {
+          "health": -2
+        }
+      },
+      {
+        "textEn": "Turn it into a silence contest",
+        "textAr": "حوّلها إلى مسابقة صمت",
+        "textZh": "变成静坐比赛",
+        "chance": 0.85,
+        "successConsequences": {
+          "charisma": 1,
+          "qi": 1,
+          "relationshipDelta": 4,
+          "relationshipType": "SIBLING"
+        },
+        "failureConsequences": {
+          "charisma": -1
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_c14_jar",
+    "category": "SOCIAL",
+    "titleEn": "The Neighbor’s Jar",
+    "titleAr": "جرّة الجارة",
+    "titleZh": "邻居的陶罐",
+    "descriptionEn": "Your ball broke the old neighbor’s jar and she does not know who did it. She sighs over the shards and the price of a new one.",
+    "descriptionAr": "كسرت كرتك جرّة الجارة العجوز وهي لا تعرف الفاعل. تنظر إلى الشظايا وتتنهد على ثمن جرّة جديدة.",
+    "descriptionZh": "你的球打碎了老邻居的陶罐，她不知道是谁干的，对着碎片叹气，愁新罐的价钱。",
+    "minAge": 7,
+    "maxAge": 10,
+    "conditions": {
+      "forbiddenFlag": "evt2_done_c14_jar"
+    },
+    "choices": [
+      {
+        "textEn": "Confess, apologize, offer help",
+        "textAr": "اعترف واعتذر واعرض المساعدة",
+        "textZh": "承认道歉并帮忙",
+        "chance": 0.9,
+        "successConsequences": {
+          "karma": 5,
+          "reputation": 2,
+          "addFlags": [
+            "evt2_flag_jar_truth",
+            "evt2_done_c14_jar"
+          ],
+          "relationshipDelta": 7,
+          "relationshipType": "ACQUAINTANCE"
+        },
+        "failureConsequences": {
+          "karma": 3,
+          "addFlags": [
+            "evt2_flag_jar_truth",
+            "evt2_done_c14_jar"
+          ]
+        }
+      },
+      {
+        "textEn": "Hide and say nothing",
+        "textAr": "اختبئ ولا تقل شيئاً",
+        "textZh": "躲起来什么也不说",
+        "chance": 0.8,
+        "successConsequences": {
+          "karma": -4,
+          "addFlags": [
+            "evt2_done_c14_jar"
+          ]
+        },
+        "failureConsequences": {
+          "reputation": -2,
+          "karma": -3,
+          "addFlags": [
+            "evt2_done_c14_jar"
+          ]
+        }
+      },
+      {
+        "textEn": "Blame the neighbors’ cat",
+        "textAr": "اتهم قطة الجيران",
+        "textZh": "赖到邻居的猫身上",
+        "chance": 0.6,
+        "successConsequences": {
+          "karma": -5,
+          "charisma": 1,
+          "addFlags": [
+            "evt2_done_c14_jar"
+          ]
+        },
+        "failureConsequences": {
+          "reputation": -3,
+          "karma": -4,
+          "addFlags": [
+            "evt2_done_c14_jar"
+          ]
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_c15_cave",
+    "category": "ADVENTURE",
+    "titleEn": "The Cave Behind the Falls",
+    "titleAr": "الكهف خلف الشلال",
+    "titleZh": "瀑布后的山洞",
+    "descriptionEn": "The children say a cave hides behind the small falls, its walls glinting in the dark. None of them has dared enter yet.",
+    "descriptionAr": "يقول الأولاد إن خلف الشلال الصغير كهفاً يلمع جداره في الظلام. لا أحد منهم تجرأ على الدخول بعد.",
+    "descriptionZh": "孩子们说小瀑布后有个山洞，洞壁在黑暗中发亮，还没人敢进去。",
+    "minAge": 9,
+    "maxAge": 11,
+    "conditions": {
+      "forbiddenFlag": "evt2_done_c15_cave"
+    },
+    "choices": [
+      {
+        "textEn": "Enter with a friend and a lamp",
+        "textAr": "ادخل مع صديقك ومصباح",
+        "textZh": "和朋友提着灯进去",
+        "chance": 0.7,
+        "successConsequences": {
+          "comprehension": 3,
+          "addItems": [
+            "herb_spirit"
+          ],
+          "relationshipDelta": 6,
+          "relationshipType": "FRIEND",
+          "addFlags": [
+            "evt2_done_c15_cave"
+          ]
+        },
+        "failureConsequences": {
+          "health": -7,
+          "addFlags": [
+            "evt2_done_c15_cave"
+          ]
+        }
+      },
+      {
+        "textEn": "Enter alone to prove your courage",
+        "textAr": "ادخل وحدك لتثبت شجاعتك",
+        "textZh": "独自进去证明勇气",
+        "chance": 0.6,
+        "successConsequences": {
+          "reputation": 2,
+          "charisma": 1,
+          "addFlags": [
+            "evt2_done_c15_cave"
+          ]
+        },
+        "failureConsequences": {
+          "health": -9,
+          "addFlags": [
+            "evt2_done_c15_cave"
+          ]
+        }
+      },
+      {
+        "textEn": "Tell the adults first",
+        "textAr": "أخبر الكبار أولاً",
+        "textZh": "先告诉大人",
+        "chance": 0.9,
+        "successConsequences": {
+          "karma": 3,
+          "smarts": 1,
+          "addFlags": [
+            "evt2_done_c15_cave"
+          ]
+        },
+        "failureConsequences": {
+          "reputation": -1,
+          "addFlags": [
+            "evt2_done_c15_cave"
+          ]
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_c16_fort",
+    "category": "CHILDHOOD",
+    "titleEn": "The Branch Fort",
+    "titleAr": "حصن الأغصان",
+    "titleZh": "树枝堡垒",
+    "descriptionEn": "You and your friends built a fort of branches and mats at the field’s edge, each with a corner and a banner.",
+    "descriptionAr": "بنيت مع أصدقائك حصناً من الأغصان والحصير على طرف الحقل، وصار لكل واحد منكم ركنه ورايته.",
+    "descriptionZh": "你和朋友们在田边用树枝草席搭了座堡垒，每人都有自己的角落和旗子。",
+    "minAge": 9,
+    "maxAge": 10,
+    "conditions": {},
+    "choices": [
+      {
+        "textEn": "Lead the building and assign tasks",
+        "textAr": "قدِ البناء ووزّع المهام",
+        "textZh": "指挥建造分配任务",
+        "chance": 0.85,
+        "successConsequences": {
+          "charisma": 2,
+          "addFlags": [
+            "evt2_flag_fort_friends"
+          ],
+          "relationshipDelta": 6,
+          "relationshipType": "FRIEND"
+        },
+        "failureConsequences": {
+          "charisma": -1,
+          "addFlags": [
+            "evt2_flag_fort_friends"
+          ]
+        }
+      },
+      {
+        "textEn": "Perfect the walls yourself",
+        "textAr": "تقنّن في تقوية الجدران",
+        "textZh": "专心加固墙壁",
+        "chance": 0.9,
+        "successConsequences": {
+          "smarts": 2,
+          "health": 1,
+          "addFlags": [
+            "evt2_flag_fort_friends"
+          ]
+        },
+        "failureConsequences": {
+          "health": -2,
+          "addFlags": [
+            "evt2_flag_fort_friends"
+          ]
+        }
+      }
+    ],
+    "followUp": "evt2_c17_fort_rain"
+  },
+  {
+    "id": "evt2_c17_fort_rain",
+    "category": "CHILDHOOD",
+    "titleEn": "Rain on the Fort",
+    "titleAr": "مطر على الحصن",
+    "titleZh": "堡垒遇雨",
+    "descriptionEn": "A rainstorm hit your little fort, the roof sagging while you all laughed and shouted inside.",
+    "descriptionAr": "هبّت عاصفة مطر على حصنكم الصغير، والسقف يتداعى وأنتم في الداخل تضحكون وتصرخون معاً.",
+    "descriptionZh": "一场暴雨袭来，小堡垒的屋顶塌了下来，你们在里面又笑又叫。",
+    "minAge": 10,
+    "maxAge": 13,
+    "conditions": {},
+    "choices": [
+      {
+        "textEn": "Fix the roof together in the rain",
+        "textAr": "أصلحوا السقف معاً تحت المطر",
+        "textZh": "一起冒雨修屋顶",
+        "chance": 0.8,
+        "successConsequences": {
+          "health": 2,
+          "relationshipDelta": 7,
+          "relationshipType": "FRIEND",
+          "charisma": 1
+        },
+        "failureConsequences": {
+          "health": -4
+        }
+      },
+      {
+        "textEn": "Run home and abandon it",
+        "textAr": "اهربوا إلى البيت واتركوه",
+        "textZh": "跑回家不管了",
+        "chance": 0.95,
+        "successConsequences": {
+          "health": 1
+        },
+        "failureConsequences": {
+          "charisma": -1
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_c18_plums",
+    "category": "WEALTH",
+    "titleEn": "Plums by the Road",
+    "titleAr": "خوخ على الطريق",
+    "titleZh": "路边卖李子",
+    "descriptionEn": "The plum tree in your yard overflowed, and your father let you sell the surplus by the road and keep part of the price.",
+    "descriptionAr": "امتلأت شجرة الخوخ في فناء بيتكم، فسمح لك أبوك أن تبيع الفائض على جانب الطريق وتحتفظ بجزء من الثمن.",
+    "descriptionZh": "院里的李子树结满了果，父亲让你把多余的拿到路边卖，卖的钱留一部分。",
+    "minAge": 10,
+    "maxAge": 11,
+    "conditions": {},
+    "choices": [
+      {
+        "textEn": "Sell at a fair price, smiling",
+        "textAr": "بع بسعر عادل وابتسم للعابرين",
+        "textZh": "公道价，笑着招呼路人",
+        "chance": 0.85,
+        "successConsequences": {
+          "wealth": 35,
+          "charisma": 2
+        },
+        "failureConsequences": {
+          "wealth": 10
+        }
+      },
+      {
+        "textEn": "Raise the price for rich passersby",
+        "textAr": "ارفع السعر وانتظر الأغنياء",
+        "textZh": "抬价等有钱人",
+        "chance": 0.6,
+        "successConsequences": {
+          "wealth": 60
+        },
+        "failureConsequences": {
+          "wealth": 5,
+          "charisma": -1
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_y01_dawn",
+    "category": "CULTIVATION",
+    "titleEn": "Dawn Training",
+    "titleAr": "تدريب الفجر",
+    "titleZh": "晨练",
+    "descriptionEn": "You began rising before the sun to hold horse stance and strike the air a hundred times. Neighbors think you odd, but your legs grow steadier.",
+    "descriptionAr": "بدأت تستيقظ قبل الشمس لتقف في وضعية الحصان وتضرب الهواء مئة مرة. جيرانك يظنونك غريباً، لكن ساقيك صارتا أثبت.",
+    "descriptionZh": "你开始天亮前起床扎马步、空击百拳。邻居觉得你怪，但你的腿越来越稳。",
+    "minAge": 12,
+    "maxAge": 14,
+    "conditions": {},
+    "choices": [
+      {
+        "textEn": "Keep every dawn without fail",
+        "textAr": "واصل كل فجر دون انقطاع",
+        "textZh": "每天清晨坚持不懈",
+        "chance": 0.8,
+        "successConsequences": {
+          "qi": 3,
+          "health": 2,
+          "cultivationProgress": 12
+        },
+        "failureConsequences": {
+          "health": -3
+        }
+      },
+      {
+        "textEn": "Invite a friend to train with you",
+        "textAr": "ادعُ صديقاً ليتدرب معك",
+        "textZh": "叫朋友一起练",
+        "chance": 0.85,
+        "successConsequences": {
+          "qi": 2,
+          "relationshipDelta": 6,
+          "relationshipType": "FRIEND"
+        },
+        "failureConsequences": {
+          "qi": 1
+        }
+      },
+      {
+        "textEn": "Ease off so you do not burn out",
+        "textAr": "خفف الحمل حتى لا تُنهك",
+        "textZh": "放慢节奏免得累垮",
+        "chance": 1.0,
+        "successConsequences": {
+          "health": 2
+        },
+        "failureConsequences": {}
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_y02_oath",
+    "category": "SOCIAL",
+    "titleEn": "An Oath Under the Pine",
+    "titleAr": "عهد تحت الصنوبر",
+    "titleZh": "松下之约",
+    "descriptionEn": "Under the hill pine you and your closest friend swore to stand by each other whatever the world becomes.",
+    "descriptionAr": "تحت صنوبرة التلة أقسمت أنت وأقرب أصدقائك أن يقف كل منكما بجانب الآخر مهما تغيّرت الدنيا.",
+    "descriptionZh": "在山丘松树下，你和最亲近的朋友立誓：无论世事如何变，都要彼此扶持。",
+    "minAge": 13,
+    "maxAge": 14,
+    "conditions": {
+      "forbiddenFlag": "evt2_done_y02_oath"
+    },
+    "choices": [
+      {
+        "textEn": "Seal it by exchanging small daggers",
+        "textAr": "اختم العهد بتبادل خنجرين صغيرين",
+        "textZh": "交换小刀为凭",
+        "chance": 0.9,
+        "successConsequences": {
+          "karma": 3,
+          "addFlags": [
+            "evt2_flag_oath_friend",
+            "evt2_done_y02_oath"
+          ],
+          "relationshipDelta": 10,
+          "relationshipType": "FRIEND"
+        },
+        "failureConsequences": {
+          "karma": 2,
+          "addFlags": [
+            "evt2_flag_oath_friend",
+            "evt2_done_y02_oath"
+          ]
+        }
+      },
+      {
+        "textEn": "Carve the oath into the bark",
+        "textAr": "اكتب العهد على لحاء الشجرة",
+        "textZh": "把誓言刻在树皮上",
+        "chance": 0.85,
+        "successConsequences": {
+          "charisma": 1,
+          "addFlags": [
+            "evt2_flag_oath_friend",
+            "evt2_done_y02_oath"
+          ],
+          "relationshipDelta": 9,
+          "relationshipType": "FRIEND"
+        },
+        "failureConsequences": {
+          "health": -2,
+          "addFlags": [
+            "evt2_flag_oath_friend",
+            "evt2_done_y02_oath"
+          ]
+        }
+      }
+    ],
+    "followUp": "evt2_y03_friend_trouble"
+  },
+  {
+    "id": "evt2_y03_friend_trouble",
+    "category": "SOCIAL",
+    "titleEn": "Your Friend in Trouble",
+    "titleAr": "صديقك في ورطة",
+    "titleZh": "朋友惹了麻烦",
+    "descriptionEn": "Your friend stands accused of stealing tools from the smithy and swears he is innocent. The village waits to see whom to believe.",
+    "descriptionAr": "اتُّهم صديقك بسرقة أدوات من ورشة الحدّاد، وهو يقسم أنه بريء. أهل القرية ينتظرون من يصدّقونه.",
+    "descriptionZh": "你的朋友被指控偷了铁匠铺的工具，他发誓自己清白，全村都在看该信谁。",
+    "minAge": 14,
+    "maxAge": 17,
+    "conditions": {},
+    "choices": [
+      {
+        "textEn": "Search for the real evidence",
+        "textAr": "ابحث عن الدليل الحقيقي",
+        "textZh": "寻找真正的证据",
+        "chance": 0.7,
+        "successConsequences": {
+          "smarts": 2,
+          "reputation": 2,
+          "relationshipDelta": 8,
+          "relationshipType": "FRIEND"
+        },
+        "failureConsequences": {
+          "reputation": -2
+        }
+      },
+      {
+        "textEn": "Speak for him before everyone",
+        "textAr": "اشهد لصالحه أمام الجميع",
+        "textZh": "当众为他作证",
+        "chance": 0.75,
+        "successConsequences": {
+          "charisma": 2,
+          "karma": 3,
+          "relationshipDelta": 9,
+          "relationshipType": "FRIEND"
+        },
+        "failureConsequences": {
+          "reputation": -3
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_y04_rematch",
+    "category": "COMBAT",
+    "titleEn": "An Old Score",
+    "titleAr": "مواجهة قديمة",
+    "titleZh": "旧账重提",
+    "descriptionEn": "Your childhood bully grew up boasting of his strength in the village square; seeing you, he laughed about the day at the well and challenged you before everyone.",
+    "descriptionAr": "كبر متنمّر طفولتك وصار يتباهى بقوته في ساحة القرية، وحين رآك ضحك وذكّرك بيوم البئر وتحدّاك أمام الجميع.",
+    "descriptionZh": "小时候欺负人的家伙长大了，在村口广场炫耀力气，见你便提起井边那天，当众向你挑战。",
+    "minAge": 14,
+    "maxAge": 16,
+    "conditions": {
+      "requiredFlag": "evt2_flag_rival_childhood",
+      "forbiddenFlag": "evt2_done_y04_rematch"
+    },
+    "choices": [
+      {
+        "textEn": "Accept the challenge calmly",
+        "textAr": "اقبل التحدي واثقاً",
+        "textZh": "沉着应战",
+        "chance": 0.65,
+        "successConsequences": {
+          "reputation": 3,
+          "qi": 2,
+          "relationshipDelta": -6,
+          "relationshipType": "RIVAL",
+          "addFlags": [
+            "evt2_done_y04_rematch"
+          ]
+        },
+        "failureConsequences": {
+          "health": -10,
+          "reputation": -1,
+          "addFlags": [
+            "evt2_done_y04_rematch"
+          ]
+        }
+      },
+      {
+        "textEn": "Offer a friendly bout, no grudges",
+        "textAr": "اعرض مصارعة ودّية بلا ضغينة",
+        "textZh": "提议友好切磋，不记仇",
+        "chance": 0.8,
+        "successConsequences": {
+          "charisma": 2,
+          "karma": 3,
+          "relationshipDelta": 5,
+          "relationshipType": "RIVAL",
+          "addFlags": [
+            "evt2_done_y04_rematch"
+          ]
+        },
+        "failureConsequences": {
+          "health": -6,
+          "addFlags": [
+            "evt2_done_y04_rematch"
+          ]
+        }
+      },
+      {
+        "textEn": "Ignore him and walk on",
+        "textAr": "تجاهله وامضِ",
+        "textZh": "不理他走开",
+        "chance": 0.9,
+        "successConsequences": {
+          "karma": 2,
+          "addFlags": [
+            "evt2_done_y04_rematch"
+          ]
+        },
+        "failureConsequences": {
+          "reputation": -2,
+          "addFlags": [
+            "evt2_done_y04_rematch"
+          ]
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_y05_book_sense",
+    "category": "KNOWLEDGE",
+    "titleEn": "The Drawings Speak",
+    "titleAr": "رسوم تتكلم",
+    "titleZh": "图画开口",
+    "descriptionEn": "You returned to your grandfather’s picture book with older eyes, and suddenly the lines and arrows made sense: a complete sword form, drawn step by step.",
+    "descriptionAr": "عدت إلى كتاب جدك المصوّر بعينين أكبر، فإذا بالخطوط والأسهم تصير فجأة واضحة: إنها حركات سيف كاملة مرسومة خطوة خطوة.",
+    "descriptionZh": "你长大些再看爷爷的图册，线条箭头忽然全通了：那是一套完整的剑法，一步步画得清清楚楚。",
+    "minAge": 12,
+    "maxAge": 15,
+    "conditions": {
+      "requiredFlag": "evt2_flag_old_book",
+      "forbiddenFlag": "evt2_done_y05_book_sense"
+    },
+    "choices": [
+      {
+        "textEn": "Practice the moves with a wooden stick",
+        "textAr": "تدرّب على الحركات بعصا خشبية",
+        "textZh": "用木棍练这些招式",
+        "chance": 0.75,
+        "successConsequences": {
+          "qi": 3,
+          "comprehension": 5,
+          "cultivationProgress": 15,
+          "learnTechniqueId": "tech2_azure_01",
+          "addFlags": [
+            "evt2_done_y05_book_sense"
+          ]
+        },
+        "failureConsequences": {
+          "health": -4,
+          "comprehension": 2,
+          "addFlags": [
+            "evt2_done_y05_book_sense"
+          ]
+        }
+      },
+      {
+        "textEn": "Copy the drawings into your own notebook",
+        "textAr": "انسخ الرسوم في دفترك الخاص",
+        "textZh": "把图抄进自己的本子",
+        "chance": 0.9,
+        "successConsequences": {
+          "smarts": 3,
+          "comprehension": 4,
+          "addFlags": [
+            "evt2_done_y05_book_sense"
+          ]
+        },
+        "failureConsequences": {
+          "smarts": 1,
+          "addFlags": [
+            "evt2_done_y05_book_sense"
+          ]
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_y06_map",
+    "category": "ADVENTURE",
+    "titleEn": "A Scrap of Map",
+    "titleAr": "قصاصة خريطة",
+    "titleZh": "地图残片",
+    "descriptionEn": "You bought a secondhand book from a peddler and found between its pages a leather scrap drawn with a stream, a hill, and a red mark.",
+    "descriptionAr": "اشتريت كتاباً مستعملاً من بائع متجول، فوجدت بين صفحاته قصاصة جلد مرسوماً عليها جدول وتلة وعلامة حمراء.",
+    "descriptionZh": "你从货郎手里买了本旧书，书页间夹着一块皮子，画着溪流、山丘和一个红记号。",
+    "minAge": 13,
+    "maxAge": 14,
+    "conditions": {
+      "forbiddenFlag": "evt2_done_y06_map"
+    },
+    "choices": [
+      {
+        "textEn": "Study the marks against the hills around you",
+        "textAr": "ادرس العلامات وقارنها بالتلال حولك",
+        "textZh": "对照周围山丘研究记号",
+        "chance": 0.8,
+        "successConsequences": {
+          "smarts": 2,
+          "addFlags": [
+            "evt2_flag_map_fragment",
+            "evt2_done_y06_map"
+          ]
+        },
+        "failureConsequences": {
+          "smarts": 1,
+          "addFlags": [
+            "evt2_flag_map_fragment",
+            "evt2_done_y06_map"
+          ]
+        }
+      },
+      {
+        "textEn": "Show the scrap to your adventurous friend",
+        "textAr": "أرِ القصاصة لصديقك المغامر",
+        "textZh": "给爱冒险的朋友看",
+        "chance": 0.85,
+        "successConsequences": {
+          "charisma": 1,
+          "addFlags": [
+            "evt2_flag_map_fragment",
+            "evt2_done_y06_map"
+          ],
+          "relationshipDelta": 5,
+          "relationshipType": "FRIEND"
+        },
+        "failureConsequences": {
+          "addFlags": [
+            "evt2_flag_map_fragment",
+            "evt2_done_y06_map"
+          ]
+        }
+      }
+    ],
+    "followUp": "evt2_y07_treasure"
+  },
+  {
+    "id": "evt2_y07_treasure",
+    "category": "ADVENTURE",
+    "titleEn": "At the Red Mark",
+    "titleAr": "عند العلامة الحمراء",
+    "titleZh": "红记号处",
+    "descriptionEn": "The scrap led you to a hill you know well, but the red mark points to a rock you never noticed, with a dark hollow beneath.",
+    "descriptionAr": "قادتك القصاصة إلى تلة تعرفها جيداً، لكن العلامة الحمراء تشير إلى صخرة لم تنتبه لها من قبل، تحتها فراغ مظلم.",
+    "descriptionZh": "残片把你带到一座熟悉的山丘，红记号却指向一块你从未留意的岩石，石下有个黑洞。",
+    "minAge": 14,
+    "maxAge": 17,
+    "conditions": {
+      "forbiddenFlag": "evt2_done_y07_treasure"
+    },
+    "choices": [
+      {
+        "textEn": "Dig carefully under the rock",
+        "textAr": "احفر بحذر تحت الصخرة",
+        "textZh": "小心挖开石下",
+        "chance": 0.7,
+        "successConsequences": {
+          "wealth": 180,
+          "addItems": [
+            "sword_iron"
+          ],
+          "comprehension": 2,
+          "addFlags": [
+            "evt2_done_y07_treasure"
+          ]
+        },
+        "failureConsequences": {
+          "health": -8,
+          "addFlags": [
+            "evt2_done_y07_treasure"
+          ]
+        }
+      },
+      {
+        "textEn": "Return with tools and a friend first",
+        "textAr": "عد بأدوات وصديق قبل الحفر",
+        "textZh": "先回去带工具和朋友",
+        "chance": 0.85,
+        "successConsequences": {
+          "wealth": 120,
+          "relationshipDelta": 6,
+          "relationshipType": "FRIEND",
+          "addFlags": [
+            "evt2_done_y07_treasure"
+          ]
+        },
+        "failureConsequences": {
+          "wealth": 30,
+          "addFlags": [
+            "evt2_done_y07_treasure"
+          ]
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_y08_injury",
+    "category": "HEALTH",
+    "titleEn": "A Swollen Knee",
+    "titleAr": "ركبة ملتهبة",
+    "titleZh": "膝盖肿了",
+    "descriptionEn": "After weeks of harsh training your knee swelled and aches at every step. The traveling doctor says: rest, or regret.",
+    "descriptionAr": "بعد أسابيع من التدريب القاسي تورّمت ركبتك وصارت تؤلمك مع كل خطوة. يقول الطبيب الجوال: الراحة أو الندم.",
+    "descriptionZh": "苦练数周后膝盖肿了起来，每走一步都疼。游医说：要么休息，要么后悔。",
+    "minAge": 12,
+    "maxAge": 14,
+    "conditions": {},
+    "choices": [
+      {
+        "textEn": "Rest a full week",
+        "textAr": "استرح أسبوعاً كاملاً",
+        "textZh": "整整休息一周",
+        "chance": 0.9,
+        "successConsequences": {
+          "health": 3,
+          "smarts": 1
+        },
+        "failureConsequences": {
+          "health": 1
+        }
+      },
+      {
+        "textEn": "Train through the pain",
+        "textAr": "تدرّب رغم الألم",
+        "textZh": "忍痛继续练",
+        "chance": 0.55,
+        "successConsequences": {
+          "qi": 3,
+          "cultivationProgress": 10
+        },
+        "failureConsequences": {
+          "health": -12
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_y09_errand",
+    "category": "WEALTH",
+    "titleEn": "First Wages",
+    "titleAr": "أول أجر",
+    "titleZh": "第一份工钱",
+    "descriptionEn": "A cloth merchant hired you to deliver parcels to nearby villages. On the last day a fellow runner asked to borrow half your wages until month’s end.",
+    "descriptionAr": "استأجرك تاجر أقمشة لتوصيل طرود إلى القرى المجاورة. في آخر يوم طلب منك زميل أن تقرضه نصف أجرك حتى آخر الشهر.",
+    "descriptionZh": "布商雇你给邻村送包裹。最后一天，一个同伴想借你一半工钱，月底还。",
+    "minAge": 14,
+    "maxAge": 16,
+    "conditions": {},
+    "choices": [
+      {
+        "textEn": "Lend it and note the debt with a witness",
+        "textAr": "أقرضه ودوّن الدين شاهداً",
+        "textZh": "借给他并请人作证记下",
+        "chance": 0.85,
+        "successConsequences": {
+          "karma": 3,
+          "addFlags": [
+            "evt2_flag_debt_owed"
+          ],
+          "relationshipDelta": 5,
+          "relationshipType": "ACQUAINTANCE"
+        },
+        "failureConsequences": {
+          "wealth": -20,
+          "addFlags": [
+            "evt2_flag_debt_owed"
+          ]
+        }
+      },
+      {
+        "textEn": "Decline and keep your wages",
+        "textAr": "اعتذر واحتفظ بأجرك",
+        "textZh": "婉拒，留着工钱",
+        "chance": 0.95,
+        "successConsequences": {
+          "wealth": 45
+        },
+        "failureConsequences": {
+          "charisma": -1
+        }
+      },
+      {
+        "textEn": "Lend only a quarter",
+        "textAr": "أقرضه ربع الأجر فقط",
+        "textZh": "只借四分之一",
+        "chance": 0.9,
+        "successConsequences": {
+          "wealth": 25,
+          "karma": 2,
+          "addFlags": [
+            "evt2_flag_debt_owed"
+          ]
+        },
+        "failureConsequences": {
+          "wealth": 10,
+          "addFlags": [
+            "evt2_flag_debt_owed"
+          ]
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_y10_dare",
+    "category": "CRIME",
+    "titleEn": "The Theft Dare",
+    "titleAr": "تحدّي السرقة",
+    "titleZh": "偷窃挑战",
+    "descriptionEn": "Older boys dared you to steal an ornate dagger from a market stall to prove you are no coward, laughing as they watch.",
+    "descriptionAr": "تحدّاك فتيان أكبر سناً أن تسرق خنجراً مزخرفاً من كشك في السوق لتثبت أنك لست جباناً، وهم يضحكون مترقّبين.",
+    "descriptionZh": "几个大孩子激你去集市摊子上偷一把花纹匕首，证明你不是胆小鬼，笑着等你动手。",
+    "minAge": 15,
+    "maxAge": 17,
+    "conditions": {
+      "forbiddenFlag": "evt2_done_y10_dare"
+    },
+    "choices": [
+      {
+        "textEn": "Refuse and walk away head high",
+        "textAr": "ارفض وامضِ مرفوع الرأس",
+        "textZh": "拒绝，昂首走开",
+        "chance": 0.85,
+        "successConsequences": {
+          "karma": 4,
+          "charisma": 2,
+          "addFlags": [
+            "evt2_done_y10_dare"
+          ]
+        },
+        "failureConsequences": {
+          "reputation": -2,
+          "addFlags": [
+            "evt2_done_y10_dare"
+          ]
+        }
+      },
+      {
+        "textEn": "Steal the dagger and show them",
+        "textAr": "اسرق الخنجر وأرِهم إياه",
+        "textZh": "偷来匕首给他们看",
+        "chance": 0.6,
+        "successConsequences": {
+          "reputation": 1,
+          "karma": -6,
+          "bountyDelta": 40,
+          "addFlags": [
+            "evt2_done_y10_dare"
+          ]
+        },
+        "failureConsequences": {
+          "karma": -5,
+          "bountyDelta": 80,
+          "prisonYears": 1,
+          "addFlags": [
+            "evt2_done_y10_dare"
+          ]
+        }
+      },
+      {
+        "textEn": "Warn the stall keeper of their plan",
+        "textAr": "أبلغ صاحب الكشك عن خطتهم",
+        "textZh": "提醒摊主他们的计划",
+        "chance": 0.8,
+        "successConsequences": {
+          "karma": 4,
+          "reputation": 2,
+          "addFlags": [
+            "evt2_done_y10_dare"
+          ]
+        },
+        "failureConsequences": {
+          "relationshipDelta": -8,
+          "relationshipType": "ENEMY",
+          "addFlags": [
+            "evt2_done_y10_dare"
+          ]
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_y11_crush",
+    "category": "SOCIAL",
+    "titleEn": "A Lantern at the Festival",
+    "titleAr": "فانوس في المهرجان",
+    "titleZh": "节庆的灯笼",
+    "descriptionEn": "At the lantern festival you talked and laughed with a young person from the next village until the last candles died, your heart beating faster than usual.",
+    "descriptionAr": "في مهرجان الفوانيس تبادلت الحديث والضحك مع شاب/فتاة من قرية مجاورة حتى انطفأت آخر الشموع، وقلبك يخفق أسرع من المعتاد.",
+    "descriptionZh": "灯会上，你和邻村的一个年轻人说说笑笑，直到最后一支蜡烛熄灭，心跳得比平时快。",
+    "minAge": 15,
+    "maxAge": 17,
+    "conditions": {
+      "forbiddenFlag": "evt2_done_y11_crush"
+    },
+    "choices": [
+      {
+        "textEn": "Gift a small lantern you made",
+        "textAr": "اهدِ فانوساً صغيراً من صنعك",
+        "textZh": "送一只亲手做的小灯笼",
+        "chance": 0.75,
+        "successConsequences": {
+          "charisma": 3,
+          "relationshipDelta": 9,
+          "relationshipType": "FRIEND",
+          "addFlags": [
+            "evt2_done_y11_crush"
+          ]
+        },
+        "failureConsequences": {
+          "charisma": -2,
+          "addFlags": [
+            "evt2_done_y11_crush"
+          ]
+        }
+      },
+      {
+        "textEn": "Write a short poem and send it",
+        "textAr": "اكتب قصيدة قصيرة وأرسلها",
+        "textZh": "写一首短诗送去",
+        "chance": 0.7,
+        "successConsequences": {
+          "smarts": 2,
+          "charisma": 2,
+          "relationshipDelta": 8,
+          "relationshipType": "FRIEND",
+          "addFlags": [
+            "evt2_done_y11_crush"
+          ]
+        },
+        "failureConsequences": {
+          "charisma": -2,
+          "addFlags": [
+            "evt2_done_y11_crush"
+          ]
+        }
+      },
+      {
+        "textEn": "Keep only a fine memory",
+        "textAr": "اكتفِ بذكرى جميلة",
+        "textZh": "只留一段美好回忆",
+        "chance": 1.0,
+        "successConsequences": {
+          "comprehension": 2,
+          "addFlags": [
+            "evt2_done_y11_crush"
+          ]
+        },
+        "failureConsequences": {}
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_y12_qi_scare",
+    "category": "CULTIVATION",
+    "titleEn": "A Stirring Gone Wrong",
+    "titleAr": "اضطراب الطاقة",
+    "titleZh": "气机紊乱",
+    "descriptionEn": "Mid-meditation the warmth in your belly suddenly raced, your chest tightened, and your hands shook. Something is wrong.",
+    "descriptionAr": "أثناء تأملك تسارع الدفء في بطنك فجأة وصار صدرك ضيّقاً ويداك ترتجفان. شيء ما ليس على ما يرام.",
+    "descriptionZh": "打坐时小腹的暖意突然乱窜，胸口发紧，双手发抖，出了岔子。",
+    "minAge": 14,
+    "maxAge": 16,
+    "conditions": {},
+    "choices": [
+      {
+        "textEn": "Stop and breathe slowly until calm",
+        "textAr": "توقف وتنفس ببطء حتى تهدأ",
+        "textZh": "停下慢呼吸直到平复",
+        "chance": 0.85,
+        "successConsequences": {
+          "comprehension": 4,
+          "health": 1
+        },
+        "failureConsequences": {
+          "health": -5
+        }
+      },
+      {
+        "textEn": "Force the energy through the blockage",
+        "textAr": "ادفع الطاقة بقوة لتخترق الحاجز",
+        "textZh": "强行冲开阻滞",
+        "chance": 0.5,
+        "successConsequences": {
+          "qi": 4,
+          "cultivationProgress": 20
+        },
+        "failureConsequences": {
+          "health": -14,
+          "qi": -2
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_y13_north_horse",
+    "category": "REGION",
+    "titleEn": "Horses of the Plains",
+    "titleAr": "خيول السهول",
+    "titleZh": "草原的马",
+    "descriptionEn": "Herders of the Northern Plains invited you to ride their short, strong horses, cold wind slapping your face over endless grass.",
+    "descriptionAr": "دعاك رعاة السهول الشمالية لركوب خيولهم القصيرة القوية، والريح الباردة تصفع وجهك والعشب يمتد بلا نهاية.",
+    "descriptionZh": "北原牧民邀你骑他们矮壮的马，冷风扑面，草原无边无际。",
+    "minAge": 12,
+    "maxAge": 15,
+    "conditions": {
+      "requiredRegion": "NORTHERN_PLAINS"
+    },
+    "choices": [
+      {
+        "textEn": "Ride at full gallop with them",
+        "textAr": "اركب بأقصى سرعة معهم",
+        "textZh": "和他们一起策马狂奔",
+        "chance": 0.7,
+        "successConsequences": {
+          "health": 2,
+          "charisma": 2,
+          "reputation": 1
+        },
+        "failureConsequences": {
+          "health": -8
+        }
+      },
+      {
+        "textEn": "Learn how they calm horses",
+        "textAr": "تعلّم كيف يهدّئون الخيل",
+        "textZh": "学他们如何驯马",
+        "chance": 0.85,
+        "successConsequences": {
+          "smarts": 2,
+          "comprehension": 3
+        },
+        "failureConsequences": {
+          "health": -3
+        }
+      },
+      {
+        "textEn": "Help milk mares and make cheese",
+        "textAr": "ساعدهم في حلب الفرس وصنع الجبن",
+        "textZh": "帮着挤马奶做奶酪",
+        "chance": 0.9,
+        "successConsequences": {
+          "health": 2,
+          "karma": 2,
+          "wealth": 20
+        },
+        "failureConsequences": {
+          "charisma": -1
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_y14_coast_tide",
+    "category": "REGION",
+    "titleEn": "Tide Pools",
+    "titleAr": "برك المدّ",
+    "titleZh": "潮汐池",
+    "descriptionEn": "As the Eastern Sea tide withdrew, rock pools appeared full of starfish and small crabs, and an old diver told of pearls in the deep.",
+    "descriptionAr": "عند انحسار مدّ البحر الشرقي ظهرت برك صخرية مليئة بنجوم البحر وسرطانات صغيرة، وغوّاص عجوز يحكي عن لؤلؤ في الأعماق.",
+    "descriptionZh": "东海退潮后，礁石池里满是海星小蟹，一位老潜水人讲着深海珍珠的故事。",
+    "minAge": 13,
+    "maxAge": 16,
+    "conditions": {
+      "requiredRegion": "COASTS"
+    },
+    "choices": [
+      {
+        "textEn": "Explore the pools carefully",
+        "textAr": "استكشف البرك بحذر",
+        "textZh": "小心探索礁石池",
+        "chance": 0.85,
+        "successConsequences": {
+          "smarts": 2,
+          "wealth": 25
+        },
+        "failureConsequences": {
+          "health": -4
+        }
+      },
+      {
+        "textEn": "Swim with the fishers’ children",
+        "textAr": "اسبح مع أولاد الصيادين",
+        "textZh": "和渔家孩子一起游泳",
+        "chance": 0.8,
+        "successConsequences": {
+          "health": 3,
+          "charisma": 1
+        },
+        "failureConsequences": {
+          "health": -5
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_y15_election",
+    "category": "POLITICS",
+    "titleEn": "Choosing a Village Head",
+    "titleAr": "انتخاب رئيس القرية",
+    "titleZh": "选村长",
+    "descriptionEn": "Two men contest the village headship, both pressing your family to declare support. Your father looks at you: your voice carries now.",
+    "descriptionAr": "تنافس رجلان على رئاسة القرية، وكلاهما يضغط على عائلتك لتعلن تأييدها. أبوك ينظر إليك: رأيك صار يُسمع الآن.",
+    "descriptionZh": "两人竞选村长，都逼你家表态。父亲看着你：你的话如今也有分量了。",
+    "minAge": 15,
+    "maxAge": 17,
+    "conditions": {},
+    "choices": [
+      {
+        "textEn": "Back the worthier man openly, with reasons",
+        "textAr": "ادعم الأصلح علناً واشرح سببك",
+        "textZh": "公开支持更贤者并说明理由",
+        "chance": 0.75,
+        "successConsequences": {
+          "charisma": 2,
+          "reputation": 2
+        },
+        "failureConsequences": {
+          "reputation": -2,
+          "relationshipDelta": -6,
+          "relationshipType": "ENEMY"
+        }
+      },
+      {
+        "textEn": "Propose a council of elders instead",
+        "textAr": "اقترح مجلساً من الشيوخ بدل فرد",
+        "textZh": "提议由长老会代替一人",
+        "chance": 0.65,
+        "successConsequences": {
+          "smarts": 3,
+          "reputation": 2
+        },
+        "failureConsequences": {
+          "charisma": -2
+        }
+      },
+      {
+        "textEn": "Stay neutral and uninvolved",
+        "textAr": "ابقَ محايداً ولا تتدخل",
+        "textZh": "保持中立不掺和",
+        "chance": 0.9,
+        "successConsequences": {
+          "karma": 1
+        },
+        "failureConsequences": {
+          "reputation": -1
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_y16_tournament",
+    "category": "COMBAT",
+    "titleEn": "The Youth Tournament",
+    "titleAr": "بطولة الشباب",
+    "titleZh": "少年比武",
+    "descriptionEn": "A youth tournament was announced in the next town, its prize an iron sword and a name called out in the market. Your friends push you to enter.",
+    "descriptionAr": "أُعلنت بطولة شباب في البلدة المجاورة، جائزتها سيف حديدي واسم يُنادى في السوق. أصدقاؤك يدفعونك للتسجيل.",
+    "descriptionZh": "邻镇举办少年比武，奖品是一把铁剑和在集市上扬名。朋友们推你去报名。",
+    "minAge": 15,
+    "maxAge": 16,
+    "conditions": {},
+    "choices": [
+      {
+        "textEn": "Enter and fight with all you have",
+        "textAr": "سجّل وقاتل بكل ما عندك",
+        "textZh": "报名全力一战",
+        "chance": 0.6,
+        "successConsequences": {
+          "reputation": 4,
+          "addItems": [
+            "sword_iron"
+          ],
+          "addFlags": [
+            "evt2_flag_tournament_name"
+          ]
+        },
+        "failureConsequences": {
+          "health": -10,
+          "reputation": 1,
+          "addFlags": [
+            "evt2_flag_tournament_name"
+          ]
+        }
+      },
+      {
+        "textEn": "Watch and learn the winners’ styles",
+        "textAr": "شاهد وتعلّم أساليب الفائزين",
+        "textZh": "观摩学习胜者的打法",
+        "chance": 0.9,
+        "successConsequences": {
+          "comprehension": 4,
+          "smarts": 1
+        },
+        "failureConsequences": {
+          "comprehension": 2
+        }
+      }
+    ],
+    "followUp": "evt2_y17_challenger"
+  },
+  {
+    "id": "evt2_y17_challenger",
+    "category": "SOCIAL",
+    "titleEn": "A Letter of Challenge",
+    "titleAr": "رسالة تحدٍّ",
+    "titleZh": "挑战书",
+    "descriptionEn": "A sealed letter arrived from a youth you never met: he heard your name and wants to duel at the old bridge in a month, no crowd, no hatred.",
+    "descriptionAr": "وصلتك رسالة مختومة من شاب لم تقابله: سمع باسمك ويريد مبارزتك عند الجسر القديم بعد شهر، بلا جمهور وبلا حقد.",
+    "descriptionZh": "一封封好的信送到：一个素未谋面的少年听说你的名字，想一个月后在老桥边与你切磋，无观众，无仇怨。",
+    "minAge": 16,
+    "maxAge": 19,
+    "conditions": {},
+    "choices": [
+      {
+        "textEn": "Accept and train in earnest",
+        "textAr": "اقبل وتمرّن بجدية",
+        "textZh": "接受并认真备战",
+        "chance": 0.7,
+        "successConsequences": {
+          "qi": 3,
+          "reputation": 2,
+          "relationshipDelta": 6,
+          "relationshipType": "RIVAL"
+        },
+        "failureConsequences": {
+          "health": -9,
+          "relationshipDelta": 4,
+          "relationshipType": "RIVAL"
+        }
+      },
+      {
+        "textEn": "Propose a friendly meeting and exchange of styles",
+        "textAr": "اعرض لقاءً ودياً وتبادل أساليب",
+        "textZh": "提议友好见面交流招式",
+        "chance": 0.8,
+        "successConsequences": {
+          "charisma": 2,
+          "comprehension": 3,
+          "relationshipDelta": 8,
+          "relationshipType": "RIVAL"
+        },
+        "failureConsequences": {
+          "reputation": -1
+        }
+      },
+      {
+        "textEn": "Decline politely, explaining your duties",
+        "textAr": "ارفض بأدب واشرح انشغالك",
+        "textZh": "礼貌婉拒说明忙碌",
+        "chance": 0.9,
+        "successConsequences": {
+          "karma": 2
+        },
+        "failureConsequences": {
+          "reputation": -2
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_y18_boar",
+    "category": "ADVENTURE",
+    "titleEn": "Night Watch over the Fields",
+    "titleAr": "حراسة الحقول ليلاً",
+    "titleZh": "夜守田地",
+    "descriptionEn": "The village set you to guard the cornfields at night after a great boar ruined part of the crop. You hear rustling approach in the dark.",
+    "descriptionAr": "كلّفك أهل القرية بحراسة حقول الذرة ليلاً بعد أن أفسد خنزير بري كبير جزءاً من المحصول. تسمع خشخشة تقترب في الظلام.",
+    "descriptionZh": "大野猪毁了部分庄稼，村里让你夜守玉米地。黑暗中传来窸窣声，越来越近。",
+    "minAge": 14,
+    "maxAge": 17,
+    "conditions": {},
+    "choices": [
+      {
+        "textEn": "Face the boar with your staff",
+        "textAr": "واجه الخنزير بعصاك",
+        "textZh": "持棍迎战野猪",
+        "chance": 0.65,
+        "successConsequences": {
+          "reputation": 3,
+          "wealth": 60,
+          "triggerCombatEncounterId": "enc_ravine_boar"
+        },
+        "failureConsequences": {
+          "health": -12
+        }
+      },
+      {
+        "textEn": "Make noise with fire and tins",
+        "textAr": "اصنع ضجيجاً بالنار والعلب",
+        "textZh": "用火和铁罐制造声响吓退它",
+        "chance": 0.85,
+        "successConsequences": {
+          "smarts": 2,
+          "reputation": 1
+        },
+        "failureConsequences": {
+          "health": -4
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_y19_exam",
+    "category": "KNOWLEDGE",
+    "titleEn": "The Academy Exam",
+    "titleAr": "امتحان الأكاديمية",
+    "titleZh": "书院考试",
+    "descriptionEn": "The town academy opened an exam for youths: calligraphy, arithmetic, old texts. Passing means a stipend and a wholly different road.",
+    "descriptionAr": "فتحت أكاديمية البلدة باب امتحان للشباب: خطّ وحساب ونصوص قديمة. النجاح يعني منحة وطريقاً مختلفاً تماماً.",
+    "descriptionZh": "镇上书院为少年开考：书法、算术、古籍。考中便有津贴，走上全然不同的路。",
+    "minAge": 15,
+    "maxAge": 17,
+    "conditions": {},
+    "choices": [
+      {
+        "textEn": "Study a full month and sit it",
+        "textAr": "ذاكر شهراً كاملاً وادخل",
+        "textZh": "苦读一月应考",
+        "chance": 0.7,
+        "successConsequences": {
+          "smarts": 4,
+          "reputation": 2,
+          "wealth": 80
+        },
+        "failureConsequences": {
+          "smarts": 2
+        }
+      },
+      {
+        "textEn": "Sit it unprepared to test yourself",
+        "textAr": "ادخل دون تحضير لاختبار نفسك",
+        "textZh": "不准备直接考，试试自己",
+        "chance": 0.5,
+        "successConsequences": {
+          "smarts": 2,
+          "comprehension": 2
+        },
+        "failureConsequences": {
+          "charisma": -2
+        }
+      },
+      {
+        "textEn": "Skip it and focus on training",
+        "textAr": "تجاهل الامتحان وركّز على التدريب",
+        "textZh": "放弃考试专注练武",
+        "chance": 0.95,
+        "successConsequences": {
+          "qi": 2
+        },
+        "failureConsequences": {
+          "smarts": -1
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_y20_forge",
+    "category": "WEALTH",
+    "titleEn": "The Smith’s Apprentice",
+    "titleAr": "صبي الحدّاد",
+    "titleZh": "铁匠学徒",
+    "descriptionEn": "You worked a month for the town smith pumping the bellows and hauling iron, but he paid half the agreed wage, blaming a slow market.",
+    "descriptionAr": "عملت شهراً عند حدّاد البلدة تنفخ الكير وتحمل الحديد، لكنه دفع لك نصف الأجر المتفق عليه متذرعاً بكساد السوق.",
+    "descriptionZh": "你在镇上铁匠铺干了一个月，拉风箱搬铁，他却只付一半工钱，说是生意不好。",
+    "minAge": 16,
+    "maxAge": 17,
+    "conditions": {},
+    "choices": [
+      {
+        "textEn": "Demand your due calmly and firmly",
+        "textAr": "طالب بحقك بهدوء وحزم",
+        "textZh": "冷静坚定地讨要工钱",
+        "chance": 0.7,
+        "successConsequences": {
+          "wealth": 70,
+          "charisma": 2
+        },
+        "failureConsequences": {
+          "wealth": 20,
+          "relationshipDelta": -6,
+          "relationshipType": "ACQUAINTANCE"
+        }
+      },
+      {
+        "textEn": "Accept, but ask to be taught smithing instead",
+        "textAr": "اقبل واطلب تعليمك الحدادة بدلاً من ذلك",
+        "textZh": "接受，但求他教你打铁",
+        "chance": 0.8,
+        "successConsequences": {
+          "smarts": 2,
+          "comprehension": 3,
+          "health": 1
+        },
+        "failureConsequences": {
+          "wealth": 20
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_y21_smuggler_box",
+    "category": "CRIME",
+    "titleEn": "The Sealed Box",
+    "titleAr": "الصندوق المختوم",
+    "titleZh": "密封的箱子",
+    "descriptionEn": "A stranger offered you good money to carry a sealed box to a far village without asking what is inside, his eyes never still.",
+    "descriptionAr": "عرض عليك رجل غريب مالاً كثيراً لتحمل صندوقاً مختوماً إلى قرية بعيدة دون أن تسأل عما فيه، وعيناه لا تستقران.",
+    "descriptionZh": "一个陌生人出高价让你把一只密封箱子送到远村，不许问里面是什么，他的眼睛一直躲闪。",
+    "minAge": 16,
+    "maxAge": 17,
+    "conditions": {
+      "forbiddenFlag": "evt2_done_y21_smuggler_box"
+    },
+    "choices": [
+      {
+        "textEn": "Refuse and walk away",
+        "textAr": "ارفض وابتعد",
+        "textZh": "拒绝走开",
+        "chance": 0.9,
+        "successConsequences": {
+          "karma": 4,
+          "addFlags": [
+            "evt2_done_y21_smuggler_box"
+          ]
+        },
+        "failureConsequences": {
+          "charisma": -1,
+          "addFlags": [
+            "evt2_done_y21_smuggler_box"
+          ]
+        }
+      },
+      {
+        "textEn": "Take the money and carry it",
+        "textAr": "اقبل المال واحمل الصندوق",
+        "textZh": "收钱送箱",
+        "chance": 0.75,
+        "successConsequences": {
+          "wealth": 150,
+          "karma": -4,
+          "addFlags": [
+            "evt2_flag_smuggler_contact",
+            "evt2_done_y21_smuggler_box"
+          ]
+        },
+        "failureConsequences": {
+          "bountyDelta": 60,
+          "karma": -3,
+          "addFlags": [
+            "evt2_flag_smuggler_contact",
+            "evt2_done_y21_smuggler_box"
+          ]
+        }
+      },
+      {
+        "textEn": "Pretend to accept and tell the guards",
+        "textAr": "تظاهر بالقبول وأبلغ الحراس",
+        "textZh": "假装答应，报告守卫",
+        "chance": 0.65,
+        "successConsequences": {
+          "karma": 5,
+          "reputation": 2,
+          "addFlags": [
+            "evt2_done_y21_smuggler_box"
+          ]
+        },
+        "failureConsequences": {
+          "health": -8,
+          "relationshipDelta": -8,
+          "relationshipType": "ENEMY",
+          "addFlags": [
+            "evt2_done_y21_smuggler_box"
+          ]
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_y22_dog",
+    "category": "SOCIAL",
+    "titleEn": "The Old Dog",
+    "titleAr": "الكلب العجوز",
+    "titleZh": "老狗",
+    "descriptionEn": "The puppy you rescued is now an old dog with a white muzzle, still waiting at the door each evening, tail wagging slowly.",
+    "descriptionAr": "الجرو الذي أنقذته صار كلباً عجوزاً أبيض الخطم، ما زال ينتظرك عند الباب كل مساء ويهز ذيله ببطء.",
+    "descriptionZh": "你救下的小狗如今已是白胡子的老狗，每天傍晚仍在门口等你，慢慢摇着尾巴。",
+    "minAge": 12,
+    "maxAge": 14,
+    "conditions": {
+      "requiredFlag": "evt2_flag_puppy_friend",
+      "forbiddenFlag": "evt2_done_y22_dog"
+    },
+    "choices": [
+      {
+        "textEn": "Make it a warm bed and its favorite food",
+        "textAr": "اصنع له فراشاً دافئاً وطعامه المفضل",
+        "textZh": "给它做暖窝和爱吃的食物",
+        "chance": 0.95,
+        "successConsequences": {
+          "karma": 4,
+          "health": 1,
+          "addFlags": [
+            "evt2_done_y22_dog"
+          ]
+        },
+        "failureConsequences": {
+          "karma": 2,
+          "addFlags": [
+            "evt2_done_y22_dog"
+          ]
+        }
+      },
+      {
+        "textEn": "Take it on a last walk to the hill",
+        "textAr": "خذه في نزهة أخيرة إلى التلة",
+        "textZh": "带它最后去一次山丘",
+        "chance": 0.9,
+        "successConsequences": {
+          "comprehension": 3,
+          "karma": 3,
+          "addFlags": [
+            "evt2_done_y22_dog"
+          ]
+        },
+        "failureConsequences": {
+          "health": -2,
+          "addFlags": [
+            "evt2_done_y22_dog"
+          ]
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_y23_azure_drill",
+    "category": "CULTIVATION",
+    "titleEn": "Azure Cloud Sword Drill",
+    "titleAr": "تمرين سيف السحابة",
+    "titleZh": "青云剑晨练",
+    "descriptionEn": "In the Azure Cloud Sect yard a senior brother corrected your grip and said: a light sword needs a lighter heart.",
+    "descriptionAr": "في ساحة طائفة السحابة الزرقاء صحّح لك أخ أكبر قبضتك على السيف وقال: السيف الخفيف يحتاج قلباً أخفّ.",
+    "descriptionZh": "青云派演武场上，师兄纠正你的握剑姿势，说：剑轻，心要更轻。",
+    "minAge": 14,
+    "maxAge": 17,
+    "conditions": {
+      "requiredSect": "sect_azure_cloud"
+    },
+    "choices": [
+      {
+        "textEn": "Repeat the move two hundred times",
+        "textAr": "أعد الحركة مئتي مرة حتى تستقيم",
+        "textZh": "把招式练二百遍至纯熟",
+        "chance": 0.75,
+        "successConsequences": {
+          "qi": 3,
+          "cultivationProgress": 14,
+          "learnTechniqueId": "tech2_azure_02"
+        },
+        "failureConsequences": {
+          "health": -5,
+          "cultivationProgress": 6
+        }
+      },
+      {
+        "textEn": "Ask what a lighter heart means",
+        "textAr": "اسأله عن معنى قلبه الأخفّ",
+        "textZh": "问他心更轻是什么意思",
+        "chance": 0.85,
+        "successConsequences": {
+          "comprehension": 4,
+          "relationshipDelta": 6,
+          "relationshipType": "MASTER"
+        },
+        "failureConsequences": {
+          "comprehension": 2
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_y24_recruiters",
+    "category": "POLITICS",
+    "titleEn": "Envoys of Two Sects",
+    "titleAr": "مبعوثا طائفتين",
+    "titleZh": "两派使者",
+    "descriptionEn": "In the town market envoys of two sects competed to recruit you after hearing your name, each promising a teacher and standing.",
+    "descriptionAr": "في سوق البلدة تنافس مبعوثا طائفتين على ضمّك بعد أن سمعا باسمك، وكل منهما يعدك بمعلّم ومكانة.",
+    "descriptionZh": "镇上集市里，两派使者听说你的名字，争相招揽，各自许诺师父与地位。",
+    "minAge": 17,
+    "maxAge": 18,
+    "conditions": {},
+    "choices": [
+      {
+        "textEn": "Hear both and compare terms",
+        "textAr": "استمع للاثنين وقارن الشروط",
+        "textZh": "听两边条件再比较",
+        "chance": 0.85,
+        "successConsequences": {
+          "smarts": 2,
+          "addFlags": [
+            "evt2_flag_recruiters"
+          ],
+          "reputation": 1
+        },
+        "failureConsequences": {
+          "charisma": -1,
+          "addFlags": [
+            "evt2_flag_recruiters"
+          ]
+        }
+      },
+      {
+        "textEn": "Insist on visiting both before deciding",
+        "textAr": "اشترط أن تزور الطائفتين قبل القرار",
+        "textZh": "要求先参观两派再决定",
+        "chance": 0.8,
+        "successConsequences": {
+          "charisma": 2,
+          "addFlags": [
+            "evt2_flag_recruiters"
+          ]
+        },
+        "failureConsequences": {
+          "reputation": -1,
+          "addFlags": [
+            "evt2_flag_recruiters"
+          ]
+        }
+      }
+    ],
+    "followUp": "evt2_a01_recruiter_return"
+  },
+  {
+    "id": "evt2_a01_recruiter_return",
+    "category": "POLITICS",
+    "titleEn": "The Envoy Returns",
+    "titleAr": "عودة المبعوث",
+    "titleZh": "使者再访",
+    "descriptionEn": "One of the sect envoys returned after a year, not to pressure you but to leave a teacher’s letter and an invitation with no obligation.",
+    "descriptionAr": "عاد أحد مبعوثي الطائفتين بعد عام، لا ليضغط عليك بل ليترك لك رسالة معلّم ويدعوك لزيارة بلا التزام.",
+    "descriptionZh": "一年后，一位使者再访，不为施压，只留下一封师父的信，邀你无拘束地去看看。",
+    "minAge": 18,
+    "maxAge": 21,
+    "conditions": {},
+    "choices": [
+      {
+        "textEn": "Accept the visit, eyes wide open",
+        "textAr": "اقبل الزيارة وافتح عينيك جيداً",
+        "textZh": "接受邀请，睁大眼睛看",
+        "chance": 0.85,
+        "successConsequences": {
+          "comprehension": 3,
+          "reputation": 1,
+          "relationshipDelta": 6,
+          "relationshipType": "MASTER"
+        },
+        "failureConsequences": {
+          "comprehension": 1
+        }
+      },
+      {
+        "textEn": "Thank him and ask for more time",
+        "textAr": "اشكره واطلب وقتاً أطول",
+        "textZh": "道谢并请求更多时间",
+        "chance": 0.9,
+        "successConsequences": {
+          "charisma": 1,
+          "karma": 1
+        },
+        "failureConsequences": {
+          "reputation": -1
+        }
+      },
+      {
+        "textEn": "Refuse for good and choose your free road",
+        "textAr": "ارفض نهائياً واختر طريقك الحر",
+        "textZh": "彻底拒绝，走自己的路",
+        "chance": 0.85,
+        "successConsequences": {
+          "comprehension": 2,
+          "qi": 1
+        },
+        "failureConsequences": {
+          "reputation": -2
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_a02_shop_share",
+    "category": "WEALTH",
+    "titleEn": "A Share in a Shop",
+    "titleAr": "حصة في دكان",
+    "titleZh": "店铺股份",
+    "descriptionEn": "A merchant friend offered you a share in a cloth shop he is opening in the great market, for small capital and your trusted name.",
+    "descriptionAr": "عرض عليك صديق تاجر حصة في دكان أقمشة يفتتحه في السوق الكبير، مقابل رأس مال صغير واسمك الذي يثق به الناس.",
+    "descriptionZh": "一位商人朋友邀你入股他在大集市新开的布店，出资不多，看重的是你可信的名声。",
+    "minAge": 19,
+    "maxAge": 21,
+    "conditions": {
+      "forbiddenFlag": "evt2_done_a02_shop_share"
+    },
+    "choices": [
+      {
+        "textEn": "Invest and help manage it",
+        "textAr": "استثمر وشارك في الإدارة",
+        "textZh": "出资并参与经营",
+        "chance": 0.75,
+        "successConsequences": {
+          "wealth": 120,
+          "addFlags": [
+            "evt2_flag_shop_share",
+            "evt2_done_a02_shop_share"
+          ],
+          "relationshipDelta": 6,
+          "relationshipType": "FRIEND"
+        },
+        "failureConsequences": {
+          "wealth": -80,
+          "addFlags": [
+            "evt2_flag_shop_share",
+            "evt2_done_a02_shop_share"
+          ]
+        }
+      },
+      {
+        "textEn": "Invest money only, no managing",
+        "textAr": "استثمر مالاً فقط دون إدارة",
+        "textZh": "只出钱不管事",
+        "chance": 0.8,
+        "successConsequences": {
+          "wealth": 60,
+          "addFlags": [
+            "evt2_flag_shop_share",
+            "evt2_done_a02_shop_share"
+          ]
+        },
+        "failureConsequences": {
+          "wealth": -50,
+          "addFlags": [
+            "evt2_flag_shop_share",
+            "evt2_done_a02_shop_share"
+          ]
+        }
+      }
+    ],
+    "followUp": "evt2_a03_shop_season"
+  },
+  {
+    "id": "evt2_a03_shop_season",
+    "category": "WEALTH",
+    "titleEn": "The Shop’s First Season",
+    "titleAr": "موسم الدكان الأول",
+    "titleZh": "店铺第一季",
+    "descriptionEn": "The shop’s first season ended: dead stock in one corner, loyal customers in another, and your partner awaits your call before the festival season.",
+    "descriptionAr": "انتهى موسم الدكان الأول: بضاعة راكدة في ركن، وزبائن أوفياء في ركن آخر، وشريكك ينتظر قرارك قبل موسم الأعياد.",
+    "descriptionZh": "店铺第一季结束：一角是滞销货，一角是老顾客，合伙人等你在节庆季前拿主意。",
+    "minAge": 20,
+    "maxAge": 24,
+    "conditions": {},
+    "choices": [
+      {
+        "textEn": "Discount the dead stock and refresh the display",
+        "textAr": "خفّض سعر الراكد وجدّد العرض",
+        "textZh": "降价清仓换陈列",
+        "chance": 0.8,
+        "successConsequences": {
+          "wealth": 200,
+          "smarts": 2
+        },
+        "failureConsequences": {
+          "wealth": -60
+        }
+      },
+      {
+        "textEn": "Bet on fine goods for the festivals",
+        "textAr": "راهن على بضاعة فاخرة للأعياد",
+        "textZh": "押注节庆高档货",
+        "chance": 0.6,
+        "successConsequences": {
+          "wealth": 420,
+          "reputation": 1
+        },
+        "failureConsequences": {
+          "wealth": -220
+        }
+      },
+      {
+        "textEn": "Sell your share and exit with a small profit",
+        "textAr": "بع حصتك واخرج بربح صغير",
+        "textZh": "卖掉股份小赚离场",
+        "chance": 0.85,
+        "successConsequences": {
+          "wealth": 150
+        },
+        "failureConsequences": {
+          "wealth": 40
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_a04_romance_meet",
+    "category": "SOCIAL",
+    "titleEn": "At the Market Well",
+    "titleAr": "عند بئر السوق",
+    "titleZh": "集市井边",
+    "descriptionEn": "At the market well you helped a young person carry water buckets, and courtesy turned into long talk of travel, books, and plans for life.",
+    "descriptionAr": "عند بئر السوق ساعدت شابة/شاباً في حمل دلاء الماء، فتحولت المجاملة إلى حديث طويل عن السفر والكتب وخطط الحياة.",
+    "descriptionZh": "集市井边，你帮一个年轻人提水，客套变成了长谈：旅行、书和人生打算。",
+    "minAge": 20,
+    "maxAge": 22,
+    "conditions": {
+      "forbiddenFlag": "evt2_done_a04_romance_meet"
+    },
+    "choices": [
+      {
+        "textEn": "Suggest meeting again at the teahouse",
+        "textAr": "اعرض لقاءً آخر في مقهى الشاي",
+        "textZh": "约在茶馆再见",
+        "chance": 0.75,
+        "successConsequences": {
+          "charisma": 3,
+          "relationshipDelta": 9,
+          "relationshipType": "LOVER",
+          "addFlags": [
+            "evt2_done_a04_romance_meet"
+          ]
+        },
+        "failureConsequences": {
+          "charisma": -2,
+          "addFlags": [
+            "evt2_done_a04_romance_meet"
+          ]
+        }
+      },
+      {
+        "textEn": "Gift a book you love, leaving the door open",
+        "textAr": "اهدِ كتاباً تحبه واترك الباب مفتوحاً",
+        "textZh": "送一本喜欢的书，留个念想",
+        "chance": 0.8,
+        "successConsequences": {
+          "smarts": 1,
+          "relationshipDelta": 8,
+          "relationshipType": "LOVER",
+          "addFlags": [
+            "evt2_done_a04_romance_meet"
+          ]
+        },
+        "failureConsequences": {
+          "wealth": -30,
+          "addFlags": [
+            "evt2_done_a04_romance_meet"
+          ]
+        }
+      }
+    ],
+    "followUp": "evt2_a05_romance_answer"
+  },
+  {
+    "id": "evt2_a05_romance_answer",
+    "category": "SOCIAL",
+    "titleEn": "An Answer to a Letter",
+    "titleAr": "جواب على رسالة",
+    "titleZh": "回信",
+    "descriptionEn": "A letter arrived in a hand you know well: few honest words asking if your heart is still at the market well, and whether you dream of a home together.",
+    "descriptionAr": "وصلتك رسالة بخطّ تعرفه جيداً: كلمات قليلة صادقة تسأل إن كان قلبك ما زال عند بئر السوق، وإن كنت تفكر في بيت يجمعكما.",
+    "descriptionZh": "一封熟悉字迹的信送到：寥寥数语，问你的心是否还在井边，是否想过一个共同的家。",
+    "minAge": 21,
+    "maxAge": 25,
+    "conditions": {
+      "forbiddenFlag": "evt2_done_a05_romance_answer"
+    },
+    "choices": [
+      {
+        "textEn": "Reply honestly and ask to meet the family",
+        "textAr": "ردّ بصدق واطلب لقاء الأهل",
+        "textZh": "坦诚回复，请求见家人",
+        "chance": 0.8,
+        "successConsequences": {
+          "charisma": 2,
+          "karma": 3,
+          "relationshipDelta": 10,
+          "relationshipType": "LOVER",
+          "addFlags": [
+            "evt2_done_a05_romance_answer"
+          ]
+        },
+        "failureConsequences": {
+          "charisma": -2,
+          "relationshipDelta": -4,
+          "relationshipType": "LOVER",
+          "addFlags": [
+            "evt2_done_a05_romance_answer"
+          ]
+        }
+      },
+      {
+        "textEn": "Ask for time to settle your affairs first",
+        "textAr": "اطلب مهلة لتستقر أمورك أولاً",
+        "textZh": "请求宽限，先安顿好自己",
+        "chance": 0.75,
+        "successConsequences": {
+          "smarts": 1,
+          "relationshipDelta": 3,
+          "relationshipType": "LOVER",
+          "addFlags": [
+            "evt2_done_a05_romance_answer"
+          ]
+        },
+        "failureConsequences": {
+          "relationshipDelta": -8,
+          "relationshipType": "LOVER",
+          "addFlags": [
+            "evt2_done_a05_romance_answer"
+          ]
+        }
+      },
+      {
+        "textEn": "Decline gently and set them free",
+        "textAr": "اعتذر بلطف وحرّر الطرف الآخر",
+        "textZh": "温和婉拒，放对方自由",
+        "chance": 0.9,
+        "successConsequences": {
+          "karma": 2,
+          "relationshipDelta": -6,
+          "relationshipType": "LOVER",
+          "addFlags": [
+            "evt2_done_a05_romance_answer"
+          ]
+        },
+        "failureConsequences": {
+          "karma": -1,
+          "addFlags": [
+            "evt2_done_a05_romance_answer"
+          ]
+        }
+      }
+    ],
+    "followUp": "evt2_a06_wedding"
+  },
+  {
+    "id": "evt2_a06_wedding",
+    "category": "SOCIAL",
+    "titleEn": "A Small Wedding Feast",
+    "titleAr": "وليمة صغيرة",
+    "titleZh": "小小喜宴",
+    "descriptionEn": "Family and friends gathered in a simple courtyard: modest dishes, much laughter, and a promise that the home stays open to whoever needs it.",
+    "descriptionAr": "اجتمع الأهل والأصدقاء في فناء بيت بسيط: أطباق متواضعة، وضحك كثير، ووعد بأن يكون البيت مفتوحاً لمن يحتاج.",
+    "descriptionZh": "亲友聚在朴素的院子里：菜肴简单，笑声很多，并许诺这个家永远为需要的人敞开。",
+    "minAge": 22,
+    "maxAge": 28,
+    "conditions": {
+      "forbiddenFlag": "evt2_done_a06_wedding"
+    },
+    "choices": [
+      {
+        "textEn": "Celebrate and share your joy with neighbors",
+        "textAr": "احتفل وشارك فرحتك مع الجيران",
+        "textZh": "庆祝并与邻里分享喜悦",
+        "chance": 0.9,
+        "successConsequences": {
+          "charisma": 3,
+          "karma": 3,
+          "relationshipDelta": 10,
+          "relationshipType": "SPOUSE",
+          "wealth": -60,
+          "addFlags": [
+            "evt2_done_a06_wedding"
+          ]
+        },
+        "failureConsequences": {
+          "wealth": -80,
+          "charisma": 1,
+          "addFlags": [
+            "evt2_done_a06_wedding"
+          ]
+        }
+      },
+      {
+        "textEn": "Save the coin; a family dinner is enough",
+        "textAr": "ادّخر المال واكتفِ بعشاء عائلي",
+        "textZh": "省下钱，只办家宴",
+        "chance": 0.95,
+        "successConsequences": {
+          "wealth": 40,
+          "relationshipDelta": 8,
+          "relationshipType": "SPOUSE",
+          "addFlags": [
+            "evt2_done_a06_wedding"
+          ]
+        },
+        "failureConsequences": {
+          "charisma": -1,
+          "addFlags": [
+            "evt2_done_a06_wedding"
+          ]
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_a07_rival_duel",
+    "category": "COMBAT",
+    "titleEn": "Duel at the Bridge",
+    "titleAr": "مبارزة الجسر",
+    "titleZh": "桥边比武",
+    "descriptionEn": "Your rival who wrote to you in youth is now a known name, and you finally met at the old bridge as promised, this time with a crowd.",
+    "descriptionAr": "منافسك الذي راسلك في شبابك صار اسماً معروفاً، والتقيتما أخيراً عند الجسر القديم كما وعدتما، والجمهور هذه المرة كثير.",
+    "descriptionZh": "少年时给你写信的对手如今已小有名气，你们终于如约在老桥相见，这次围观者众多。",
+    "minAge": 22,
+    "maxAge": 24,
+    "conditions": {},
+    "choices": [
+      {
+        "textEn": "Fight honorably to the end",
+        "textAr": "قاتل بنزاهة حتى النهاية",
+        "textZh": "堂堂正正战到底",
+        "chance": 0.65,
+        "successConsequences": {
+          "reputation": 4,
+          "qi": 2,
+          "relationshipDelta": 5,
+          "relationshipType": "RIVAL"
+        },
+        "failureConsequences": {
+          "health": -14,
+          "reputation": 1
+        }
+      },
+      {
+        "textEn": "Try a new style he has never seen",
+        "textAr": "جرّب أسلوباً جديداً لم يره",
+        "textZh": "使出他没见过的新招",
+        "chance": 0.6,
+        "successConsequences": {
+          "comprehension": 4,
+          "reputation": 3
+        },
+        "failureConsequences": {
+          "health": -12,
+          "comprehension": 2
+        }
+      }
+    ],
+    "followUp": "evt2_a08_rival_respect"
+  },
+  {
+    "id": "evt2_a08_rival_respect",
+    "category": "SOCIAL",
+    "titleEn": "Respect Between Rivals",
+    "titleAr": "احترام المنافسين",
+    "titleZh": "对手间的敬意",
+    "descriptionEn": "After the duel your rival began sending you tournament news and warnings of treacherous opponents; a strange, solid friendship grew between you.",
+    "descriptionAr": "بعد المبارزة صار منافسك يرسل إليك أخبار البطولات ويحذّرك من خصوم غادرين، وصارت بينكما صداقة غريبة متينة.",
+    "descriptionZh": "比武之后，对手开始给你寄赛事消息、提醒你提防阴险的敌人，你们之间生出一种奇特而牢固的友谊。",
+    "minAge": 23,
+    "maxAge": 27,
+    "conditions": {},
+    "choices": [
+      {
+        "textEn": "Exchange news and warnings in return",
+        "textAr": "بادله الأخبار والتحذيرات",
+        "textZh": "回赠消息与提醒",
+        "chance": 0.9,
+        "successConsequences": {
+          "smarts": 2,
+          "relationshipDelta": 8,
+          "relationshipType": "RIVAL",
+          "reputation": 1
+        },
+        "failureConsequences": {
+          "smarts": 1
+        }
+      },
+      {
+        "textEn": "Train together for a full week",
+        "textAr": "تدرّبا معاً أسبوعاً كاملاً",
+        "textZh": "一起练一周",
+        "chance": 0.8,
+        "successConsequences": {
+          "qi": 3,
+          "cultivationProgress": 14,
+          "relationshipDelta": 7,
+          "relationshipType": "RIVAL"
+        },
+        "failureConsequences": {
+          "health": -6
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_a09_smuggler_job",
+    "category": "CRIME",
+    "titleEn": "Another Job",
+    "titleAr": "عملية أخرى",
+    "titleZh": "又一桩活计",
+    "descriptionEn": "The sealed-box man returned with a bigger offer: escort a night caravan, ask nothing about its cargo, and the pay could buy a small house.",
+    "descriptionAr": "عاد إليك رجل الصندوق المختوم بعرض أكبر: مرافقة قافلة ليلية لا تسأل عن حمولتها، والأجر يكفي لشراء بيت صغير.",
+    "descriptionZh": "密封箱子的人又来了，出价更大：护送一支夜行商队，不问货物，报酬够买一间小屋。",
+    "minAge": 21,
+    "maxAge": 23,
+    "conditions": {
+      "requiredFlag": "evt2_flag_smuggler_contact"
+    },
+    "choices": [
+      {
+        "textEn": "Accept and escort the caravan",
+        "textAr": "اقبل ورافق القافلة",
+        "textZh": "接受并护送商队",
+        "chance": 0.7,
+        "successConsequences": {
+          "wealth": 500,
+          "karma": -6
+        },
+        "failureConsequences": {
+          "bountyDelta": 120,
+          "health": -10,
+          "karma": -4
+        }
+      },
+      {
+        "textEn": "Refuse and cut ties for good",
+        "textAr": "ارفض واقطع علاقتك به نهائياً",
+        "textZh": "拒绝并彻底断绝来往",
+        "chance": 0.85,
+        "successConsequences": {
+          "karma": 5,
+          "reputation": 1
+        },
+        "failureConsequences": {
+          "relationshipDelta": -8,
+          "relationshipType": "ENEMY"
+        }
+      },
+      {
+        "textEn": "Pretend to accept and tip off the guards",
+        "textAr": "تظاهر بالقبول ودلّ الحراس على الطريق",
+        "textZh": "假装接受，向守卫报信",
+        "chance": 0.65,
+        "successConsequences": {
+          "karma": 6,
+          "reputation": 3,
+          "wealth": 100
+        },
+        "failureConsequences": {
+          "health": -12,
+          "bountyDelta": -50
+        }
+      }
+    ],
+    "followUp": "evt2_a10_smuggler_price"
+  },
+  {
+    "id": "evt2_a10_smuggler_price",
+    "category": "CRIME",
+    "titleEn": "The Price of Silence",
+    "titleAr": "ثمن الصمت",
+    "titleZh": "沉默的代价",
+    "descriptionEn": "An unsigned letter reached you: those who know the night roads either stay silent and get paid, or talk and regret it. Coin was enclosed.",
+    "descriptionAr": "وصلتك رسالة بلا توقيع: من يعرف الطرق الليلية إما أن يصمت ويقبض، أو يتكلم ويندم. المال مرفق بالرسالة.",
+    "descriptionZh": "一封无名信送到：知道夜路的人，要么沉默收钱，要么开口后悔。信里附了钱。",
+    "minAge": 22,
+    "maxAge": 26,
+    "conditions": {},
+    "choices": [
+      {
+        "textEn": "Return the coin, silent, promising nothing",
+        "textAr": "أعد المال واصمت بلا وعود",
+        "textZh": "退回钱，沉默但不承诺",
+        "chance": 0.8,
+        "successConsequences": {
+          "karma": 4,
+          "reputation": 1
+        },
+        "failureConsequences": {
+          "relationshipDelta": -6,
+          "relationshipType": "ENEMY"
+        }
+      },
+      {
+        "textEn": "Take the coin and stay silent",
+        "textAr": "خذ المال واصمت",
+        "textZh": "收钱沉默",
+        "chance": 0.9,
+        "successConsequences": {
+          "wealth": 250,
+          "karma": -6
+        },
+        "failureConsequences": {
+          "bountyDelta": 60,
+          "karma": -5
+        }
+      },
+      {
+        "textEn": "Hand letter and coin to the guards",
+        "textAr": "سلّم الرسالة والمال للحراس",
+        "textZh": "把信和钱交给守卫",
+        "chance": 0.75,
+        "successConsequences": {
+          "karma": 6,
+          "reputation": 3,
+          "bountyDelta": -100
+        },
+        "failureConsequences": {
+          "health": -10
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_a11_lost_sword",
+    "category": "ADVENTURE",
+    "titleEn": "A Sword in the River",
+    "titleAr": "سيف في النهر",
+    "titleZh": "剑落河中",
+    "descriptionEn": "Crossing a rotten bridge, your sword slipped from its sheath into a deep, fast river. Divers say the current carries things to a far bend.",
+    "descriptionAr": "أثناء عبورك جسراً متهالكاً انزلق سيفك من غمده وسقط في نهر عميق سريع. الغوّاصون يقولون إن التيار يحمل الأشياء إلى منعطف بعيد.",
+    "descriptionZh": "过一座朽桥时，你的剑滑出鞘，落入深急的河中。潜水人说水流会把东西带到远处的河湾。",
+    "minAge": 24,
+    "maxAge": 26,
+    "conditions": {},
+    "choices": [
+      {
+        "textEn": "Hire divers and search a week",
+        "textAr": "استأجر غوّاصين وابحث أسبوعاً",
+        "textZh": "雇潜水人找一周",
+        "chance": 0.6,
+        "successConsequences": {
+          "addItems": [
+            "sword_iron"
+          ],
+          "reputation": 1,
+          "addFlags": [
+            "evt2_flag_lost_sword"
+          ]
+        },
+        "failureConsequences": {
+          "wealth": -120,
+          "addFlags": [
+            "evt2_flag_lost_sword"
+          ]
+        }
+      },
+      {
+        "textEn": "Buy a new sword and move on",
+        "textAr": "اشترِ سيفاً جديداً وامضِ",
+        "textZh": "买把新剑继续赶路",
+        "chance": 0.95,
+        "successConsequences": {
+          "wealth": -150,
+          "addItems": [
+            "sword_iron"
+          ]
+        },
+        "failureConsequences": {
+          "wealth": -180
+        }
+      },
+      {
+        "textEn": "Leave the sword to the river as a lesson",
+        "textAr": "اترك السيف للنهر واعتبره درساً",
+        "textZh": "把剑留给河流，当作教训",
+        "chance": 1.0,
+        "successConsequences": {
+          "comprehension": 3,
+          "addFlags": [
+            "evt2_flag_lost_sword"
+          ]
+        },
+        "failureConsequences": {}
+      }
+    ],
+    "followUp": "evt2_a12_sword_rumor"
+  },
+  {
+    "id": "evt2_a12_sword_rumor",
+    "category": "ADVENTURE",
+    "titleEn": "A Sword Sold in the Market",
+    "titleAr": "سيف يُباع في السوق",
+    "titleZh": "集市上卖的剑",
+    "descriptionEn": "You heard a junk dealer in the river town is selling a sword bearing a mark like your lost blade’s, priced cheaper than it should be.",
+    "descriptionAr": "سمعت أن بائع خردة في بلدة النهر يعرض سيفاً عليه علامة تشبه علامة سيفك المفقود، وسعره أرخص مما ينبغي.",
+    "descriptionZh": "听说河镇一个收破烂的在卖一把剑，剑上记号像你丢失的那把，价钱便宜得不正常。",
+    "minAge": 25,
+    "maxAge": 29,
+    "conditions": {},
+    "choices": [
+      {
+        "textEn": "Go and check yourself",
+        "textAr": "اذهب وتحقق بنفسك",
+        "textZh": "亲自去核实",
+        "chance": 0.75,
+        "successConsequences": {
+          "addItems": [
+            "sword_iron"
+          ],
+          "karma": 2
+        },
+        "failureConsequences": {
+          "wealth": -60
+        }
+      },
+      {
+        "textEn": "Buy it without questions",
+        "textAr": "اشترِه دون أسئلة",
+        "textZh": "不问来历买下",
+        "chance": 0.85,
+        "successConsequences": {
+          "wealth": -70,
+          "addItems": [
+            "sword_iron"
+          ]
+        },
+        "failureConsequences": {
+          "wealth": -90
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_a13_sect_mission",
+    "category": "POLITICS",
+    "titleEn": "A Sect Mission",
+    "titleAr": "مهمة الطائفة",
+    "titleZh": "门派任务",
+    "descriptionEn": "The Azure Cloud Sect charged you with escorting its delegation to the sect council and carrying sensitive letters that must not fall into strange hands.",
+    "descriptionAr": "كلّفتك طائفة السحابة الزرقاء بمرافقة وفدها إلى مجلس الطوائف، وحمل رسائل حساسة لا ينبغي أن تقع في يد غريبة.",
+    "descriptionZh": "青云派派你护送使团去参加门派大会，并携带不能落入外人之手的密信。",
+    "minAge": 23,
+    "maxAge": 25,
+    "conditions": {
+      "requiredSect": "sect_azure_cloud"
+    },
+    "choices": [
+      {
+        "textEn": "Guard the letters with your eyes the whole way",
+        "textAr": "احرس الرسائل بعينيك طوال الطريق",
+        "textZh": "全程盯紧密信",
+        "chance": 0.8,
+        "successConsequences": {
+          "reputation": 3,
+          "qi": 1
+        },
+        "failureConsequences": {
+          "health": -8,
+          "reputation": -2
+        }
+      },
+      {
+        "textEn": "Secretly copy the letters as insurance",
+        "textAr": "انسخ الرسائل سراً احتياطاً",
+        "textZh": "偷偷抄一份以防万一",
+        "chance": 0.65,
+        "successConsequences": {
+          "smarts": 3,
+          "karma": -3
+        },
+        "failureConsequences": {
+          "reputation": -4,
+          "karma": -3
+        }
+      },
+      {
+        "textEn": "Propose a shortcut through the hills",
+        "textAr": "اقترح طريقاً مختصراً عبر التلال",
+        "textZh": "提议走山丘捷径",
+        "chance": 0.7,
+        "successConsequences": {
+          "comprehension": 2,
+          "reputation": 2
+        },
+        "failureConsequences": {
+          "health": -7
+        }
+      }
+    ],
+    "followUp": "evt2_a14_mission_report"
+  },
+  {
+    "id": "evt2_a14_mission_report",
+    "category": "POLITICS",
+    "titleEn": "Report Before the Elders",
+    "titleAr": "تقرير أمام الشيوخ",
+    "titleZh": "向长老汇报",
+    "descriptionEn": "On your return the sect elders demanded a full report: who said what at the council, who allied with whom, and where the next betrayal brews.",
+    "descriptionAr": "بعد عودتك طلب شيوخ الطائفة تقريراً كاملاً: من قال ماذا في المجلس، ومن تحالف مع من، وأين تكمن الخيانة القادمة.",
+    "descriptionZh": "回来后，门派长老要你完整汇报：大会上谁说了什么，谁与谁结盟，下一次背叛在何处酝酿。",
+    "minAge": 24,
+    "maxAge": 28,
+    "conditions": {},
+    "choices": [
+      {
+        "textEn": "Give a precise report, no exaggeration",
+        "textAr": "قدّم تقريراً دقيقاً بلا مبالغة",
+        "textZh": "如实汇报，不夸大",
+        "chance": 0.85,
+        "successConsequences": {
+          "reputation": 3,
+          "smarts": 2
+        },
+        "failureConsequences": {
+          "reputation": -1
+        }
+      },
+      {
+        "textEn": "Hide what might spark a sect war",
+        "textAr": "أخفِ ما قد يشعل حرباً بين الطوائف",
+        "textZh": "隐瞒可能引发门派之战的部分",
+        "chance": 0.7,
+        "successConsequences": {
+          "karma": 4,
+          "charisma": 1
+        },
+        "failureConsequences": {
+          "reputation": -3
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_a15_oath_rescue",
+    "category": "SOCIAL",
+    "titleEn": "The Oath Called In",
+    "titleAr": "العهد يُستدعى",
+    "titleZh": "誓言兑现时",
+    "descriptionEn": "An urgent letter came from your pine-oath friend: trapped by a cruel man’s debts in a far town, trusting no one but you to save him.",
+    "descriptionAr": "وصلتك رسالة عاجلة من صديق عهد الصنوبر: محاصَر بديون رجل قاسٍ في بلدة بعيدة، ولا يثق بغيرك لينقذه.",
+    "descriptionZh": "松下之约的朋友急信送到：他在远镇被一个狠人的债务困住，只信你能救他。",
+    "minAge": 19,
+    "maxAge": 24,
+    "conditions": {
+      "requiredFlag": "evt2_flag_oath_friend",
+      "forbiddenFlag": "evt2_done_a15_oath_rescue"
+    },
+    "choices": [
+      {
+        "textEn": "Travel at once, pay and negotiate",
+        "textAr": "سافر فوراً وادفع عنه وتفاوض",
+        "textZh": "立刻赶去，替他还债谈判",
+        "chance": 0.75,
+        "successConsequences": {
+          "karma": 6,
+          "relationshipDelta": 10,
+          "relationshipType": "FRIEND",
+          "wealth": -180,
+          "addFlags": [
+            "evt2_done_a15_oath_rescue"
+          ]
+        },
+        "failureConsequences": {
+          "wealth": -220,
+          "health": -6,
+          "addFlags": [
+            "evt2_done_a15_oath_rescue"
+          ]
+        }
+      },
+      {
+        "textEn": "Send the money with a trusted messenger",
+        "textAr": "أرسل المال مع رسول موثوق",
+        "textZh": "托可靠的人送钱去",
+        "chance": 0.8,
+        "successConsequences": {
+          "karma": 4,
+          "wealth": -180,
+          "relationshipDelta": 6,
+          "relationshipType": "FRIEND",
+          "addFlags": [
+            "evt2_done_a15_oath_rescue"
+          ]
+        },
+        "failureConsequences": {
+          "wealth": -180,
+          "karma": 1,
+          "addFlags": [
+            "evt2_done_a15_oath_rescue"
+          ]
+        }
+      },
+      {
+        "textEn": "Decline; your circumstances forbid it",
+        "textAr": "اعتذر؛ ظروفك لا تسمح",
+        "textZh": "婉拒，自身难保",
+        "chance": 0.9,
+        "successConsequences": {
+          "karma": -5,
+          "relationshipDelta": -12,
+          "relationshipType": "FRIEND",
+          "addFlags": [
+            "evt2_done_a15_oath_rescue"
+          ]
+        },
+        "failureConsequences": {
+          "karma": -4,
+          "addFlags": [
+            "evt2_done_a15_oath_rescue"
+          ]
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_a16_debt_collect",
+    "category": "WEALTH",
+    "titleEn": "An Old Debt Returns",
+    "titleAr": "دين قديم يعود",
+    "titleZh": "旧债归来",
+    "descriptionEn": "Your old parcel-running mate appeared after years, carrying a pouch and smiling: he never forgot your loan when you were boys.",
+    "descriptionAr": "ظهر زميلك القديم في توصيل الطرود بعد سنوات، يحمل كيساً ويبتسم: لم ينسَ قرضك له حين كنتما فتيين.",
+    "descriptionZh": "多年后，当年一起送包裹的同伴出现了，提着钱袋笑着：他没忘少年时你借他的钱。",
+    "minAge": 18,
+    "maxAge": 23,
+    "conditions": {
+      "requiredFlag": "evt2_flag_debt_owed"
+    },
+    "choices": [
+      {
+        "textEn": "Accept repayment and invite him to dinner",
+        "textAr": "اقبل السداد وادعُه للعشاء",
+        "textZh": "收下还款，请他吃饭",
+        "chance": 0.9,
+        "successConsequences": {
+          "wealth": 90,
+          "relationshipDelta": 7,
+          "relationshipType": "ACQUAINTANCE",
+          "karma": 2
+        },
+        "failureConsequences": {
+          "wealth": 60
+        }
+      },
+      {
+        "textEn": "Forgive the debt and ask his friendship",
+        "textAr": "سامحه بالدين واطلب صداقته",
+        "textZh": "免了债务，交个朋友",
+        "chance": 0.85,
+        "successConsequences": {
+          "karma": 5,
+          "charisma": 2,
+          "relationshipDelta": 9,
+          "relationshipType": "FRIEND"
+        },
+        "failureConsequences": {
+          "karma": 3
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_a17_tourn_challenge",
+    "category": "COMBAT",
+    "titleEn": "Your Name Challenged",
+    "titleAr": "اسمك يُتحدى",
+    "titleZh": "有人挑战你的名声",
+    "descriptionEn": "Since the youth tournament your name travels between towns. Today a wandering fighter challenged you in the square to prove your fame exceeds you.",
+    "descriptionAr": "منذ بطولة الشباب واسمك يتنقل بين البلدات. اليوم جاءك مقاتل جوّال يتحداك في الساحة ليثبت أن شهرتك أكبر منك.",
+    "descriptionZh": "自少年比武后，你的名字在各镇流传。今天一个游侠在广场向你挑战，要证明你名不副实。",
+    "minAge": 19,
+    "maxAge": 24,
+    "conditions": {
+      "requiredFlag": "evt2_flag_tournament_name"
+    },
+    "choices": [
+      {
+        "textEn": "Accept and fight with quiet confidence",
+        "textAr": "اقبل وقاتل بهدوء الواثق",
+        "textZh": "应战，沉着自信",
+        "chance": 0.65,
+        "successConsequences": {
+          "reputation": 4,
+          "qi": 2
+        },
+        "failureConsequences": {
+          "health": -13,
+          "reputation": -2
+        }
+      },
+      {
+        "textEn": "Offer a teaching bout for the youths instead",
+        "textAr": "اعرض مباراة تعليمية للشباب بدلاً من ذلك",
+        "textZh": "提议改成给少年示范的教学赛",
+        "chance": 0.8,
+        "successConsequences": {
+          "charisma": 3,
+          "reputation": 2,
+          "karma": 2
+        },
+        "failureConsequences": {
+          "reputation": -2
+        }
+      },
+      {
+        "textEn": "Refuse; you do not fight for fame",
+        "textAr": "ارفض؛ لا تقاتل للشهرة",
+        "textZh": "拒绝，不为名声而战",
+        "chance": 0.85,
+        "successConsequences": {
+          "karma": 3,
+          "comprehension": 2
+        },
+        "failureConsequences": {
+          "reputation": -3
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_a18_breakthrough",
+    "category": "CULTIVATION",
+    "titleEn": "Night of Breakthrough",
+    "titleAr": "ليلة الاختراق",
+    "titleZh": "突破之夜",
+    "descriptionEn": "You felt your inner energy reach a new edge, and one night of total focus might push you to a higher stage or leave you drained.",
+    "descriptionAr": "شعرت أن طاقتك الداخلية بلغت حافة جديدة، وأن ليلة واحدة من التركيز الكامل قد تدفعك إلى مرتبة أعلى أو تتركك منهكاً.",
+    "descriptionZh": "你感到内力抵达新的临界，一夜全心专注或能突破境界，或让你精疲力竭。",
+    "minAge": 20,
+    "maxAge": 27,
+    "conditions": {
+      "requiredFlag": "breakthrough_boost",
+      "forbiddenFlag": "evt2_done_a18_breakthrough"
+    },
+    "choices": [
+      {
+        "textEn": "Seclude yourself one full night and focus",
+        "textAr": "اعتزل ليلة كاملة وركّز",
+        "textZh": "闭关一整夜专注突破",
+        "chance": 0.65,
+        "successConsequences": {
+          "qi": 4,
+          "cultivationProgress": 30,
+          "comprehension": 4,
+          "addFlags": [
+            "evt2_done_a18_breakthrough"
+          ]
+        },
+        "failureConsequences": {
+          "health": -10,
+          "cultivationProgress": 8,
+          "addFlags": [
+            "evt2_done_a18_breakthrough"
+          ]
+        }
+      },
+      {
+        "textEn": "Take a qi pill before meditating",
+        "textAr": "تناول حبة طاقة قبل التأمل",
+        "textZh": "打坐前服一颗聚气丹",
+        "chance": 0.8,
+        "successConsequences": {
+          "qi": 3,
+          "cultivationProgress": 24,
+          "addFlags": [
+            "evt2_done_a18_breakthrough"
+          ]
+        },
+        "failureConsequences": {
+          "health": -6,
+          "cultivationProgress": 10,
+          "addFlags": [
+            "evt2_done_a18_breakthrough"
+          ]
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_a19_master_visit",
+    "category": "KNOWLEDGE",
+    "titleEn": "Visiting Your First Teacher",
+    "titleAr": "زيارة المعلّم الأول",
+    "titleZh": "拜访启蒙师父",
+    "descriptionEn": "Passing your first teacher’s village you found him aged and dim-eyed, yet he knew your footsteps from afar and called your old name.",
+    "descriptionAr": "مررت بقرية معلّمك الأول فوجدته شاخ وضعف بصره، لكنه عرف خطواتك من بعيد وناداك باسمك القديم.",
+    "descriptionZh": "路过启蒙师父的村子，他已年迈眼花，却远远听出你的脚步，唤你旧时的小名。",
+    "minAge": 18,
+    "maxAge": 25,
+    "conditions": {
+      "requiredFlag": "met_first_master"
+    },
+    "choices": [
+      {
+        "textEn": "Stay days, serving him and hearing his tales",
+        "textAr": "ابقَ أياماً تخدمه وتسمع حكاياته",
+        "textZh": "留几日侍奉他，听他讲旧事",
+        "chance": 0.9,
+        "successConsequences": {
+          "karma": 5,
+          "comprehension": 3,
+          "relationshipDelta": 9,
+          "relationshipType": "MASTER"
+        },
+        "failureConsequences": {
+          "karma": 3
+        }
+      },
+      {
+        "textEn": "Leave money and medicine, then go",
+        "textAr": "اترك له مالاً ودواءً وامضِ",
+        "textZh": "留下钱和药便走",
+        "chance": 0.9,
+        "successConsequences": {
+          "karma": 3,
+          "wealth": -80,
+          "relationshipDelta": 5,
+          "relationshipType": "MASTER"
+        },
+        "failureConsequences": {
+          "wealth": -80
+        }
+      },
+      {
+        "textEn": "Offer to teach his new pupils for a week",
+        "textAr": "اعرض أن تعلّم تلاميذه الجدد أسبوعاً",
+        "textZh": "提出替他教一周新弟子",
+        "chance": 0.85,
+        "successConsequences": {
+          "reputation": 2,
+          "charisma": 2,
+          "relationshipDelta": 8,
+          "relationshipType": "MASTER"
+        },
+        "failureConsequences": {
+          "health": -4
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_a20_vow_test",
+    "category": "CULTIVATION",
+    "titleEn": "The Vow Tested",
+    "titleAr": "اختبار النذر",
+    "titleZh": "誓言的考验",
+    "descriptionEn": "Your old vow to walk the martial road with honor is tested today: a wounded, unarmed foe before you, and the crowd demanding you finish him.",
+    "descriptionAr": "نذرك القديم أن تسلك طريق الفنون القتالية بنزاهة يُختبر اليوم: خصم جريح أعزل أمامك، والجمهور يطالبك بإنهائه.",
+    "descriptionZh": "你当年立誓以正道行走武林，今天考验来了：对手重伤无械，围观者喊你了结他。",
+    "minAge": 21,
+    "maxAge": 28,
+    "conditions": {
+      "requiredFlag": "vowed_martial",
+      "forbiddenFlag": "evt2_done_a20_vow_test"
+    },
+    "choices": [
+      {
+        "textEn": "Lower your sword and aid the wounded",
+        "textAr": "اخفض سيفك وساعد الجريح",
+        "textZh": "放下剑救治伤者",
+        "chance": 0.85,
+        "successConsequences": {
+          "karma": 7,
+          "reputation": 3,
+          "comprehension": 2,
+          "addFlags": [
+            "evt2_done_a20_vow_test"
+          ]
+        },
+        "failureConsequences": {
+          "reputation": -2,
+          "karma": 4,
+          "addFlags": [
+            "evt2_done_a20_vow_test"
+          ]
+        }
+      },
+      {
+        "textEn": "Withdraw from the arena in silence",
+        "textAr": "انسحب من الساحة بصمت",
+        "textZh": "默默退出场外",
+        "chance": 0.9,
+        "successConsequences": {
+          "karma": 3,
+          "addFlags": [
+            "evt2_done_a20_vow_test"
+          ]
+        },
+        "failureConsequences": {
+          "reputation": -3,
+          "addFlags": [
+            "evt2_done_a20_vow_test"
+          ]
+        }
+      },
+      {
+        "textEn": "Finish him as the crowd wants",
+        "textAr": "أنهِه كما يريد الجمهور",
+        "textZh": "如观众所愿了结他",
+        "chance": 0.9,
+        "successConsequences": {
+          "reputation": 2,
+          "karma": -8,
+          "bountyDelta": 80,
+          "addFlags": [
+            "evt2_done_a20_vow_test"
+          ]
+        },
+        "failureConsequences": {
+          "karma": -7,
+          "reputation": -2,
+          "addFlags": [
+            "evt2_done_a20_vow_test"
+          ]
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_a21_ruin_page",
+    "category": "KNOWLEDGE",
+    "titleEn": "A Page in the Ruins",
+    "titleAr": "صفحة في الأطلال",
+    "titleZh": "废墟中的一页",
+    "descriptionEn": "In the ruins of an abandoned hall you found a leather page from an old training manual, half torn, yet its diagrams finer than anything you have seen.",
+    "descriptionAr": "في أطلال معبد مهجور وجدت صفحة جلدية من دليل تدريب قديم، نصفها ممزق لكن رسومها أدق من أي شيء رأيته.",
+    "descriptionZh": "在一座废弃大殿的遗迹里，你找到一页皮制旧功法残页，虽撕去一半，图示却精妙绝伦。",
+    "minAge": 23,
+    "maxAge": 29,
+    "conditions": {},
+    "choices": [
+      {
+        "textEn": "Study the page for whole nights",
+        "textAr": "ادرس الصفحة لياليَ كاملة",
+        "textZh": "彻夜研读残页",
+        "chance": 0.7,
+        "successConsequences": {
+          "comprehension": 6,
+          "cultivationProgress": 18,
+          "addFlags": [
+            "evt2_flag_secret_page"
+          ]
+        },
+        "failureConsequences": {
+          "health": -5,
+          "comprehension": 3,
+          "addFlags": [
+            "evt2_flag_secret_page"
+          ]
+        }
+      },
+      {
+        "textEn": "Copy it and sell the original to a collector",
+        "textAr": "انسخها وبع الأصل لجامع كتب",
+        "textZh": "抄录后把原页卖给藏书人",
+        "chance": 0.8,
+        "successConsequences": {
+          "wealth": 220,
+          "smarts": 2,
+          "addFlags": [
+            "evt2_flag_secret_page"
+          ]
+        },
+        "failureConsequences": {
+          "wealth": 80,
+          "addFlags": [
+            "evt2_flag_secret_page"
+          ]
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_a22_healer",
+    "category": "HEALTH",
+    "titleEn": "The Valley Healer",
+    "titleAr": "طبيب الوادي",
+    "titleZh": "谷中医者",
+    "descriptionEn": "An infected wound took you on the road, and villagers carried you to a famed valley healer who treats the poor free and takes from the able what they can give.",
+    "descriptionAr": "أصابك جرح ملتهب في سفرك، فحملك أهل قرية إلى طبيب وادٍ مشهور يعالج الفقراء مجاناً ويأخذ من القادرين ما يستطيعون.",
+    "descriptionZh": "旅途中伤口感染，村民把你抬到一位有名的谷中医者处，他为穷人免费治病，有能力者随缘付费。",
+    "minAge": 22,
+    "maxAge": 28,
+    "conditions": {},
+    "choices": [
+      {
+        "textEn": "Accept treatment, promising to repay later",
+        "textAr": "اقبل العلاج واعده بالسداد لاحقاً",
+        "textZh": "接受治疗，承诺日后报答",
+        "chance": 0.9,
+        "successConsequences": {
+          "health": 4,
+          "addFlags": [
+            "evt2_flag_healer_debt"
+          ],
+          "karma": 2
+        },
+        "failureConsequences": {
+          "health": 2,
+          "addFlags": [
+            "evt2_flag_healer_debt"
+          ]
+        }
+      },
+      {
+        "textEn": "Pay everything you have now",
+        "textAr": "ادفع كل ما معك الآن",
+        "textZh": "现在付清所有钱",
+        "chance": 0.9,
+        "successConsequences": {
+          "health": 4,
+          "wealth": -150,
+          "karma": 3
+        },
+        "failureConsequences": {
+          "health": 2,
+          "wealth": -150
+        }
+      },
+      {
+        "textEn": "Refuse and treat yourself with herbs",
+        "textAr": "ارفض وعالج نفسك بالأعشاب",
+        "textZh": "拒绝，自己用草药治",
+        "chance": 0.6,
+        "successConsequences": {
+          "health": 2,
+          "comprehension": 2
+        },
+        "failureConsequences": {
+          "health": -12
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_a23_poet",
+    "category": "SOCIAL",
+    "titleEn": "The Teahouse Poet",
+    "titleAr": "شاعر المقهى",
+    "titleZh": "茶馆诗人",
+    "descriptionEn": "In a roadside teahouse a wandering poet sang of unknown fighters guarding villages, moving all present to tears. Afterward he sat beside you asking your opinion.",
+    "descriptionAr": "في مقهى على الطريق أنشد شاعر جوّال قصيدة عن مقاتلين مجهولين يحرسون القرى، فأبكت الحاضرين. جلس بجانبك بعدها يطلب رأيك.",
+    "descriptionZh": "路边茶馆里，一位游吟诗人唱起无名武者守护村庄的歌，听者落泪。唱完他坐在你身边问你的看法。",
+    "minAge": 19,
+    "maxAge": 25,
+    "conditions": {},
+    "choices": [
+      {
+        "textEn": "Tell him your admiration and invite him to dinner",
+        "textAr": "صارحه بإعجابك وادعُه للعشاء",
+        "textZh": "坦言钦佩，请他吃饭",
+        "chance": 0.85,
+        "successConsequences": {
+          "charisma": 2,
+          "addFlags": [
+            "evt2_flag_poet_friend"
+          ],
+          "relationshipDelta": 8,
+          "relationshipType": "FRIEND"
+        },
+        "failureConsequences": {
+          "wealth": -40,
+          "addFlags": [
+            "evt2_flag_poet_friend"
+          ]
+        }
+      },
+      {
+        "textEn": "Debate the meaning of heroism till dawn",
+        "textAr": "ناقشه في معنى البطولة حتى الفجر",
+        "textZh": "与他论英雄之义到天明",
+        "chance": 0.8,
+        "successConsequences": {
+          "smarts": 3,
+          "comprehension": 3,
+          "addFlags": [
+            "evt2_flag_poet_friend"
+          ]
+        },
+        "failureConsequences": {
+          "health": -3,
+          "addFlags": [
+            "evt2_flag_poet_friend"
+          ]
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_a24_promise",
+    "category": "WEALTH",
+    "titleEn": "A Promise on the Road",
+    "titleAr": "وعد على الطريق",
+    "titleZh": "路上的承诺",
+    "descriptionEn": "You promised an old merchant to escort his caravan tomorrow; then another caravan offered double pay, leaving the same day.",
+    "descriptionAr": "وعدت تاجراً عجوزاً أن ترافق قافلته غداً، ثم جاءك عرض أجر مضاعف من قافلة أخرى تغادر في اليوم نفسه.",
+    "descriptionZh": "你答应一位老商人明天护送他的商队，随后另一支同日出发的商队出双倍价钱。",
+    "minAge": 20,
+    "maxAge": 26,
+    "conditions": {
+      "forbiddenFlag": "evt2_done_a24_promise"
+    },
+    "choices": [
+      {
+        "textEn": "Keep your first promise",
+        "textAr": "فِ بوعدك الأول",
+        "textZh": "守第一个承诺",
+        "chance": 0.9,
+        "successConsequences": {
+          "karma": 5,
+          "reputation": 2,
+          "wealth": 80,
+          "addFlags": [
+            "evt2_done_a24_promise"
+          ]
+        },
+        "failureConsequences": {
+          "wealth": 50,
+          "karma": 3,
+          "addFlags": [
+            "evt2_done_a24_promise"
+          ]
+        }
+      },
+      {
+        "textEn": "Take double pay and apologize to the old man",
+        "textAr": "اختر الأجر المضاعف واعتذر للعجوز",
+        "textZh": "选双倍价钱，向老人道歉",
+        "chance": 0.85,
+        "successConsequences": {
+          "wealth": 200,
+          "karma": -4,
+          "addFlags": [
+            "evt2_flag_broken_promise",
+            "evt2_done_a24_promise"
+          ]
+        },
+        "failureConsequences": {
+          "reputation": -3,
+          "addFlags": [
+            "evt2_flag_broken_promise",
+            "evt2_done_a24_promise"
+          ]
+        }
+      },
+      {
+        "textEn": "Find the old man a replacement escort first",
+        "textAr": "ابحث عن مرافق بديل للعجوز أولاً",
+        "textZh": "先给老人找个替补护卫",
+        "chance": 0.75,
+        "successConsequences": {
+          "wealth": 160,
+          "charisma": 2,
+          "karma": 1,
+          "addFlags": [
+            "evt2_done_a24_promise"
+          ]
+        },
+        "failureConsequences": {
+          "wealth": 60,
+          "reputation": -1,
+          "addFlags": [
+            "evt2_done_a24_promise"
+          ]
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_a25_desert_caravan",
+    "category": "REGION",
+    "titleEn": "Desert Caravan",
+    "titleAr": "قافلة الصحراء",
+    "titleZh": "沙漠商队",
+    "descriptionEn": "In the Western Desert you joined a camel caravan crossing dunes toward a far oasis, its guide reading stars and sand like an open book.",
+    "descriptionAr": "في الصحراء الغربية انضممت إلى قافلة جمال تعبر الكثبان نحو واحة بعيدة، والدليل يقرأ النجوم والرمال ككتاب مفتوح.",
+    "descriptionZh": "在西漠，你加入一支穿越沙丘前往远方绿洲的驼队，向导读星与沙如读摊开的书。",
+    "minAge": 20,
+    "maxAge": 27,
+    "conditions": {
+      "requiredRegion": "DESERTS",
+      "requiredFlag": "evt2_flag_map_fragment"
+    },
+    "choices": [
+      {
+        "textEn": "Learn star-reading from the guide",
+        "textAr": "تعلّم قراءة النجوم من الدليل",
+        "textZh": "向向导学观星",
+        "chance": 0.8,
+        "successConsequences": {
+          "smarts": 3,
+          "comprehension": 3
+        },
+        "failureConsequences": {
+          "health": -4
+        }
+      },
+      {
+        "textEn": "Guard the caravan’s rear at night",
+        "textAr": "احرس مؤخرة القافلة ليلاً",
+        "textZh": "夜里守商队后队",
+        "chance": 0.75,
+        "successConsequences": {
+          "reputation": 2,
+          "wealth": 140,
+          "triggerCombatEncounterId": "enc_road_footpad"
+        },
+        "failureConsequences": {
+          "health": -10
+        }
+      },
+      {
+        "textEn": "Trade what you carry at the oasis",
+        "textAr": "تاجر في الواحة بما تحمل",
+        "textZh": "在绿洲买卖随身货物",
+        "chance": 0.7,
+        "successConsequences": {
+          "wealth": 260
+        },
+        "failureConsequences": {
+          "wealth": -90
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_a26_south_herbs",
+    "category": "REGION",
+    "titleEn": "Herbs of the Southern Border",
+    "titleAr": "أعشاب الحدود الجنوبية",
+    "titleZh": "南疆草药",
+    "descriptionEn": "In the misty valleys of the Southern Border rare herbs grow among giant trees, but poachers tear them out by the roots.",
+    "descriptionAr": "في وديان الحدود الجنوبية الضبابية تنمو أعشاب نادرة بين أشجار عملاقة، لكن صيادين غير شرعيين يقطعونها بجذورها.",
+    "descriptionZh": "南疆雾谷中，珍稀草药生于巨树之间，却有偷采者连根拔起。",
+    "minAge": 19,
+    "maxAge": 26,
+    "conditions": {
+      "requiredRegion": "SOUTHERN_BORDER"
+    },
+    "choices": [
+      {
+        "textEn": "Gather carefully, sparing the roots",
+        "textAr": "اجمع الأعشاب بعناية دون إتلاف الجذور",
+        "textZh": "小心采摘，不伤根须",
+        "chance": 0.8,
+        "successConsequences": {
+          "addItems": [
+            "herb_spirit"
+          ],
+          "health": 2,
+          "karma": 2
+        },
+        "failureConsequences": {
+          "health": -6
+        }
+      },
+      {
+        "textEn": "Confront the poachers and drive them off",
+        "textAr": "واجه الصيادين واطردهم",
+        "textZh": "迎战偷采者并赶走他们",
+        "chance": 0.65,
+        "successConsequences": {
+          "reputation": 3,
+          "karma": 4,
+          "triggerCombatEncounterId": "enc_herb_poacher"
+        },
+        "failureConsequences": {
+          "health": -11
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_a27_central_library",
+    "category": "KNOWLEDGE",
+    "titleEn": "The Capital Library",
+    "titleAr": "مكتبة العاصمة",
+    "titleZh": "都城书楼",
+    "descriptionEn": "In the Central Continent a great library opened its doors to the public for one month: thousands of manuscripts on arts, medicine, and history.",
+    "descriptionAr": "في القارة الوسطى فتحت مكتبة عظيمة أبوابها للعامة شهراً واحداً: آلاف المخطوطات في الفنون والطب والتاريخ.",
+    "descriptionZh": "中州一座大书楼向公众开放一月：武学、医药、历史典籍数千卷。",
+    "minAge": 21,
+    "maxAge": 28,
+    "conditions": {
+      "requiredRegion": "CENTRAL_PLAINS",
+      "requiredFlag": "evt2_flag_old_book"
+    },
+    "choices": [
+      {
+        "textEn": "Copy rare training manuscripts",
+        "textAr": "انسخ مخطوطات التدريب النادرة",
+        "textZh": "抄录珍稀功法典籍",
+        "chance": 0.8,
+        "successConsequences": {
+          "comprehension": 6,
+          "smarts": 2,
+          "cultivationProgress": 12
+        },
+        "failureConsequences": {
+          "smarts": 2
+        }
+      },
+      {
+        "textEn": "Read the history of sects and their feuds",
+        "textAr": "اقرأ تاريخ الطوائف وصراعاتها",
+        "textZh": "读门派兴衰与恩怨史",
+        "chance": 0.9,
+        "successConsequences": {
+          "smarts": 3,
+          "comprehension": 2
+        },
+        "failureConsequences": {
+          "smarts": 1
+        }
+      },
+      {
+        "textEn": "Seek books of medicine and herbs",
+        "textAr": "ابحث عن كتب الطب والأعشاب",
+        "textZh": "找医药草木之书",
+        "chance": 0.85,
+        "successConsequences": {
+          "health": 2,
+          "smarts": 2,
+          "addItems": [
+            "herb_spirit"
+          ]
+        },
+        "failureConsequences": {
+          "smarts": 1
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_a28_iron_drill",
+    "category": "CULTIVATION",
+    "titleEn": "Iron Fist Drill",
+    "titleAr": "قبضة الحديد",
+    "titleZh": "铁拳晨练",
+    "descriptionEn": "In the Iron Fist Sect yard disciples strike sandbags until their hands crack, and the elder says: body first, energy follows.",
+    "descriptionAr": "في ساحة طائفة القبضة الحديدية يضرب التلاميذ أكياس رمل حتى تتشقق أيديهم، والشيخ يقول: الجسد أولاً، والطاقة تتبع.",
+    "descriptionZh": "铁拳派演武场上，弟子击打沙袋至双手开裂，长老说：先练身，气自随。",
+    "minAge": 18,
+    "maxAge": 24,
+    "conditions": {
+      "requiredSect": "sect_iron_fist"
+    },
+    "choices": [
+      {
+        "textEn": "Strike with them till day’s end",
+        "textAr": "اضرب معهم حتى آخر اليوم",
+        "textZh": "和他们一起打到天黑",
+        "chance": 0.7,
+        "successConsequences": {
+          "health": 3,
+          "qi": 2,
+          "learnTechniqueId": "tech2_iron_02"
+        },
+        "failureConsequences": {
+          "health": -7,
+          "qi": 1
+        }
+      },
+      {
+        "textEn": "Ask the elder about the body’s limits",
+        "textAr": "اسأل الشيخ عن حدود تحمّل الجسد",
+        "textZh": "问长老身体极限何在",
+        "chance": 0.85,
+        "successConsequences": {
+          "comprehension": 4,
+          "health": 1
+        },
+        "failureConsequences": {
+          "comprehension": 2
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_m01_apprentice",
+    "category": "CULTIVATION",
+    "titleEn": "A Pupil at Your Door",
+    "titleAr": "تلميذ على بابك",
+    "titleZh": "门外求学的少年",
+    "descriptionEn": "An orphan youth came asking you to teach him what you know, offering service and water-carrying for a lesson each morning.",
+    "descriptionAr": "جاءك فتى يتيم يطلب أن تعلّمه ما تعرف، يعرض أن يخدمك ويحمل الماء مقابل درس كل صباح.",
+    "descriptionZh": "一个孤儿少年上门求学，愿以侍奉挑水换取每日晨课。",
+    "minAge": 34,
+    "maxAge": 36,
+    "conditions": {
+      "forbiddenFlag": "evt2_done_m01_apprentice"
+    },
+    "choices": [
+      {
+        "textEn": "Accept him and teach in earnest",
+        "textAr": "اقبله وعلّمه بجدية",
+        "textZh": "收下他，认真教导",
+        "chance": 0.85,
+        "successConsequences": {
+          "karma": 5,
+          "reputation": 2,
+          "addFlags": [
+            "evt2_flag_apprentice",
+            "evt2_done_m01_apprentice"
+          ],
+          "relationshipDelta": 8,
+          "relationshipType": "DISCIPLE"
+        },
+        "failureConsequences": {
+          "karma": 3,
+          "addFlags": [
+            "evt2_flag_apprentice",
+            "evt2_done_m01_apprentice"
+          ]
+        }
+      },
+      {
+        "textEn": "Test his patience for a month first",
+        "textAr": "اختبر صبره شهراً قبل القبول",
+        "textZh": "先考验他一个月的耐心",
+        "chance": 0.8,
+        "successConsequences": {
+          "smarts": 2,
+          "addFlags": [
+            "evt2_flag_apprentice",
+            "evt2_done_m01_apprentice"
+          ],
+          "relationshipDelta": 5,
+          "relationshipType": "DISCIPLE"
+        },
+        "failureConsequences": {
+          "relationshipDelta": -4,
+          "relationshipType": "DISCIPLE",
+          "addFlags": [
+            "evt2_flag_apprentice",
+            "evt2_done_m01_apprentice"
+          ]
+        }
+      },
+      {
+        "textEn": "Decline and point him to another teacher",
+        "textAr": "اعتذر ودلّه على معلّم آخر",
+        "textZh": "婉拒，指点他去找别的师父",
+        "chance": 0.9,
+        "successConsequences": {
+          "karma": 1,
+          "addFlags": [
+            "evt2_done_m01_apprentice"
+          ]
+        },
+        "failureConsequences": {
+          "karma": -2,
+          "addFlags": [
+            "evt2_done_m01_apprentice"
+          ]
+        }
+      }
+    ],
+    "followUp": "evt2_m02_apprentice_test"
+  },
+  {
+    "id": "evt2_m02_apprentice_test",
+    "category": "CULTIVATION",
+    "titleEn": "The Pupil’s Test",
+    "titleAr": "اختبار التلميذ",
+    "titleZh": "弟子的考验",
+    "descriptionEn": "After a year of training your pupil asked to test himself before you: one perfected move or nothing. His eyes shine with challenge and respect alike.",
+    "descriptionAr": "بعد عام من التدريب طلب تلميذك أن يختبر نفسه أمامك: حركة واحدة متقنة أو لا شيء. عيناه تلمعان بالتحدي والاحترام معاً.",
+    "descriptionZh": "练了一年，弟子请求在你面前一试：一招练到极致，否则作罢。他的眼里既有挑战也有敬意。",
+    "minAge": 35,
+    "maxAge": 39,
+    "conditions": {},
+    "choices": [
+      {
+        "textEn": "Encourage him and correct faults gently",
+        "textAr": "شجّعه وصحّح أخطاءه بلطف",
+        "textZh": "鼓励他，温和纠正错误",
+        "chance": 0.85,
+        "successConsequences": {
+          "charisma": 2,
+          "comprehension": 2,
+          "relationshipDelta": 8,
+          "relationshipType": "DISCIPLE"
+        },
+        "failureConsequences": {
+          "relationshipDelta": -3,
+          "relationshipType": "DISCIPLE"
+        }
+      },
+      {
+        "textEn": "Face him yourself to gauge his level",
+        "textAr": "واجهه بنفسك لتقيس مستواه",
+        "textZh": "亲自与他过招测水平",
+        "chance": 0.8,
+        "successConsequences": {
+          "qi": 2,
+          "reputation": 1,
+          "relationshipDelta": 6,
+          "relationshipType": "DISCIPLE"
+        },
+        "failureConsequences": {
+          "health": -6
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_m03_clan_feud",
+    "category": "COMBAT",
+    "titleEn": "Feud of Two Clans",
+    "titleAr": "نزاع العشيرتين",
+    "titleZh": "两族之争",
+    "descriptionEn": "An old feud between two clans over river water flared up; both ask your sword at their side, and youths on both banks brandish staves.",
+    "descriptionAr": "اشتعل نزاع قديم بين عشيرتين على ماء النهر، وكلتاهما تطلب سيفك إلى جانبها، والشباب على الضفتين يلوّحون بالعصي.",
+    "descriptionZh": "两族因河水起了旧争，都请你助拳，两岸青年挥舞棍棒对峙。",
+    "minAge": 38,
+    "maxAge": 40,
+    "conditions": {
+      "forbiddenFlag": "evt2_done_m03_clan_feud"
+    },
+    "choices": [
+      {
+        "textEn": "Stand in the middle and impose a truce",
+        "textAr": "قف في المنتصف وافرض هدنة",
+        "textZh": "站在中间强令停战",
+        "chance": 0.7,
+        "successConsequences": {
+          "reputation": 4,
+          "karma": 5,
+          "addFlags": [
+            "evt2_flag_clan_feud",
+            "evt2_done_m03_clan_feud"
+          ]
+        },
+        "failureConsequences": {
+          "health": -12,
+          "addFlags": [
+            "evt2_flag_clan_feud",
+            "evt2_done_m03_clan_feud"
+          ]
+        }
+      },
+      {
+        "textEn": "Join the side you judge in the right",
+        "textAr": "انضم للأحقّ في نظرك",
+        "textZh": "加入你认为有理的一方",
+        "chance": 0.65,
+        "successConsequences": {
+          "reputation": 2,
+          "wealth": 150,
+          "addFlags": [
+            "evt2_flag_clan_feud",
+            "evt2_done_m03_clan_feud"
+          ],
+          "triggerCombatEncounterId": "enc_clan_rival_lian"
+        },
+        "failureConsequences": {
+          "health": -14,
+          "addFlags": [
+            "evt2_flag_clan_feud",
+            "evt2_done_m03_clan_feud"
+          ]
+        }
+      },
+      {
+        "textEn": "Walk away; not your fight",
+        "textAr": "ابتعد؛ ليست معركتك",
+        "textZh": "走开，这不是你的仗",
+        "chance": 0.9,
+        "successConsequences": {
+          "karma": -3,
+          "addFlags": [
+            "evt2_done_m03_clan_feud"
+          ]
+        },
+        "failureConsequences": {
+          "reputation": -2,
+          "addFlags": [
+            "evt2_done_m03_clan_feud"
+          ]
+        }
+      }
+    ],
+    "followUp": "evt2_m04_feud_council"
+  },
+  {
+    "id": "evt2_m04_feud_council",
+    "category": "POLITICS",
+    "titleEn": "The Council of Reconciliation",
+    "titleAr": "مجلس الصلح",
+    "titleZh": "调解大会",
+    "descriptionEn": "Elders of both clans met in a reconciliation council and asked you to propose a water division that humiliates neither side nor reignites the feud.",
+    "descriptionAr": "اجتمع شيوخ العشيرتين في مجلس صلح، وطلبوا منك أن تقترح قسمة للماء لا تُذلّ أحداً ولا تُشعل النزاع من جديد.",
+    "descriptionZh": "两族长老召开调解会，请你提出一个不辱任何一方、也不再起争端分水方案。",
+    "minAge": 39,
+    "maxAge": 43,
+    "conditions": {
+      "requiredFlag": "evt2_flag_clan_feud"
+    },
+    "choices": [
+      {
+        "textEn": "Propose a fair seasonal rotation",
+        "textAr": "اقترح تناوباً موسمياً عادلاً",
+        "textZh": "提议按季节轮流公平用水",
+        "chance": 0.8,
+        "successConsequences": {
+          "smarts": 3,
+          "reputation": 3,
+          "karma": 4
+        },
+        "failureConsequences": {
+          "reputation": -2
+        }
+      },
+      {
+        "textEn": "Propose a shared canal dug by both clans",
+        "textAr": "اقترح حفر قناة مشتركة بجهد العشيرتين",
+        "textZh": "提议两族合力开渠",
+        "chance": 0.7,
+        "successConsequences": {
+          "reputation": 4,
+          "charisma": 2,
+          "wealth": 100
+        },
+        "failureConsequences": {
+          "wealth": -60,
+          "reputation": -1
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_m05_shop_expand",
+    "category": "WEALTH",
+    "titleEn": "Expanding the Shop",
+    "titleAr": "توسيع الدكان",
+    "titleZh": "扩店",
+    "descriptionEn": "The cloth shop you co-own prospered, and your partner proposes a second branch in the river town before rivals beat you to it.",
+    "descriptionAr": "ازدهر دكان الأقمشة الذي شاركت فيه، وشريكك يقترح فتح فرع ثانٍ في بلدة النهر قبل أن يسبقكما المنافسون.",
+    "descriptionZh": "你入股的布店生意兴隆，合伙人提议在河镇开分店，抢在对手之前。",
+    "minAge": 36,
+    "maxAge": 38,
+    "conditions": {
+      "requiredFlag": "evt2_flag_shop_share"
+    },
+    "choices": [
+      {
+        "textEn": "Fund the new branch generously",
+        "textAr": "موّل الفرع الجديد بسخاء",
+        "textZh": "慷慨出资新分店",
+        "chance": 0.7,
+        "successConsequences": {
+          "wealth": 450,
+          "reputation": 1
+        },
+        "failureConsequences": {
+          "wealth": -280
+        }
+      },
+      {
+        "textEn": "Expand cautiously with less stock",
+        "textAr": "توسّع بحذر وبضاعة أقل",
+        "textZh": "谨慎扩张，少备货",
+        "chance": 0.85,
+        "successConsequences": {
+          "wealth": 220,
+          "smarts": 1
+        },
+        "failureConsequences": {
+          "wealth": -80
+        }
+      },
+      {
+        "textEn": "Refuse expansion and split profits",
+        "textAr": "ارفض التوسع ووزّع الأرباح",
+        "textZh": "拒绝扩张，分红落袋",
+        "chance": 0.9,
+        "successConsequences": {
+          "wealth": 180
+        },
+        "failureConsequences": {
+          "relationshipDelta": -4,
+          "relationshipType": "FRIEND"
+        }
+      }
+    ],
+    "followUp": "evt2_m06_shop_rival"
+  },
+  {
+    "id": "evt2_m06_shop_rival",
+    "category": "WEALTH",
+    "titleEn": "A Rival Copies You",
+    "titleAr": "منافس يقلّدكما",
+    "titleZh": "对手模仿你们",
+    "descriptionEn": "A rival opened a shop across from yours selling the same cloth cheaper, spreading word that your goods are adulterated.",
+    "descriptionAr": "فتح منافس دكاناً مقابل دكانكما يبيع الأقمشة نفسها بسعر أقل، ويشيع أن بضاعتكما مغشوشة.",
+    "descriptionZh": "对手在你们对面开店，卖同样的布却更便宜，还散布你们以次充好的谣言。",
+    "minAge": 37,
+    "maxAge": 41,
+    "conditions": {},
+    "choices": [
+      {
+        "textEn": "Face him with proof of quality before customers",
+        "textAr": "واجهه بدليل الجودة أمام الزبائن",
+        "textZh": "当众以品质证据回击",
+        "chance": 0.75,
+        "successConsequences": {
+          "reputation": 3,
+          "wealth": 150,
+          "charisma": 1
+        },
+        "failureConsequences": {
+          "wealth": -60,
+          "reputation": -2
+        }
+      },
+      {
+        "textEn": "Cut prices and outlast him",
+        "textAr": "اخفض أسعارك واصبر حتى يخسر",
+        "textZh": "降价耗到他亏损",
+        "chance": 0.65,
+        "successConsequences": {
+          "wealth": 260
+        },
+        "failureConsequences": {
+          "wealth": -240
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_m07_adopt",
+    "category": "SOCIAL",
+    "titleEn": "A Child Without Family",
+    "titleAr": "طفلة بلا أهل",
+    "titleZh": "无依的孩子",
+    "descriptionEn": "After a flood drowned a nearby village, a small girl was left without family, studying every passerby as if seeking a known face.",
+    "descriptionAr": "بعد فيضان أغرق قرية مجاورة بقيت طفلة صغيرة بلا أهل، تنظر إلى كل عابر كأنها تبحث عن وجه تعرفه.",
+    "descriptionZh": "洪水淹了邻村，一个小女孩没了亲人，看着每个路人，像在寻找熟悉的面孔。",
+    "minAge": 40,
+    "maxAge": 42,
+    "conditions": {
+      "forbiddenFlag": "evt2_done_m07_adopt"
+    },
+    "choices": [
+      {
+        "textEn": "Adopt her and raise her in your home",
+        "textAr": "تبنّها وربّها في بيتك",
+        "textZh": "收养她，在家里抚养",
+        "chance": 0.9,
+        "successConsequences": {
+          "karma": 7,
+          "addFlags": [
+            "evt2_flag_adopted_orphan",
+            "evt2_done_m07_adopt"
+          ],
+          "relationshipDelta": 9,
+          "relationshipType": "CHILD",
+          "wealth": -60
+        },
+        "failureConsequences": {
+          "karma": 5,
+          "addFlags": [
+            "evt2_flag_adopted_orphan",
+            "evt2_done_m07_adopt"
+          ]
+        }
+      },
+      {
+        "textEn": "Search for her kin in far villages",
+        "textAr": "ابحث عن أقاربها في القرى البعيدة",
+        "textZh": "去远村寻找她的亲人",
+        "chance": 0.7,
+        "successConsequences": {
+          "karma": 5,
+          "reputation": 2,
+          "addFlags": [
+            "evt2_flag_adopted_orphan",
+            "evt2_done_m07_adopt"
+          ]
+        },
+        "failureConsequences": {
+          "wealth": -80,
+          "addFlags": [
+            "evt2_flag_adopted_orphan",
+            "evt2_done_m07_adopt"
+          ]
+        }
+      },
+      {
+        "textEn": "Fund the village orphan house instead",
+        "textAr": "موّل دار أيتام القرية بدلاً من ذلك",
+        "textZh": "出资给村里的孤儿院",
+        "chance": 0.9,
+        "successConsequences": {
+          "karma": 5,
+          "wealth": -150,
+          "reputation": 2,
+          "addFlags": [
+            "evt2_done_m07_adopt"
+          ]
+        },
+        "failureConsequences": {
+          "wealth": -150,
+          "addFlags": [
+            "evt2_done_m07_adopt"
+          ]
+        }
+      }
+    ],
+    "followUp": "evt2_m08_orphan_grown"
+  },
+  {
+    "id": "evt2_m08_orphan_grown",
+    "category": "SOCIAL",
+    "titleEn": "Her First Word for You",
+    "titleAr": "أول كلمة",
+    "titleZh": "她第一次这样叫你",
+    "descriptionEn": "The girl grew a little and follows you around the yard; today she called you father/mother for the first time, then hid shyly behind the door.",
+    "descriptionAr": "كبرت الطفلة قليلاً وصارت تتبعك في الفناء، واليوم نادتك بلقب الأب/الأم لأول مرة ثم اختبأت خجلاً خلف الباب.",
+    "descriptionZh": "小女孩长大些，整天跟在你身后在院里转，今天第一次叫你爹/娘，随即害羞地躲到门后。",
+    "minAge": 41,
+    "maxAge": 45,
+    "conditions": {},
+    "choices": [
+      {
+        "textEn": "Hold her and promise never to leave",
+        "textAr": "احتضنها وعدها أنك لن تتركها",
+        "textZh": "抱住她，承诺永不离开",
+        "chance": 0.95,
+        "successConsequences": {
+          "karma": 5,
+          "charisma": 2,
+          "relationshipDelta": 10,
+          "relationshipType": "CHILD"
+        },
+        "failureConsequences": {
+          "karma": 3
+        }
+      },
+      {
+        "textEn": "Celebrate by teaching her first letters",
+        "textAr": "علّمها أول حروف الكتابة احتفالاً",
+        "textZh": "教她写第一个字庆祝",
+        "chance": 0.9,
+        "successConsequences": {
+          "smarts": 1,
+          "relationshipDelta": 8,
+          "relationshipType": "CHILD",
+          "comprehension": 2
+        },
+        "failureConsequences": {
+          "charisma": -1
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_m09_emerald_clinic",
+    "category": "HEALTH",
+    "titleEn": "The Emerald Valley Clinic",
+    "titleAr": "عيادة الوادي الزمردي",
+    "titleZh": "翡翠谷医馆",
+    "descriptionEn": "At the Emerald Valley Sect clinic patients stream in from the villages, and the elders ask you to run a full day of treatment and triage.",
+    "descriptionAr": "في عيادة طائفة الوادي الزمردي يتوافد المرضى من القرى، والشيوخ يطلبون منك إدارة يوم كامل من العلاج والفرز.",
+    "descriptionZh": "翡翠谷派医馆里，村民络绎不绝，长老让你主持一整天的诊治分诊。",
+    "minAge": 33,
+    "maxAge": 44,
+    "conditions": {
+      "requiredSect": "sect_emerald_valley",
+      "requiredRegion": "SOUTHERN_BORDER"
+    },
+    "choices": [
+      {
+        "textEn": "Treat the neediest first, without distinction",
+        "textAr": "عالج الأشد حاجة أولاً بلا تمييز",
+        "textZh": "先治最急需者，不分贵贱",
+        "chance": 0.85,
+        "successConsequences": {
+          "karma": 6,
+          "reputation": 3,
+          "health": 1,
+          "learnTechniqueId": "tech2_emerald_02"
+        },
+        "failureConsequences": {
+          "health": -4,
+          "karma": 3
+        }
+      },
+      {
+        "textEn": "Study rare cases with the elders",
+        "textAr": "ادرس حالات نادرة مع الشيوخ",
+        "textZh": "与长老研讨疑难病例",
+        "chance": 0.8,
+        "successConsequences": {
+          "smarts": 3,
+          "comprehension": 4
+        },
+        "failureConsequences": {
+          "smarts": 1
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_m10_crimson_debt",
+    "category": "CRIME",
+    "titleEn": "A Crimson Lotus Debt",
+    "titleAr": "دين اللوتس القرمزي",
+    "titleZh": "红莲之债",
+    "descriptionEn": "In the Crimson Lotus Sect debts are never forgotten: an elder ordered you to collect overdue coin from a merchant hiding in a far oasis, by any means.",
+    "descriptionAr": "في طائفة اللوتس القرمزي لا تُنسى الديون: طلب منك شيخ أن تجمع مالاً متأخراً من تاجر يختبئ في واحة بعيدة، بأي وسيلة.",
+    "descriptionZh": "红莲派的债从不被遗忘：长老命你去远方绿洲向一个躲藏的商人讨回欠款，不择手段。",
+    "minAge": 32,
+    "maxAge": 43,
+    "conditions": {
+      "requiredSect": "sect_crimson_lotus",
+      "requiredRegion": "DESERTS"
+    },
+    "choices": [
+      {
+        "textEn": "Negotiate gradual repayment without violence",
+        "textAr": "تفاوض على سداد متدرج بلا عنف",
+        "textZh": "谈判分期偿还，不动武",
+        "chance": 0.7,
+        "successConsequences": {
+          "charisma": 2,
+          "karma": 3,
+          "wealth": 120
+        },
+        "failureConsequences": {
+          "reputation": -2
+        }
+      },
+      {
+        "textEn": "Threaten him until he pays in full",
+        "textAr": "هدّده حتى يدفع كاملاً",
+        "textZh": "威胁他全额偿还",
+        "chance": 0.75,
+        "successConsequences": {
+          "wealth": 220,
+          "karma": -5,
+          "reputation": 1
+        },
+        "failureConsequences": {
+          "health": -9,
+          "karma": -4
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_m11_shaolin_bell",
+    "category": "CULTIVATION",
+    "titleEn": "The Dawn Bell",
+    "titleAr": "جرس الفجر",
+    "titleZh": "晨钟",
+    "descriptionEn": "At Shaolin Temple the dawn bell rings before light and disciples train in complete silence. An elder invited you to join them for a week.",
+    "descriptionAr": "في معبد شاؤولين يُقرع جرس الفجر قبل الضوء، والتلاميذ يتدربون في صمت كامل. دعاك شيخ لمشاركتهم أسبوعاً.",
+    "descriptionZh": "少林寺晨钟在天亮前敲响，弟子们在寂静中练功。一位长老邀你同练一周。",
+    "minAge": 35,
+    "maxAge": 48,
+    "conditions": {
+      "requiredSect": "sect_shaolin"
+    },
+    "choices": [
+      {
+        "textEn": "Keep silence and training a full week",
+        "textAr": "التزم الصمت والتدريب أسبوعاً كاملاً",
+        "textZh": "守一周的沉默与练功",
+        "chance": 0.8,
+        "successConsequences": {
+          "qi": 3,
+          "comprehension": 4,
+          "cultivationProgress": 16,
+          "learnTechniqueId": "tech_iron_palm"
+        },
+        "failureConsequences": {
+          "health": -5,
+          "comprehension": 2
+        }
+      },
+      {
+        "textEn": "Ask the elder the meaning of silence",
+        "textAr": "اسأل الشيخ عن معنى الصمت",
+        "textZh": "问长老沉默的意义",
+        "chance": 0.85,
+        "successConsequences": {
+          "comprehension": 5,
+          "karma": 2
+        },
+        "failureConsequences": {
+          "comprehension": 2
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_m12_wudang_steps",
+    "category": "CULTIVATION",
+    "titleEn": "Steps Above the Clouds",
+    "titleAr": "خطوات فوق السحاب",
+    "titleZh": "云上步法",
+    "descriptionEn": "On Wudang Mountain disciples train light steps over slippery rocks, mist hiding the drop beneath their feet.",
+    "descriptionAr": "على جبل وودانغ يتدرب التلاميذ على خطوات خفيفة فوق صخور زلقة، والضباب يخفي الهاوية تحت أقدامهم.",
+    "descriptionZh": "武当山上，弟子在湿滑岩石上练轻步，雾气遮住脚下深渊。",
+    "minAge": 34,
+    "maxAge": 47,
+    "conditions": {
+      "requiredSect": "sect_wudang"
+    },
+    "choices": [
+      {
+        "textEn": "Follow the teacher’s steps exactly",
+        "textAr": "اتبع خطوات المعلّم بدقة",
+        "textZh": "精确跟随师父的步法",
+        "chance": 0.7,
+        "successConsequences": {
+          "qi": 3,
+          "comprehension": 4,
+          "learnTechniqueId": "tech_lingbo_steps"
+        },
+        "failureConsequences": {
+          "health": -8
+        }
+      },
+      {
+        "textEn": "Train on flat ground first",
+        "textAr": "تدرّب على الأرض المستوية أولاً",
+        "textZh": "先在平地上练",
+        "chance": 0.9,
+        "successConsequences": {
+          "qi": 2,
+          "cultivationProgress": 10
+        },
+        "failureConsequences": {
+          "qi": 1
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_m13_beggar_info",
+    "category": "POLITICS",
+    "titleEn": "News from the Beggars",
+    "titleAr": "أخبار الشحاذين",
+    "titleZh": "丐帮消息",
+    "descriptionEn": "The Beggar Sect network knows what guards do not: a caravan to be robbed, an official taking bribes, and your name spoken in a council you do not know.",
+    "descriptionAr": "شبكة طائفة الشحاذين تعرف ما لا يعرفه الحراس: قافلة ستُنهب، ومسؤول يرتشي، واسمك ذُكر في مجلس لا تعرفه.",
+    "descriptionZh": "丐帮的网知道守卫不知道的事：一支商队将被劫，一个官员在受贿，你的名字出现在某个你不知道的会上。",
+    "minAge": 31,
+    "maxAge": 45,
+    "conditions": {
+      "requiredSect": "sect_beggar"
+    },
+    "choices": [
+      {
+        "textEn": "Warn the caravan in secret",
+        "textAr": "حذّر القافلة سراً",
+        "textZh": "秘密警告商队",
+        "chance": 0.8,
+        "successConsequences": {
+          "karma": 5,
+          "reputation": 2
+        },
+        "failureConsequences": {
+          "relationshipDelta": -5,
+          "relationshipType": "ENEMY"
+        }
+      },
+      {
+        "textEn": "Sell the information to the highest bidder",
+        "textAr": "بع المعلومة لمن يدفع أكثر",
+        "textZh": "把消息卖给出价最高者",
+        "chance": 0.75,
+        "successConsequences": {
+          "wealth": 260,
+          "karma": -4
+        },
+        "failureConsequences": {
+          "reputation": -3,
+          "karma": -3
+        }
+      },
+      {
+        "textEn": "Investigate who spoke your name",
+        "textAr": "تحقق بنفسك ممن ذكر اسمك",
+        "textZh": "亲自查清谁提了你的名字",
+        "chance": 0.7,
+        "successConsequences": {
+          "smarts": 3,
+          "comprehension": 2
+        },
+        "failureConsequences": {
+          "health": -6
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_m14_emei_needles",
+    "category": "HEALTH",
+    "titleEn": "Emei Golden Needles",
+    "titleAr": "إبر إيمي الذهبية",
+    "titleZh": "峨眉金针",
+    "descriptionEn": "In the Emei Sect the sisters teach the golden needle art: a precise prick opens a blocked energy path or stops bleeding. They invited you to learn and assist.",
+    "descriptionAr": "في طائفة إيمي تعلّم الأخوات فن الإبر الذهبية: وخزة دقيقة تفتح مسار طاقة مغلقاً أو توقف نزيفاً. دعينك للتعلم والمساعدة.",
+    "descriptionZh": "峨眉派姐妹传授金针之术：一针精准，可通闭塞气脉，可止血。她们邀你学习帮忙。",
+    "minAge": 33,
+    "maxAge": 46,
+    "conditions": {
+      "requiredSect": "sect_emei",
+      "requiredFlag": "evt2_flag_herb_garden"
+    },
+    "choices": [
+      {
+        "textEn": "Practice on a wooden model first",
+        "textAr": "تدرّب على نموذج خشبي أولاً",
+        "textZh": "先在木人上练习",
+        "chance": 0.8,
+        "successConsequences": {
+          "smarts": 2,
+          "health": 2,
+          "learnTechniqueId": "tech_emei_golden_needle_art"
+        },
+        "failureConsequences": {
+          "smarts": 1
+        }
+      },
+      {
+        "textEn": "Help treat the village wounded",
+        "textAr": "ساعد في علاج جرحى القرية",
+        "textZh": "帮忙救治村中伤者",
+        "chance": 0.85,
+        "successConsequences": {
+          "karma": 5,
+          "health": 1,
+          "reputation": 2
+        },
+        "failureConsequences": {
+          "health": -3,
+          "karma": 3
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_m15_iron_elder",
+    "category": "COMBAT",
+    "titleEn": "The Elder’s Fist",
+    "titleAr": "قبضة الشيخ",
+    "titleZh": "长老之拳",
+    "descriptionEn": "The Iron Fist elder, grey as he is, still breaks stone with his fist. He challenged you kindly: withstand ten of his moves.",
+    "descriptionAr": "شيخ طائفة القبضة الحديدية، رغم شيبه، ما زال يكسر حجراً بقبضته. تحدّاك ودياً: اصمد أمامه عشر حركات.",
+    "descriptionZh": "铁拳派长老虽已白发，仍能一拳碎石。他和气地向你挑战：在他手下撑过十招。",
+    "minAge": 38,
+    "maxAge": 50,
+    "conditions": {
+      "requiredSect": "sect_iron_fist"
+    },
+    "choices": [
+      {
+        "textEn": "Endure and study every move",
+        "textAr": "اصمد وادرس كل حركة",
+        "textZh": "撑住并研究每一招",
+        "chance": 0.6,
+        "successConsequences": {
+          "qi": 3,
+          "comprehension": 4,
+          "reputation": 2
+        },
+        "failureConsequences": {
+          "health": -15,
+          "comprehension": 2
+        }
+      },
+      {
+        "textEn": "Dodge instead of blocking head-on",
+        "textAr": "راوغ بدلاً من الصد المباشر",
+        "textZh": "闪避而非硬挡",
+        "chance": 0.7,
+        "successConsequences": {
+          "comprehension": 3,
+          "qi": 2
+        },
+        "failureConsequences": {
+          "health": -10
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_m16_azure_elder",
+    "category": "KNOWLEDGE",
+    "titleEn": "A Sword Without an Edge",
+    "titleAr": "سيف بلا حدّ",
+    "titleZh": "无锋之剑",
+    "descriptionEn": "The Azure Cloud elder has carried an edgeless wooden sword for twenty years, saying the hardest move is needing no sword at all.",
+    "descriptionAr": "شيخ طائفة السحابة الزرقاء يحمل سيفاً خشبياً بلا حدّ منذ عشرين عاماً، ويقول إن أصعب الحركات أن لا تحتاج السيف أصلاً.",
+    "descriptionZh": "青云派长老二十年来只带一把无锋木剑，说最难的招式是不需要剑。",
+    "minAge": 36,
+    "maxAge": 49,
+    "conditions": {
+      "requiredSect": "sect_azure_cloud"
+    },
+    "choices": [
+      {
+        "textEn": "Debate sword philosophy till sunset",
+        "textAr": "ناقشه في فلسفة السيف حتى الغروب",
+        "textZh": "与他论剑道至日落",
+        "chance": 0.85,
+        "successConsequences": {
+          "comprehension": 6,
+          "smarts": 2
+        },
+        "failureConsequences": {
+          "comprehension": 3
+        }
+      },
+      {
+        "textEn": "Ask to spar with wooden swords",
+        "textAr": "اطلب مبارزة بالسيف الخشبي",
+        "textZh": "请求以木剑切磋",
+        "chance": 0.7,
+        "successConsequences": {
+          "qi": 3,
+          "comprehension": 3,
+          "cultivationProgress": 14
+        },
+        "failureConsequences": {
+          "health": -7,
+          "comprehension": 2
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_m17_sword_recovery",
+    "category": "ADVENTURE",
+    "titleEn": "Your Sword in the Coast Town",
+    "titleAr": "سيفك في مدينة الساحل",
+    "titleZh": "你的剑在海边镇",
+    "descriptionEn": "Years later a drawn likeness reached you of a sword at auction in a coast town, its mark your mark. The auction is in three days.",
+    "descriptionAr": "بعد سنوات وصلتك صورة مرسومة لسيف معروض في مزاد مدينة ساحلية، وعلامته هي علامتك. المزاد بعد ثلاثة أيام.",
+    "descriptionZh": "多年后，一幅画像送到：海边镇拍卖一把剑，记号正是你的记号。拍卖在三天后。",
+    "minAge": 31,
+    "maxAge": 40,
+    "conditions": {
+      "requiredFlag": "evt2_flag_lost_sword",
+      "requiredRegion": "COASTS",
+      "forbiddenFlag": "evt2_done_m17_sword_recovery"
+    },
+    "choices": [
+      {
+        "textEn": "Travel and bid until you reclaim it",
+        "textAr": "سافر وزايد حتى تستعيده",
+        "textZh": "赶去竞拍夺回",
+        "chance": 0.7,
+        "successConsequences": {
+          "addItems": [
+            "sword_iron"
+          ],
+          "wealth": -160,
+          "reputation": 1,
+          "addFlags": [
+            "evt2_done_m17_sword_recovery"
+          ]
+        },
+        "failureConsequences": {
+          "wealth": -200,
+          "addFlags": [
+            "evt2_done_m17_sword_recovery"
+          ]
+        }
+      },
+      {
+        "textEn": "Claim it lawfully with witnesses to your mark",
+        "textAr": "طالب به قانوناً بشهود يعرفون علامتك",
+        "textZh": "凭记号证人依法索回",
+        "chance": 0.65,
+        "successConsequences": {
+          "addItems": [
+            "sword_iron"
+          ],
+          "karma": 3,
+          "reputation": 2,
+          "addFlags": [
+            "evt2_done_m17_sword_recovery"
+          ]
+        },
+        "failureConsequences": {
+          "wealth": -60,
+          "reputation": -1,
+          "addFlags": [
+            "evt2_done_m17_sword_recovery"
+          ]
+        }
+      },
+      {
+        "textEn": "Let it go; you outgrew a sword",
+        "textAr": "دعه يذهب؛ صرت أكبر من سيف",
+        "textZh": "放手吧，你已超越一把剑",
+        "chance": 0.95,
+        "successConsequences": {
+          "comprehension": 4,
+          "addFlags": [
+            "evt2_done_m17_sword_recovery"
+          ]
+        },
+        "failureConsequences": {
+          "karma": -1,
+          "addFlags": [
+            "evt2_done_m17_sword_recovery"
+          ]
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_m18_page_complete",
+    "category": "KNOWLEDGE",
+    "titleEn": "Completing the Torn Page",
+    "titleAr": "إكمال الصفحة الممزقة",
+    "titleZh": "补全残页",
+    "descriptionEn": "The old manual page from the ruins is still half missing. Today in a town library you saw a diagram that completes its moves exactly.",
+    "descriptionAr": "صفحة الدليل القديم التي وجدتها في الأطلال ما زالت نصفها مفقوداً. اليوم رأيت في مكتبة بلدة رسماً يكمل حركاتها تماماً.",
+    "descriptionZh": "废墟中那页旧功法仍缺一半。今天在镇上书楼，你看到一幅图恰好补全它的招式。",
+    "minAge": 33,
+    "maxAge": 45,
+    "conditions": {
+      "requiredFlag": "evt2_flag_secret_page"
+    },
+    "choices": [
+      {
+        "textEn": "Combine both diagrams and train the whole",
+        "textAr": "ادمج الرسمين وتدرّب على الكل",
+        "textZh": "合并两图，练全套",
+        "chance": 0.7,
+        "successConsequences": {
+          "comprehension": 7,
+          "qi": 3,
+          "cultivationProgress": 22
+        },
+        "failureConsequences": {
+          "health": -6,
+          "comprehension": 3
+        }
+      },
+      {
+        "textEn": "Copy the completion and gift it to a sect library",
+        "textAr": "انسخ الاكتمال واهدِه لمكتبة الطائفة",
+        "textZh": "抄录补全本赠予门派书楼",
+        "chance": 0.85,
+        "successConsequences": {
+          "reputation": 3,
+          "karma": 3,
+          "smarts": 2
+        },
+        "failureConsequences": {
+          "reputation": 1
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_m19_poet_reunion",
+    "category": "KNOWLEDGE",
+    "titleEn": "A Poem About You",
+    "titleAr": "قصيدة عنك",
+    "titleZh": "一首写你的诗",
+    "descriptionEn": "The old teahouse poet grew famous, and you heard his new poem tells of a fighter you know well: you, unnamed but in every detail.",
+    "descriptionAr": "شاعر المقهى القديم صار مشهوراً، وسمعت أن قصيدته الجديدة تحكي عن مقاتل تعرفه جيداً: أنت، بلا اسم لكن بكل التفاصيل.",
+    "descriptionZh": "当年茶馆诗人已成名，听说他的新诗写一位你很熟悉的武者：你，无名却细节俱全。",
+    "minAge": 32,
+    "maxAge": 44,
+    "conditions": {
+      "requiredFlag": "evt2_flag_poet_friend",
+      "requiredRegion": "CENTRAL_PLAINS"
+    },
+    "choices": [
+      {
+        "textEn": "Attend his recital and thank him publicly",
+        "textAr": "احضر إنشاده واشكره علناً",
+        "textZh": "去听他吟唱并公开致谢",
+        "chance": 0.85,
+        "successConsequences": {
+          "charisma": 3,
+          "reputation": 3,
+          "relationshipDelta": 8,
+          "relationshipType": "FRIEND"
+        },
+        "failureConsequences": {
+          "charisma": -1
+        }
+      },
+      {
+        "textEn": "Ask him quietly to correct exaggerations",
+        "textAr": "اطلب تصحيح مبالغاته بهدوء",
+        "textZh": "私下请他修正夸大之处",
+        "chance": 0.8,
+        "successConsequences": {
+          "smarts": 2,
+          "karma": 2,
+          "relationshipDelta": 5,
+          "relationshipType": "FRIEND"
+        },
+        "failureConsequences": {
+          "relationshipDelta": -4,
+          "relationshipType": "FRIEND"
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_m20_promise_echo",
+    "category": "WEALTH",
+    "titleEn": "Echo of the Broken Promise",
+    "titleAr": "صدى الوعد المكسور",
+    "titleZh": "失约的回响",
+    "descriptionEn": "The old merchant you let down years ago died, and his son refuses to deal with you, reminding the whole market of your broken promise.",
+    "descriptionAr": "التاجر العجوز الذي خذلته قبل سنوات مات، وابنه يرفض التعامل معك ويذكّر السوق كله بوعدك المكسور.",
+    "descriptionZh": "多年前被你辜负的老商人去世了，他的儿子拒绝与你交易，还向全集市提起你失约之事。",
+    "minAge": 31,
+    "maxAge": 42,
+    "conditions": {
+      "requiredFlag": "evt2_flag_broken_promise",
+      "forbiddenFlag": "evt2_done_m20_promise_echo"
+    },
+    "choices": [
+      {
+        "textEn": "Apologize to the son and offer compensation",
+        "textAr": "اعتذر للابن واعرض تعويضاً",
+        "textZh": "向儿子道歉并提出补偿",
+        "chance": 0.75,
+        "successConsequences": {
+          "karma": 5,
+          "wealth": -150,
+          "reputation": 2,
+          "addFlags": [
+            "evt2_done_m20_promise_echo"
+          ]
+        },
+        "failureConsequences": {
+          "wealth": -100,
+          "reputation": -2,
+          "addFlags": [
+            "evt2_done_m20_promise_echo"
+          ]
+        }
+      },
+      {
+        "textEn": "Explain your old circumstances honestly",
+        "textAr": "اشرح ظروفك القديمة بصدق",
+        "textZh": "坦诚说明当年的处境",
+        "chance": 0.7,
+        "successConsequences": {
+          "charisma": 2,
+          "karma": 2,
+          "addFlags": [
+            "evt2_done_m20_promise_echo"
+          ]
+        },
+        "failureConsequences": {
+          "reputation": -3,
+          "addFlags": [
+            "evt2_done_m20_promise_echo"
+          ]
+        }
+      },
+      {
+        "textEn": "Ignore him and find other partners",
+        "textAr": "تجاهله وابحث عن شركاء آخرين",
+        "textZh": "不理他，另找伙伴",
+        "chance": 0.85,
+        "successConsequences": {
+          "wealth": 60,
+          "karma": -3,
+          "addFlags": [
+            "evt2_done_m20_promise_echo"
+          ]
+        },
+        "failureConsequences": {
+          "reputation": -3,
+          "addFlags": [
+            "evt2_done_m20_promise_echo"
+          ]
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_m21_north_clan",
+    "category": "REGION",
+    "titleEn": "Council of Northern Clans",
+    "titleAr": "مجلس عشائر الشمال",
+    "titleZh": "北方部族大会",
+    "descriptionEn": "On the Northern Plains the clans gathered to divide winter pastures and asked you to judge, as an outsider with no stake.",
+    "descriptionAr": "في السهول الشمالية اجتمعت العشائر لتقسيم مراعي الشتاء، وطلبوا منك الحكم لأنك غريب لا مصلحة له.",
+    "descriptionZh": "北原上各部族聚会划分冬牧场，请你这个无利害的外人来裁断。",
+    "minAge": 35,
+    "maxAge": 48,
+    "conditions": {
+      "requiredRegion": "NORTHERN_PLAINS"
+    },
+    "choices": [
+      {
+        "textEn": "Divide pastures by herd size",
+        "textAr": "اقسم المراعي بحسب حجم القطعان",
+        "textZh": "按畜群规模划分牧场",
+        "chance": 0.8,
+        "successConsequences": {
+          "smarts": 3,
+          "reputation": 3
+        },
+        "failureConsequences": {
+          "reputation": -2
+        }
+      },
+      {
+        "textEn": "Propose a shared pasture guarded in turns",
+        "textAr": "اقترح مرعى مشتركاً محروساً بالتناوب",
+        "textZh": "提议共享牧场轮流守护",
+        "chance": 0.7,
+        "successConsequences": {
+          "charisma": 3,
+          "karma": 3,
+          "reputation": 2
+        },
+        "failureConsequences": {
+          "reputation": -2,
+          "relationshipDelta": -5,
+          "relationshipType": "ENEMY"
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_m22_coast_storm",
+    "category": "REGION",
+    "titleEn": "Harbor Storm",
+    "titleAr": "عاصفة الميناء",
+    "titleZh": "港口风暴",
+    "descriptionEn": "A sudden storm struck the Eastern Sea harbor, fishing boats thrashing, alarm bells ringing, people shouting on the pier.",
+    "descriptionAr": "عاصفة مفاجئة ضربت ميناء البحر الشرقي، وقوارب الصيادين تتخبط، وأجراس الإنذار تدق، والناس يصرخون على الرصيف.",
+    "descriptionZh": "一场突如其来的风暴袭击东海港口，渔船颠簸，警钟长鸣，人们在码头呼喊。",
+    "minAge": 34,
+    "maxAge": 47,
+    "conditions": {
+      "requiredRegion": "COASTS"
+    },
+    "choices": [
+      {
+        "textEn": "Leap in to help haul the boats",
+        "textAr": "اقفز لمساعدة سحب القوارب",
+        "textZh": "跳下去帮忙拉船",
+        "chance": 0.7,
+        "successConsequences": {
+          "reputation": 4,
+          "karma": 5,
+          "health": 1
+        },
+        "failureConsequences": {
+          "health": -13
+        }
+      },
+      {
+        "textEn": "Organize people into rescue teams",
+        "textAr": "نظّم الناس في فرق إنقاذ",
+        "textZh": "组织众人分队救援",
+        "chance": 0.8,
+        "successConsequences": {
+          "charisma": 3,
+          "reputation": 3,
+          "karma": 4
+        },
+        "failureConsequences": {
+          "reputation": -1
+        }
+      },
+      {
+        "textEn": "Take shelter and wait it out",
+        "textAr": "احتمِ وانتظر انتهاء العاصفة",
+        "textZh": "躲避等风暴过去",
+        "chance": 0.95,
+        "successConsequences": {
+          "health": 1,
+          "karma": -3
+        },
+        "failureConsequences": {
+          "karma": -2
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_e01_legacy_manual",
+    "category": "KNOWLEDGE",
+    "titleEn": "Your Own Manual",
+    "titleAr": "دليلك الخاص",
+    "titleZh": "你自己的功法册",
+    "descriptionEn": "After a lifetime of training your moves and notes deserve writing down. A blank book lies before you, your pupil awaiting the first page.",
+    "descriptionAr": "بعد عمر من التدريب صارت حركاتك وملاحظاتك تستحق أن تُكتب. دفتر فارغ أمامك، وتلميذك ينتظر أول صفحة.",
+    "descriptionZh": "练了一辈子，你的招式与心得值得写下来。面前一本空册，弟子等着第一页。",
+    "minAge": 55,
+    "maxAge": 58,
+    "conditions": {
+      "forbiddenFlag": "evt2_done_e01_legacy_manual"
+    },
+    "choices": [
+      {
+        "textEn": "Write honestly, mistakes before triumphs",
+        "textAr": "اكتب بصدق، الأخطاء قبل النجاحات",
+        "textZh": "坦诚地写，先写错误再写成功",
+        "chance": 0.9,
+        "successConsequences": {
+          "comprehension": 5,
+          "karma": 4,
+          "reputation": 2,
+          "addFlags": [
+            "evt2_done_e01_legacy_manual"
+          ]
+        },
+        "failureConsequences": {
+          "comprehension": 3,
+          "addFlags": [
+            "evt2_done_e01_legacy_manual"
+          ]
+        }
+      },
+      {
+        "textEn": "Write the secrets complete, nothing withheld",
+        "textAr": "اكتب الأسرار كاملة بلا حذف",
+        "textZh": "完整写下秘诀，毫不保留",
+        "chance": 0.8,
+        "successConsequences": {
+          "reputation": 3,
+          "karma": 3,
+          "relationshipDelta": 7,
+          "relationshipType": "DISCIPLE",
+          "addFlags": [
+            "evt2_done_e01_legacy_manual"
+          ]
+        },
+        "failureConsequences": {
+          "reputation": 1,
+          "addFlags": [
+            "evt2_done_e01_legacy_manual"
+          ]
+        }
+      }
+    ],
+    "followUp": "evt2_e02_manual_heir"
+  },
+  {
+    "id": "evt2_e02_manual_heir",
+    "category": "KNOWLEDGE",
+    "titleEn": "Who Inherits the Manual",
+    "titleAr": "من يرث الدليل",
+    "titleZh": "谁继承功法册",
+    "descriptionEn": "Your manual is complete, and the question is harder than writing: to whom leave it? Your loyal pupil, a public library, or burn it so each finds their own road?",
+    "descriptionAr": "اكتمل دليلك، والسؤال أصعب من الكتابة: لمن تتركه؟ تلميذك الوفي، أم مكتبة عامة، أم تحرقه ليبدأ كل واحد طريقه؟",
+    "descriptionZh": "功法册写完了，问题比写作更难：留给谁？忠诚的弟子、公共书楼，还是烧掉让每人走自己的路？",
+    "minAge": 56,
+    "maxAge": 61,
+    "conditions": {
+      "forbiddenFlag": "evt2_done_e02_manual_heir"
+    },
+    "choices": [
+      {
+        "textEn": "Give it to your pupil with a charge of honor",
+        "textAr": "سلّمه لتلميذك مع وصية بالنزاهة",
+        "textZh": "交给弟子，并嘱托正道",
+        "chance": 0.9,
+        "successConsequences": {
+          "karma": 5,
+          "relationshipDelta": 9,
+          "relationshipType": "DISCIPLE",
+          "reputation": 2,
+          "addFlags": [
+            "evt2_done_e02_manual_heir"
+          ]
+        },
+        "failureConsequences": {
+          "karma": 3,
+          "addFlags": [
+            "evt2_done_e02_manual_heir"
+          ]
+        }
+      },
+      {
+        "textEn": "Gift it to a public library for all",
+        "textAr": "اهدِه لمكتبة عامة ليقرأه الجميع",
+        "textZh": "赠予公共书楼，人人可读",
+        "chance": 0.9,
+        "successConsequences": {
+          "karma": 6,
+          "reputation": 3,
+          "addFlags": [
+            "evt2_done_e02_manual_heir"
+          ]
+        },
+        "failureConsequences": {
+          "reputation": 1,
+          "addFlags": [
+            "evt2_done_e02_manual_heir"
+          ]
+        }
+      },
+      {
+        "textEn": "Burn the only copy",
+        "textAr": "احرق النسخة الوحيدة",
+        "textZh": "烧掉唯一的副本",
+        "chance": 0.85,
+        "successConsequences": {
+          "comprehension": 5,
+          "karma": 2,
+          "addFlags": [
+            "evt2_done_e02_manual_heir"
+          ]
+        },
+        "failureConsequences": {
+          "relationshipDelta": -6,
+          "relationshipType": "DISCIPLE",
+          "addFlags": [
+            "evt2_done_e02_manual_heir"
+          ]
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_e03_old_friend",
+    "category": "ADVENTURE",
+    "titleEn": "Journey to an Old Friend",
+    "titleAr": "رحلة إلى صديق قديم",
+    "titleZh": "去看老朋友",
+    "descriptionEn": "You heard your youth friend lives alone in a far northern village. The road is long for your legs, but letters no longer suffice at this age.",
+    "descriptionAr": "سمعت أن صديق شبابك يعيش وحيداً في قرية شمالية بعيدة. الطريق طويل على ساقيك، لكن الرسائل لا تكفي بعد هذا العمر.",
+    "descriptionZh": "听说少年时的朋友独自住在北方远村。路对你的腿来说太长，但这把年纪，书信已不够。",
+    "minAge": 60,
+    "maxAge": 63,
+    "conditions": {
+      "requiredFlag": "evt2_flag_fort_friends"
+    },
+    "choices": [
+      {
+        "textEn": "Travel to him however long the road",
+        "textAr": "سافر إليه مهما طال الطريق",
+        "textZh": "无论多远都去看他",
+        "chance": 0.8,
+        "successConsequences": {
+          "karma": 5,
+          "health": 1,
+          "relationshipDelta": 9,
+          "relationshipType": "FRIEND"
+        },
+        "failureConsequences": {
+          "health": -8
+        }
+      },
+      {
+        "textEn": "Send a gift and a long letter",
+        "textAr": "أرسل له هدية ورسالة طويلة",
+        "textZh": "寄去礼物和长信",
+        "chance": 0.9,
+        "successConsequences": {
+          "karma": 3,
+          "wealth": -60,
+          "relationshipDelta": 5,
+          "relationshipType": "FRIEND"
+        },
+        "failureConsequences": {
+          "wealth": -60
+        }
+      },
+      {
+        "textEn": "Invite him to visit you instead",
+        "textAr": "ادعُه لزيارتك بدلاً من ذلك",
+        "textZh": "邀他来你这里",
+        "chance": 0.75,
+        "successConsequences": {
+          "charisma": 2,
+          "relationshipDelta": 6,
+          "relationshipType": "FRIEND"
+        },
+        "failureConsequences": {
+          "relationshipDelta": -3,
+          "relationshipType": "FRIEND"
+        }
+      }
+    ],
+    "followUp": "evt2_e04_friend_feast"
+  },
+  {
+    "id": "evt2_e04_friend_feast",
+    "category": "SOCIAL",
+    "titleEn": "Feast of Memories",
+    "titleAr": "وليمة الذكريات",
+    "titleZh": "回忆之宴",
+    "descriptionEn": "You finally met: two aged faces, an unchanged laugh. Over a simple table you recalled names of the departed and tales you barely believe yourselves.",
+    "descriptionAr": "التقيتما أخيراً: وجهان شاخا وضحكة لم تتغير. على مائدة بسيطة استعدتما أسماء من رحلوا وحكايات لم تصدقاها أنتما نفسيكما.",
+    "descriptionZh": "你们终于相见：两张老去的脸，笑声未变。简朴的饭桌上，你们念起逝者的名字和连自己都难以置信的往事。",
+    "minAge": 61,
+    "maxAge": 66,
+    "conditions": {},
+    "choices": [
+      {
+        "textEn": "Cook together as in your youth",
+        "textAr": "اطبخا معاً كما في الشباب",
+        "textZh": "像少年时一样一起做饭",
+        "chance": 0.9,
+        "successConsequences": {
+          "health": 2,
+          "karma": 4,
+          "relationshipDelta": 9,
+          "relationshipType": "FRIEND"
+        },
+        "failureConsequences": {
+          "health": -2
+        }
+      },
+      {
+        "textEn": "Write down your tales before they are lost",
+        "textAr": "دوّن حكاياتكما قبل أن تضيع",
+        "textZh": "把你们的故事写下来，免得失传",
+        "chance": 0.85,
+        "successConsequences": {
+          "smarts": 2,
+          "comprehension": 3,
+          "reputation": 1
+        },
+        "failureConsequences": {
+          "smarts": 1
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_e05_garden",
+    "category": "HEALTH",
+    "titleEn": "The Healing Garden",
+    "titleAr": "حديقة الشفاء",
+    "titleZh": "疗愈之园",
+    "descriptionEn": "The Emerald Valley Sect granted you a plot for healing herbs; the valley soil is rich but water is far.",
+    "descriptionAr": "منحتك طائفة الوادي الزمردي قطعة أرض لزراعة أعشاب الشفاء، وتربة الوادي غنية لكن الماء بعيد.",
+    "descriptionZh": "翡翠谷派给你一块地种疗伤草药，谷中土肥，但水源较远。",
+    "minAge": 52,
+    "maxAge": 54,
+    "conditions": {
+      "requiredSect": "sect_emerald_valley"
+    },
+    "choices": [
+      {
+        "textEn": "Dig a small irrigation channel by hand",
+        "textAr": "احفر قناة ري صغيرة بيديك",
+        "textZh": "亲手挖一条小水渠",
+        "chance": 0.8,
+        "successConsequences": {
+          "health": 2,
+          "comprehension": 2,
+          "addFlags": [
+            "evt2_flag_healing_garden"
+          ]
+        },
+        "failureConsequences": {
+          "health": -6,
+          "addFlags": [
+            "evt2_flag_healing_garden"
+          ]
+        }
+      },
+      {
+        "textEn": "Plant drought-hardy herbs",
+        "textAr": "ازرع أعشاباً تتحمل العطش",
+        "textZh": "种耐旱的草药",
+        "chance": 0.85,
+        "successConsequences": {
+          "smarts": 2,
+          "addItems": [
+            "herb_spirit"
+          ],
+          "addFlags": [
+            "evt2_flag_healing_garden"
+          ]
+        },
+        "failureConsequences": {
+          "smarts": 1,
+          "addFlags": [
+            "evt2_flag_healing_garden"
+          ]
+        }
+      }
+    ],
+    "followUp": "evt2_e06_garden_harvest"
+  },
+  {
+    "id": "evt2_e06_garden_harvest",
+    "category": "HEALTH",
+    "titleEn": "Garden Harvest",
+    "titleAr": "حصاد الحديقة",
+    "titleZh": "园中收获",
+    "descriptionEn": "The healing garden bore fruit: herbs enough for the valley clinic a full month, and poor patients come without fear of price.",
+    "descriptionAr": "أثمرت حديقة الشفاء: أعشاب تكفي عيادة الوادي شهراً كاملاً، والمرضى الفقراء يأتون بلا خوف من الثمن.",
+    "descriptionZh": "疗愈之园丰收了：草药够谷中医馆用一整月，穷病人来时不再怕价钱。",
+    "minAge": 53,
+    "maxAge": 57,
+    "conditions": {
+      "requiredFlag": "evt2_flag_healing_garden"
+    },
+    "choices": [
+      {
+        "textEn": "Give the harvest free to the needy",
+        "textAr": "وزّع الحصاد مجاناً على المحتاجين",
+        "textZh": "把收获免费分给穷人",
+        "chance": 0.9,
+        "successConsequences": {
+          "karma": 7,
+          "reputation": 3,
+          "health": 1
+        },
+        "failureConsequences": {
+          "karma": 4
+        }
+      },
+      {
+        "textEn": "Sell half and fund expanding the garden",
+        "textAr": "بع نصفاً وموّل توسعة الحديقة",
+        "textZh": "卖一半，扩建园子",
+        "chance": 0.85,
+        "successConsequences": {
+          "wealth": 180,
+          "karma": 3
+        },
+        "failureConsequences": {
+          "wealth": 60
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_e07_apprentice_legacy",
+    "category": "CULTIVATION",
+    "titleEn": "Your Pupil, Now a Teacher",
+    "titleAr": "تلميذك صار معلّماً",
+    "titleZh": "弟子成了师父",
+    "descriptionEn": "Your old pupil is now a teacher with pupils of his own; he presented them to you one by one, asking your blessing and your harsh honest notes.",
+    "descriptionAr": "تلميذك القديم صار معلّماً له تلاميذه، وجاء يقدّمهم إليك واحداً واحداً ويطلب مباركتك وملاحظاتك القاسية الصادقة.",
+    "descriptionZh": "当年的弟子如今成了师父，有了自己的学生，带他们一一来见你，求你祝福和严厉坦诚的指点。",
+    "minAge": 55,
+    "maxAge": 70,
+    "conditions": {
+      "requiredFlag": "evt2_flag_apprentice",
+      "forbiddenFlag": "evt2_done_e07_apprentice_legacy"
+    },
+    "choices": [
+      {
+        "textEn": "Bless them and teach one move of yours",
+        "textAr": "باركهم وعلّمهم حركة واحدة من عندك",
+        "textZh": "祝福他们，教一招你的功夫",
+        "chance": 0.9,
+        "successConsequences": {
+          "reputation": 3,
+          "karma": 4,
+          "relationshipDelta": 9,
+          "relationshipType": "DISCIPLE",
+          "addFlags": [
+            "evt2_done_e07_apprentice_legacy"
+          ]
+        },
+        "failureConsequences": {
+          "health": -3,
+          "addFlags": [
+            "evt2_done_e07_apprentice_legacy"
+          ]
+        }
+      },
+      {
+        "textEn": "Gently critique your pupil’s faults before them",
+        "textAr": "انتقد أخطاء تلميذك أمامهم بلطف",
+        "textZh": "当着学生温和指出弟子的不足",
+        "chance": 0.8,
+        "successConsequences": {
+          "comprehension": 3,
+          "smarts": 2,
+          "relationshipDelta": 5,
+          "relationshipType": "DISCIPLE",
+          "addFlags": [
+            "evt2_done_e07_apprentice_legacy"
+          ]
+        },
+        "failureConsequences": {
+          "relationshipDelta": -5,
+          "relationshipType": "DISCIPLE",
+          "addFlags": [
+            "evt2_done_e07_apprentice_legacy"
+          ]
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_e08_orphan_visit",
+    "category": "SOCIAL",
+    "titleEn": "Your Adopted Daughter Visits",
+    "titleAr": "زيارة ابنتك بالتبني",
+    "titleZh": "养女来访",
+    "descriptionEn": "The child you adopted is now a woman with her own home and work; she visits laden with food and news, asking after your health like a little mother.",
+    "descriptionAr": "الطفلة التي تبنيتها صارت امرأة لها بيتها وعملها، وجاءت تزورك محمّلة بالطعام والأخبار، وتسأل عن صحتك كأمّ صغيرة.",
+    "descriptionZh": "你收养的孩子如今已成家立业，带着食物和消息来看你，像小母亲一样问你的身体。",
+    "minAge": 58,
+    "maxAge": 72,
+    "conditions": {
+      "requiredFlag": "evt2_flag_adopted_orphan",
+      "forbiddenFlag": "evt2_done_e08_orphan_visit"
+    },
+    "choices": [
+      {
+        "textEn": "Welcome her and cook together",
+        "textAr": "استقبلها واطبخا معاً",
+        "textZh": "迎接她，一起做饭",
+        "chance": 0.95,
+        "successConsequences": {
+          "health": 2,
+          "karma": 4,
+          "relationshipDelta": 9,
+          "relationshipType": "CHILD",
+          "addFlags": [
+            "evt2_done_e08_orphan_visit"
+          ]
+        },
+        "failureConsequences": {
+          "health": -1,
+          "addFlags": [
+            "evt2_done_e08_orphan_visit"
+          ]
+        }
+      },
+      {
+        "textEn": "Show her kept things from her childhood",
+        "textAr": "أرِها أشياء طفولتها المحفوظة",
+        "textZh": "给她看保存的童年旧物",
+        "chance": 0.9,
+        "successConsequences": {
+          "comprehension": 3,
+          "relationshipDelta": 8,
+          "relationshipType": "CHILD",
+          "addFlags": [
+            "evt2_done_e08_orphan_visit"
+          ]
+        },
+        "failureConsequences": {
+          "charisma": -1,
+          "addFlags": [
+            "evt2_done_e08_orphan_visit"
+          ]
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_e09_widow_return",
+    "category": "SOCIAL",
+    "titleEn": "The Widow’s Bread",
+    "titleAr": "خبز الأرملة",
+    "titleZh": "寡妇的面包",
+    "descriptionEn": "The widow you helped years ago now bakes for the whole village and sends you a hot loaf every week with her grandson, refusing payment.",
+    "descriptionAr": "الأرملة التي ساعدتها قبل سنوات صارت تخبز للقرية كلها، وترسل إليك كل جمعة رغيفاً ساخناً مع حفيدها ولا تقبل ثمناً.",
+    "descriptionZh": "多年前你帮过的寡妇如今为全村烤面包，每周让孙子给你送一个热面包，坚决不收钱。",
+    "minAge": 60,
+    "maxAge": 75,
+    "conditions": {
+      "requiredFlag": "evt2_flag_widow_aid",
+      "forbiddenFlag": "evt2_done_e09_widow_return"
+    },
+    "choices": [
+      {
+        "textEn": "Accept the bread and invite her grandson to lessons",
+        "textAr": "اقبل الخبز وادعُ حفيدها للدرس",
+        "textZh": "收下面包，邀她孙子来上课",
+        "chance": 0.9,
+        "successConsequences": {
+          "karma": 4,
+          "charisma": 2,
+          "relationshipDelta": 7,
+          "relationshipType": "ACQUAINTANCE",
+          "addFlags": [
+            "evt2_done_e09_widow_return"
+          ]
+        },
+        "failureConsequences": {
+          "karma": 2,
+          "addFlags": [
+            "evt2_done_e09_widow_return"
+          ]
+        }
+      },
+      {
+        "textEn": "Fund a bigger oven for her baking",
+        "textAr": "موّل فرناً أكبر لخبزها",
+        "textZh": "出资给她建更大的烤炉",
+        "chance": 0.85,
+        "successConsequences": {
+          "karma": 6,
+          "wealth": -180,
+          "reputation": 2,
+          "addFlags": [
+            "evt2_done_e09_widow_return"
+          ]
+        },
+        "failureConsequences": {
+          "wealth": -180,
+          "addFlags": [
+            "evt2_done_e09_widow_return"
+          ]
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_e10_widow_aid",
+    "category": "SOCIAL",
+    "titleEn": "The Neighborhood Widow",
+    "titleAr": "أرملة الحي",
+    "titleZh": "街坊寡妇",
+    "descriptionEn": "A widow in your neighborhood raises three children alone; her roof leaks rain, and she refuses charity, accepting only work.",
+    "descriptionAr": "أرملة في حيّك تربي ثلاثة أطفال وحدها، وسقف بيتها يسرّب المطر، وهي ترفض الصدقة وتقبل العمل فقط.",
+    "descriptionZh": "街坊一位寡妇独自养三个孩子，屋顶漏雨，她拒绝施舍，只接受工作。",
+    "minAge": 51,
+    "maxAge": 58,
+    "conditions": {},
+    "choices": [
+      {
+        "textEn": "Fix her roof in exchange for meals for her children",
+        "textAr": "أصلح سقفها مقابل وجبات لأطفالها",
+        "textZh": "修屋顶，换给孩子们的饭食",
+        "chance": 0.85,
+        "successConsequences": {
+          "karma": 6,
+          "addFlags": [
+            "evt2_flag_widow_aid"
+          ],
+          "relationshipDelta": 7,
+          "relationshipType": "ACQUAINTANCE"
+        },
+        "failureConsequences": {
+          "health": -6,
+          "addFlags": [
+            "evt2_flag_widow_aid"
+          ]
+        }
+      },
+      {
+        "textEn": "Employ her in dignified work at fair pay",
+        "textAr": "وظّفها في عمل كريم بأجر عادل",
+        "textZh": "给她一份体面工作，工钱公道",
+        "chance": 0.85,
+        "successConsequences": {
+          "karma": 5,
+          "wealth": -100,
+          "addFlags": [
+            "evt2_flag_widow_aid"
+          ]
+        },
+        "failureConsequences": {
+          "wealth": -100,
+          "addFlags": [
+            "evt2_flag_widow_aid"
+          ]
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_e11_healer_repay",
+    "category": "HEALTH",
+    "titleEn": "Repaying the Healer",
+    "titleAr": "ردّ الجميل للطبيب",
+    "titleZh": "报答医者",
+    "descriptionEn": "The valley healer who treated you on credit has aged; his clinic needs a roof and medicines. Your old debt sits in his ledger, never once demanded.",
+    "descriptionAr": "طبيب الوادي الذي عالجك على الحساب شاخ، وعيادته تحتاج سقفاً وأدوية. دينك القديم ما زال في دفتره، ولم يطالبك به قط.",
+    "descriptionZh": "当年赊账为你治病的谷中医者老了，医馆需要屋顶和药材。你的旧债还在他账本上，他从未催过。",
+    "minAge": 52,
+    "maxAge": 68,
+    "conditions": {
+      "requiredFlag": "evt2_flag_healer_debt",
+      "forbiddenFlag": "evt2_done_e11_healer_repay"
+    },
+    "choices": [
+      {
+        "textEn": "Repay double and repair the clinic",
+        "textAr": "سدّد الدين مضاعفاً وأصلح العيادة",
+        "textZh": "双倍偿还并修缮医馆",
+        "chance": 0.9,
+        "successConsequences": {
+          "karma": 7,
+          "wealth": -260,
+          "reputation": 3,
+          "health": 1,
+          "addFlags": [
+            "evt2_done_e11_healer_repay"
+          ]
+        },
+        "failureConsequences": {
+          "wealth": -260,
+          "karma": 4,
+          "addFlags": [
+            "evt2_done_e11_healer_repay"
+          ]
+        }
+      },
+      {
+        "textEn": "Work a month as his clinic assistant",
+        "textAr": "اعمل في عيادته شهراً مساعداً",
+        "textZh": "在医馆帮工一个月",
+        "chance": 0.85,
+        "successConsequences": {
+          "karma": 5,
+          "health": 2,
+          "smarts": 2,
+          "addFlags": [
+            "evt2_done_e11_healer_repay"
+          ]
+        },
+        "failureConsequences": {
+          "health": -4,
+          "addFlags": [
+            "evt2_done_e11_healer_repay"
+          ]
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_e12_desert_oasis",
+    "category": "REGION",
+    "titleEn": "Oasis of Memories",
+    "titleAr": "واحة الذكريات",
+    "titleZh": "回忆绿洲",
+    "descriptionEn": "You returned to the Western Desert oasis you crossed in youth; the palms are taller, the old guide gone, his son reading stars in his place.",
+    "descriptionAr": "عدت إلى واحة الصحراء الغربية التي عبرتها شاباً، فوجدت النخيل أطول والدليل القديم قد رحل، وابنه يقرأ النجوم مكانه.",
+    "descriptionZh": "你回到青年时穿越的西漠绿洲，棕榈更高了，老向导已逝，他的儿子接替他观星。",
+    "minAge": 55,
+    "maxAge": 70,
+    "conditions": {
+      "requiredRegion": "DESERTS"
+    },
+    "choices": [
+      {
+        "textEn": "Teach the guide’s son what his father taught you",
+        "textAr": "علّم ابن الدليل ما علّمك أبوه",
+        "textZh": "把他父亲教你的再教给他",
+        "chance": 0.85,
+        "successConsequences": {
+          "karma": 5,
+          "comprehension": 3,
+          "relationshipDelta": 7,
+          "relationshipType": "ACQUAINTANCE"
+        },
+        "failureConsequences": {
+          "karma": 3
+        }
+      },
+      {
+        "textEn": "Sit by the water and remember in silence",
+        "textAr": "اجلس عند الماء وتذكّر بصمت",
+        "textZh": "坐在水边静默回忆",
+        "chance": 0.95,
+        "successConsequences": {
+          "comprehension": 4,
+          "health": 1
+        },
+        "failureConsequences": {
+          "health": -2
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_e13_south_mist",
+    "category": "REGION",
+    "titleEn": "Southern Mist",
+    "titleAr": "ضباب الجنوب",
+    "titleZh": "南疆之雾",
+    "descriptionEn": "In the Southern Border valleys villagers treat your aching joints with hot herbal baths and tell of long lives in the mist.",
+    "descriptionAr": "في وديان الحدود الجنوبية يعالج أهل القرى مفاصلك المؤلمة بحمّامات أعشاب حارة، ويحكون عن أعمار طويلة في الضباب.",
+    "descriptionZh": "南疆山谷里，村民用热草药浴为你治关节疼痛，讲述雾中长寿的故事。",
+    "minAge": 54,
+    "maxAge": 69,
+    "conditions": {
+      "requiredRegion": "SOUTHERN_BORDER"
+    },
+    "choices": [
+      {
+        "textEn": "Accept treatment and stay a season",
+        "textAr": "اقبل العلاج وابقَ موسماً",
+        "textZh": "接受治疗，住一季",
+        "chance": 0.85,
+        "successConsequences": {
+          "health": 4,
+          "comprehension": 2,
+          "wealth": -80
+        },
+        "failureConsequences": {
+          "health": 1,
+          "wealth": -80
+        }
+      },
+      {
+        "textEn": "Learn the bath recipe and write it down",
+        "textAr": "تعلّم وصفة الحمّام ودوّنها",
+        "textZh": "学会药浴方子并记下",
+        "chance": 0.8,
+        "successConsequences": {
+          "smarts": 3,
+          "health": 2,
+          "addItems": [
+            "herb_spirit"
+          ]
+        },
+        "failureConsequences": {
+          "smarts": 1
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_e14_central_court",
+    "category": "REGION",
+    "titleEn": "Invitation to the Capital",
+    "titleAr": "دعوة إلى العاصمة",
+    "titleZh": "都城之邀",
+    "descriptionEn": "A council in the Central Continent invited you to honor veteran fighters and record their testimony of a bygone age; the road is long but the name endures.",
+    "descriptionAr": "دعاك مجلس في القارة الوسطى لتكريم قدامى المقاتلين وحفظ شهاداتهم عن زمن مضى، والسفر طويل لكن الاسم يبقى.",
+    "descriptionZh": "中州一个会馆邀你参加老武者表彰，记录他们对往昔的讲述；路途遥远，但名字会留下。",
+    "minAge": 56,
+    "maxAge": 72,
+    "conditions": {
+      "requiredRegion": "CENTRAL_PLAINS"
+    },
+    "choices": [
+      {
+        "textEn": "Travel and testify honestly to what you saw",
+        "textAr": "سافر واشهد بصدق على ما رأيت",
+        "textZh": "前去如实讲述亲历之事",
+        "chance": 0.85,
+        "successConsequences": {
+          "reputation": 4,
+          "smarts": 2,
+          "wealth": 100
+        },
+        "failureConsequences": {
+          "health": -7,
+          "reputation": 1
+        }
+      },
+      {
+        "textEn": "Decline and write your testimony in a letter",
+        "textAr": "اعتذر واكتب شهادتك في رسالة",
+        "textZh": "婉拒，写信寄去讲述",
+        "chance": 0.9,
+        "successConsequences": {
+          "reputation": 2,
+          "comprehension": 2
+        },
+        "failureConsequences": {
+          "reputation": 1
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_o01_morning",
+    "category": "HEALTH",
+    "titleEn": "Slow Morning Moves",
+    "titleAr": "حركات الصباح البطيئة",
+    "titleZh": "清晨慢动作",
+    "descriptionEn": "Each morning you perform your old moves very slowly in the yard; grandchildren mimic you laughing, then fall silent in respect without knowing why.",
+    "descriptionAr": "كل صباح تؤدي حركاتك القديمة ببطء شديد في الفناء، والأحفاد يقلدونك ضاحكين ثم يصمتون احتراماً دون أن يدركوا.",
+    "descriptionZh": "每天清晨，你在院里极慢地练旧招式，孙辈笑着模仿，随后不知不觉安静下来，心生敬意。",
+    "minAge": 81,
+    "maxAge": 90,
+    "conditions": {},
+    "choices": [
+      {
+        "textEn": "Teach them one move properly",
+        "textAr": "علّمهم حركة واحدة صحيحة",
+        "textZh": "认真教他们一招",
+        "chance": 0.85,
+        "successConsequences": {
+          "karma": 4,
+          "health": 1,
+          "relationshipDelta": 8,
+          "relationshipType": "FAMILY"
+        },
+        "failureConsequences": {
+          "health": -3
+        }
+      },
+      {
+        "textEn": "Keep to your moves and silence",
+        "textAr": "اكتفِ بحركتك وصمتك",
+        "textZh": "只管练你的，保持沉默",
+        "chance": 0.95,
+        "successConsequences": {
+          "comprehension": 4,
+          "health": 1
+        },
+        "failureConsequences": {
+          "health": -1
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_o02_stories",
+    "category": "SOCIAL",
+    "titleEn": "Tales for the Grandchildren",
+    "titleAr": "حكايات للأحفاد",
+    "titleZh": "给孙辈讲故事",
+    "descriptionEn": "Grandchildren crowd around you each evening asking for a new tale, and you know half your stories have grown finer than what truly happened.",
+    "descriptionAr": "يحتشد الأحفاد حولك كل مساء يطلبون حكاية جديدة، وأنت تعرف أن نصف حكاياتك صارت أجمل مما حدث فعلاً.",
+    "descriptionZh": "每晚孙辈围着你要听新故事，你心里清楚，一半故事已被你讲得比真事更精彩。",
+    "minAge": 82,
+    "maxAge": 95,
+    "conditions": {},
+    "choices": [
+      {
+        "textEn": "Tell the truth as it was, unadorned",
+        "textAr": "احكِ الحقيقة كما كانت، بلا زينة",
+        "textZh": "如实讲述，不加修饰",
+        "chance": 0.9,
+        "successConsequences": {
+          "karma": 4,
+          "charisma": 2,
+          "relationshipDelta": 8,
+          "relationshipType": "FAMILY"
+        },
+        "failureConsequences": {
+          "charisma": -1
+        }
+      },
+      {
+        "textEn": "Gild the tale a little so the lesson shines",
+        "textAr": "زيّن الحكاية قليلاً ليلمع الدرس",
+        "textZh": "稍加润色，让道理更亮",
+        "chance": 0.9,
+        "successConsequences": {
+          "charisma": 3,
+          "relationshipDelta": 8,
+          "relationshipType": "FAMILY"
+        },
+        "failureConsequences": {
+          "karma": -1
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_o03_memoir",
+    "category": "KNOWLEDGE",
+    "titleEn": "The Last Pages",
+    "titleAr": "آخر الصفحات",
+    "titleZh": "最后的篇章",
+    "descriptionEn": "Your pupil writes your life at your dictation, and you paused at the chapter of regrets: mistakes no one else knows. The brush awaits your decision.",
+    "descriptionAr": "تلميذك يكتب سيرتك بإملائك، وتوقفتما عند فصل الندم: أخطاء لم يعرفها أحد غيرك. القلم ينتظر قرارك.",
+    "descriptionZh": "弟子按你的口述写传记，停在悔恨一章：那些只有你知道的错误。笔等着你的决定。",
+    "minAge": 81,
+    "maxAge": 92,
+    "conditions": {
+      "forbiddenFlag": "evt2_done_o03_memoir"
+    },
+    "choices": [
+      {
+        "textEn": "Dictate the regrets in full, unvarnished",
+        "textAr": "أملِ الندم كاملاً بلا تجميل",
+        "textZh": "完整口述悔恨，不加粉饰",
+        "chance": 0.9,
+        "successConsequences": {
+          "karma": 6,
+          "comprehension": 5,
+          "reputation": 2,
+          "addFlags": [
+            "evt2_done_o03_memoir"
+          ]
+        },
+        "failureConsequences": {
+          "karma": 3,
+          "addFlags": [
+            "evt2_done_o03_memoir"
+          ]
+        }
+      },
+      {
+        "textEn": "Compress regret into a single line",
+        "textAr": "اختصر الندم في سطر واحد",
+        "textZh": "把悔恨缩成一行",
+        "chance": 0.9,
+        "successConsequences": {
+          "comprehension": 3,
+          "charisma": 1,
+          "addFlags": [
+            "evt2_done_o03_memoir"
+          ]
+        },
+        "failureConsequences": {
+          "smarts": -1,
+          "addFlags": [
+            "evt2_done_o03_memoir"
+          ]
+        }
+      },
+      {
+        "textEn": "Burn the chapter of regrets",
+        "textAr": "احرق فصل الندم",
+        "textZh": "烧掉悔恨一章",
+        "chance": 0.85,
+        "successConsequences": {
+          "karma": -3,
+          "comprehension": 2,
+          "addFlags": [
+            "evt2_done_o03_memoir"
+          ]
+        },
+        "failureConsequences": {
+          "relationshipDelta": -4,
+          "relationshipType": "DISCIPLE",
+          "addFlags": [
+            "evt2_done_o03_memoir"
+          ]
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_o04_meditation",
+    "category": "CULTIVATION",
+    "titleEn": "A Final Deep Meditation",
+    "titleAr": "تأمل أخير عميق",
+    "titleZh": "最后的深定",
+    "descriptionEn": "You sat to meditate as you have thousands of times, but this time breath grew light as if it no longer needed you, memories passing like clouds holding nothing.",
+    "descriptionAr": "جلست للتأمل كما جلست آلاف المرات، لكن هذه المرة صار التنفس خفيفاً كأنه لا يحتاجك، والذكريات تمر كسحاب لا يمسك بشيء.",
+    "descriptionZh": "你像千百次那样坐下打坐，但这一次呼吸轻得仿佛不再需要你，回忆如云飘过，什么也抓不住。",
+    "minAge": 83,
+    "maxAge": 98,
+    "conditions": {},
+    "choices": [
+      {
+        "textEn": "Stay in the stillness until it completes",
+        "textAr": "ابقَ في السكون حتى يكتمل",
+        "textZh": "安住寂静直至圆满",
+        "chance": 0.85,
+        "successConsequences": {
+          "comprehension": 8,
+          "qi": 2,
+          "health": 1
+        },
+        "failureConsequences": {
+          "health": -4,
+          "comprehension": 4
+        }
+      },
+      {
+        "textEn": "Open your eyes and smile at the yard",
+        "textAr": "افتح عينيك وابتسم للفناء",
+        "textZh": "睁开眼，对院子微笑",
+        "chance": 0.95,
+        "successConsequences": {
+          "karma": 4,
+          "charisma": 2
+        },
+        "failureConsequences": {
+          "health": -1
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_o05_inheritance",
+    "category": "WEALTH",
+    "titleEn": "Dividing the Inheritance",
+    "titleAr": "قسمة الميراث",
+    "titleZh": "分家产",
+    "descriptionEn": "You gathered children and grandchildren to divide what you own while you live, so they do not quarrel after you. Every eye watches you, every heart hides its reckoning.",
+    "descriptionAr": "جمعت أبناءك وأحفادك لتقسيم ما تملك وأنت حي، حتى لا يتنازعوا بعدك. كل عين تنظر إليك وكل قلب يخفي حسابه.",
+    "descriptionZh": "你召集儿孙，在生前分好家产，免得身后争吵。每双眼睛看着你，每颗心藏着自己的算盘。",
+    "minAge": 84,
+    "maxAge": 96,
+    "conditions": {
+      "forbiddenFlag": "evt2_done_o05_inheritance"
+    },
+    "choices": [
+      {
+        "textEn": "Divide justly and explain each decision",
+        "textAr": "اقسم بالعدل واشرح كل قرار",
+        "textZh": "公平分配并说明每个决定",
+        "chance": 0.85,
+        "successConsequences": {
+          "karma": 6,
+          "charisma": 2,
+          "relationshipDelta": 7,
+          "relationshipType": "FAMILY",
+          "addFlags": [
+            "evt2_done_o05_inheritance"
+          ]
+        },
+        "failureConsequences": {
+          "relationshipDelta": -5,
+          "relationshipType": "FAMILY",
+          "addFlags": [
+            "evt2_done_o05_inheritance"
+          ]
+        }
+      },
+      {
+        "textEn": "Leave most to whoever needs most",
+        "textAr": "اترك الأكثر لمن يحتاج أكثر",
+        "textZh": "多给最需要的人",
+        "chance": 0.8,
+        "successConsequences": {
+          "karma": 6,
+          "relationshipDelta": 5,
+          "relationshipType": "FAMILY",
+          "addFlags": [
+            "evt2_done_o05_inheritance"
+          ]
+        },
+        "failureConsequences": {
+          "relationshipDelta": -7,
+          "relationshipType": "FAMILY",
+          "addFlags": [
+            "evt2_done_o05_inheritance"
+          ]
+        }
+      },
+      {
+        "textEn": "Donate most of the wealth to the village",
+        "textAr": "تبرع بمعظم المال للقرية",
+        "textZh": "把大半家产捐给村子",
+        "chance": 0.85,
+        "successConsequences": {
+          "karma": 8,
+          "reputation": 4,
+          "wealth": -300,
+          "addFlags": [
+            "evt2_done_o05_inheritance"
+          ]
+        },
+        "failureConsequences": {
+          "relationshipDelta": -6,
+          "relationshipType": "FAMILY",
+          "karma": 5,
+          "addFlags": [
+            "evt2_done_o05_inheritance"
+          ]
+        }
+      }
+    ],
+    "followUp": null
+  },
+  {
+    "id": "evt2_o06_last_journey",
+    "category": "ADVENTURE",
+    "titleEn": "A Last Journey to the Sea",
+    "titleAr": "رحلة أخيرة إلى البحر",
+    "titleZh": "最后一次去看海",
+    "descriptionEn": "You asked to be carried to the Eastern Sea coast to watch the sun set into the water one last time, as you saw it a fearless youth.",
+    "descriptionAr": "طلبت أن يحملوك إلى ساحل البحر الشرقي لترى الشمس تغيب في الماء مرة أخيرة، كما رأيتها شاباً لا يعرف الخوف.",
+    "descriptionZh": "你请人抬你去东海边，最后一次看太阳沉入海中，如同青年无畏时看过的那样。",
+    "minAge": 81,
+    "maxAge": 90,
+    "conditions": {
+      "requiredRegion": "COASTS"
+    },
+    "choices": [
+      {
+        "textEn": "Sit on the sand until the last light",
+        "textAr": "اجلس على الرمل حتى آخر ضوء",
+        "textZh": "坐在沙滩上直到最后一缕光",
+        "chance": 0.9,
+        "successConsequences": {
+          "comprehension": 6,
+          "karma": 4,
+          "health": 1
+        },
+        "failureConsequences": {
+          "health": -5
+        }
+      },
+      {
+        "textEn": "Teach your companions the star names",
+        "textAr": "علّم مرافقيك أسماء النجوم",
+        "textZh": "教同行者认星星的名字",
+        "chance": 0.85,
+        "successConsequences": {
+          "smarts": 2,
+          "charisma": 2,
+          "relationshipDelta": 7,
+          "relationshipType": "FAMILY"
+        },
+        "failureConsequences": {
+          "health": -3
+        }
+      }
+    ],
+    "followUp": null
+  }
+]

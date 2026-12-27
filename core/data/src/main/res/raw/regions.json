@@ -1,0 +1,404 @@
+[
+  {
+    "id": "CENTRAL_PLAINS",
+    "nameEn": "Central Continent",
+    "nameAr": "القارة الوسطى",
+    "nameZh": "中州",
+    "descriptionEn": "The prosperous heartland of the martial world, home to ancient imperial academies, grand sects, and fierce political intrigue.",
+    "descriptionAr": "قلب عالم الفنون القتالية وموطن الأكاديميات الإمبراطورية والطوائف العظمى وميادين الصراع على النفوذ.",
+    "descriptionZh": "武林腹地，宗门林立，风云际会。",
+    "locations": [
+      {
+        "id": "loc_central_capital",
+        "nameEn": "Capital City",
+        "nameAr": "المدينة العاصمة",
+        "nameZh": "都城"
+      },
+      {
+        "id": "loc_central_market",
+        "nameEn": "Great Market",
+        "nameAr": "السوق الكبير",
+        "nameZh": "大集市"
+      },
+      {
+        "id": "loc_central_academy",
+        "nameEn": "Imperial Academy",
+        "nameAr": "الأكاديمية الإمبراطورية",
+        "nameZh": "皇家书院"
+      },
+      {
+        "id": "loc_central_azure_peak",
+        "nameEn": "Azure Cloud Peak",
+        "nameAr": "قمة السحابة الزرقاء",
+        "nameZh": "青云峰"
+      }
+    ],
+    "dangerLevel": 2,
+    "travelCost": 80,
+    "travelYears": 1,
+    "specialty": "Trade, academies, and sect diplomacy",
+    "specialtyAr": "التجارة والأكاديميات ودبلوماسية الطوائف",
+    "specialResourcesHintEn": "Manuscripts, fine cloth, and auction houses",
+    "specialResourcesHintAr": "المخطوطات والأقمشة الفاخرة ودور المزادات",
+    "localThreatEn": "Political intrigue and rival sect envoys",
+    "localThreatAr": "المكائد السياسية ومبعوثو الطوائف المنافسة",
+    "availableActivities": [
+      "act_make_friend",
+      "act_banquet",
+      "act_read_book",
+      "act_philosophy",
+      "act_trade",
+      "act_tournament"
+    ]
+  },
+  {
+    "id": "NORTHERN_PLAINS",
+    "nameEn": "Northern Plains",
+    "nameAr": "السهول الشمالية",
+    "nameZh": "北原",
+    "descriptionEn": "Sweeping wind-scoured steppes and frost-hardened plateaus where hardy clans forge unyielding bodies and direct blades.",
+    "descriptionAr": "سهول شاسعة تعصف بها الرياح الشمالية الباردة، تصقل أجساد المقاتلين وتشتهر بالعشائر الصلبة والسيوف الحاسمة.",
+    "descriptionZh": "朔风凛冽的北方草原，豪杰辈出，民风彪悍。",
+    "locations": [
+      {
+        "id": "loc_north_steppe_camp",
+        "nameEn": "Steppe Camp",
+        "nameAr": "مخيم السهول",
+        "nameZh": "草原营地"
+      },
+      {
+        "id": "loc_north_horse_market",
+        "nameEn": "Horse Market",
+        "nameAr": "سوق الخيول",
+        "nameZh": "马市"
+      },
+      {
+        "id": "loc_north_iron_yard",
+        "nameEn": "Iron Fist Yard",
+        "nameAr": "ساحة القبضة الحديدية",
+        "nameZh": "铁拳场"
+      },
+      {
+        "id": "loc_north_frost_pass",
+        "nameEn": "Frost Pass",
+        "nameAr": "ممر الصقيع",
+        "nameZh": "霜冻山口"
+      }
+    ],
+    "dangerLevel": 3,
+    "travelCost": 120,
+    "travelYears": 1,
+    "specialty": "Horses, body tempering, and hardy clans",
+    "specialtyAr": "الخيول وصقل الجسد والعشائر الصلبة",
+    "specialResourcesHintEn": "Strong horses, furs, and iron ore",
+    "specialResourcesHintAr": "الخيول القوية والفراء وخام الحديد",
+    "localThreatEn": "Clan feuds and bitter winter storms",
+    "localThreatAr": "نزاعات العشائر وعواصف الشتاء القاسية",
+    "availableActivities": [
+      "act_exercise",
+      "act_duel_practice",
+      "act_seek_master",
+      "act_explore_wilds"
+    ]
+  },
+  {
+    "id": "DESERTS",
+    "nameEn": "Western Desert",
+    "nameAr": "الصحراء الغربية",
+    "nameZh": "西漠",
+    "descriptionEn": "Scorching golden dunes hiding buried ruins, nomadic caravans, and scorching yang techniques.",
+    "descriptionAr": "كثبان ذهبية لاهبة تخفي أطلالاً مدفونة وقوافل رحّالة وفنون طاقة شمسية حارقة.",
+    "descriptionZh": "黄沙漫天，古迹深埋，奇遇与危机并存。",
+    "locations": [
+      {
+        "id": "loc_desert_crimson_oasis",
+        "nameEn": "Crimson Oasis",
+        "nameAr": "الواحة القرمزية",
+        "nameZh": "红莲绿洲"
+      },
+      {
+        "id": "loc_desert_caravan_rest",
+        "nameEn": "Caravan Rest",
+        "nameAr": "استراحة القوافل",
+        "nameZh": "驼队驿站"
+      },
+      {
+        "id": "loc_desert_buried_ruins",
+        "nameEn": "Buried Ruins",
+        "nameAr": "الأطلال المدفونة",
+        "nameZh": "埋没的遗迹"
+      },
+      {
+        "id": "loc_desert_salt_flats",
+        "nameEn": "Salt Flats",
+        "nameAr": "مسطحات الملح",
+        "nameZh": "盐滩"
+      }
+    ],
+    "dangerLevel": 3,
+    "travelCost": 180,
+    "travelYears": 2,
+    "specialty": "Caravan trade, heat arts, and buried ruins",
+    "specialtyAr": "تجارة القوافل وفنون الحرارة والأطلال المدفونة",
+    "specialResourcesHintEn": "Salt, gems, and relics from the dunes",
+    "specialResourcesHintAr": "الملح والأحجار الكريمة وآثار الكثبان",
+    "localThreatEn": "Sandstorms, thirst, and oasis debt collectors",
+    "localThreatAr": "العواصف الرملية والعطش ومحصّلو ديون الواحات",
+    "availableActivities": [
+      "act_trade",
+      "act_explore_wilds",
+      "act_buy_weapon",
+      "act_craft_pill"
+    ]
+  },
+  {
+    "id": "SOUTHERN_BORDER",
+    "nameEn": "Southern Border",
+    "nameAr": "الحدود الجنوبية",
+    "nameZh": "南疆",
+    "descriptionEn": "Misty valleys, venomous jungles, and secluded medicine clans guarding rare herbs and ancient poison arts.",
+    "descriptionAr": "وديان ضبابية وأدغال غامضة تشتهر بعشائر الطب والأعشاب النادرة وفنون السموم والنجاة.",
+    "descriptionZh": "十万大山，毒瘴与灵药共生，隐世高人众多。",
+    "locations": [
+      {
+        "id": "loc_south_emerald_valley",
+        "nameEn": "Emerald Valley",
+        "nameAr": "الوادي الزمردي",
+        "nameZh": "翡翠谷"
+      },
+      {
+        "id": "loc_south_mist_village",
+        "nameEn": "Mist Village",
+        "nameAr": "قرية الضباب",
+        "nameZh": "雾村"
+      },
+      {
+        "id": "loc_south_herb_market",
+        "nameEn": "Herb Market",
+        "nameAr": "سوق الأعشاب",
+        "nameZh": "药材市集"
+      },
+      {
+        "id": "loc_south_jungle_path",
+        "nameEn": "Jungle Path",
+        "nameAr": "درب الأدغال",
+        "nameZh": "丛林小径"
+      }
+    ],
+    "dangerLevel": 4,
+    "travelCost": 160,
+    "travelYears": 2,
+    "specialty": "Healing herbs, needle arts, and medicine clans",
+    "specialtyAr": "أعشاب الشفاء وفنون الإبر وعشائر الطب",
+    "specialResourcesHintEn": "Rare herbs and clinic remedies",
+    "specialResourcesHintAr": "الأعشاب النادرة وعلاجات العيادات",
+    "localThreatEn": "Poisonous mists, beasts, and herb poachers",
+    "localThreatAr": "الضباب السام والوحوش وصيادو الأعشاب غير الشرعيين",
+    "availableActivities": [
+      "act_herb_foraging",
+      "act_visit_doctor",
+      "act_herbal_bath",
+      "act_explore_wilds"
+    ]
+  },
+  {
+    "id": "COASTS",
+    "nameEn": "Eastern Sea",
+    "nameAr": "البحر الشرقي",
+    "nameZh": "东海",
+    "descriptionEn": "Tempestuous archipelagos, misty sea pavilions, and maritime auctions drawing masters from every shore.",
+    "descriptionAr": "أرخبيلات عاصفة وأجنحة بحرية غامضة ومزادات كبرى تستقطب الأسياد من كل الآفاق.",
+    "descriptionZh": "沧海烟波，岛屿星罗，海外奇珍云集。",
+    "locations": [
+      {
+        "id": "loc_coast_harbor",
+        "nameEn": "Eastern Harbor",
+        "nameAr": "الميناء الشرقي",
+        "nameZh": "东海港"
+      },
+      {
+        "id": "loc_coast_auction_house",
+        "nameEn": "Maritime Auction House",
+        "nameAr": "دار المزادات البحرية",
+        "nameZh": "海市拍卖行"
+      },
+      {
+        "id": "loc_coast_fisher_village",
+        "nameEn": "Fisher Village",
+        "nameAr": "قرية الصيادين",
+        "nameZh": "渔村"
+      },
+      {
+        "id": "loc_coast_mist_isles",
+        "nameEn": "Mist Isles",
+        "nameAr": "جزر الضباب",
+        "nameZh": "雾岛"
+      }
+    ],
+    "dangerLevel": 3,
+    "travelCost": 200,
+    "travelYears": 2,
+    "specialty": "Maritime trade, auctions, and pearl diving",
+    "specialtyAr": "التجارة البحرية والمزادات والغوص على اللؤلؤ",
+    "specialResourcesHintEn": "Pearls, sea goods, and foreign rarities",
+    "specialResourcesHintAr": "اللؤلؤ وبضائع البحر ونوادر الأجانب",
+    "localThreatEn": "Storms, pirates, and dockside brawls",
+    "localThreatAr": "العواصف والقراصنة وشجارات الأرصفة",
+    "availableActivities": [
+      "act_trade",
+      "act_tavern_rumors",
+      "act_read_manual",
+      "act_explore_wilds"
+    ]
+  },
+  {
+    "id": "VERDANT_BASIN",
+    "nameEn": "Verdant Basin",
+    "nameAr": "الحوض الأخضر",
+    "nameZh": "翠盆",
+    "descriptionEn": "A fertile river basin of terraced grain fields, herb gardens, and canal towns that feed half the martial world in lean years.",
+    "descriptionAr": "حوض نهري خصب من حقول الحبوب المدرّجة وحدائق الأعشاب وبلدات القنوات، يطعم نصف عالم الفنون القتالية في سنوات القحط.",
+    "descriptionZh": "河渠纵横的丰饶盆地，梯田药圃遍布，荒年亦能供粮半个江湖。",
+    "locations": [
+      {
+        "id": "loc_verdant_canal_town",
+        "nameEn": "Canal Town",
+        "nameAr": "بلدة القنوات",
+        "nameZh": "渠镇"
+      },
+      {
+        "id": "loc_verdant_grain_market",
+        "nameEn": "Grain Market",
+        "nameAr": "سوق الحبوب",
+        "nameZh": "粮市"
+      },
+      {
+        "id": "loc_verdant_herb_gardens",
+        "nameEn": "Herb Gardens",
+        "nameAr": "حدائق الأعشاب",
+        "nameZh": "药圃"
+      },
+      {
+        "id": "loc_verdant_old_dike",
+        "nameEn": "Old Dike",
+        "nameAr": "السد القديم",
+        "nameZh": "古堤"
+      }
+    ],
+    "dangerLevel": 2,
+    "travelCost": 90,
+    "travelYears": 1,
+    "specialty": "Grain, medicinal herbs, and canal trade",
+    "specialtyAr": "الحبوب والأعشاب الطبية وتجارة القنوات",
+    "specialResourcesHintEn": "Bulk grain, fresh herbs, and river fish",
+    "specialResourcesHintAr": "الحبوب بالجملة والأعشاب الطازجة وأسماك النهر",
+    "localThreatEn": "Flood years, grain-hoarding guilds, and canal toll gangs",
+    "localThreatAr": "سنوات الفيضان ونقابات احتكار الحبوب وعصابات رسوم القنوات",
+    "availableActivities": [
+      "act_herb_foraging",
+      "act_trade",
+      "act_make_friend",
+      "act_explore_wilds"
+    ]
+  },
+  {
+    "id": "ASHEN_WASTES",
+    "nameEn": "Ashen Wastes",
+    "nameAr": "القفار الرمادية",
+    "nameZh": "灰原",
+    "descriptionEn": "Volcanic ash flats and smoking calderas where mine clans dig rare metals and forge weapons in earth-fire vents.",
+    "descriptionAr": "سهول رماد بركاني وفوهات مدخّنة تحفر فيها عشائر المناجم المعادن النادرة وتصوغ الأسلحة على نيران باطن الأرض.",
+    "descriptionZh": "火山灰原与冒烟的火山口，矿族掘取稀有金属，借地火锻造兵器。",
+    "locations": [
+      {
+        "id": "loc_ashen_forge_camp",
+        "nameEn": "Forge Camp",
+        "nameAr": "مخيم المصاهر",
+        "nameZh": "锻造营"
+      },
+      {
+        "id": "loc_ashen_obsidian_mine",
+        "nameEn": "Obsidian Mine",
+        "nameAr": "منجم السجّ الأسود",
+        "nameZh": "黑曜石矿"
+      },
+      {
+        "id": "loc_ashen_caldera_rim",
+        "nameEn": "Caldera Rim",
+        "nameAr": "حافة الفوهة",
+        "nameZh": "火山口缘"
+      },
+      {
+        "id": "loc_ashen_ash_road",
+        "nameEn": "Ash Road",
+        "nameAr": "طريق الرماد",
+        "nameZh": "灰路"
+      }
+    ],
+    "dangerLevel": 4,
+    "travelCost": 170,
+    "travelYears": 2,
+    "specialty": "Rare metals, earth-fire forging, and mine clans",
+    "specialtyAr": "المعادن النادرة والحدادة بنار باطن الأرض وعشائر المناجم",
+    "specialResourcesHintEn": "Rare ores, obsidian, and forged weapons",
+    "specialResourcesHintAr": "الخامات النادرة والسجّ الأسود والأسلحة المصوغة",
+    "localThreatEn": "Ash storms, vent eruptions, and mine-clan claim wars",
+    "localThreatAr": "عواصف الرماد وثورات الفتحات وحروب عشائر المناجم على المطالبات",
+    "availableActivities": [
+      "act_buy_weapon",
+      "act_explore_wilds",
+      "act_duel_practice",
+      "act_trade"
+    ]
+  },
+  {
+    "id": "JADE_ARCHIPELAGO",
+    "nameEn": "Jade Archipelago",
+    "nameAr": "أرخبيل اليشم",
+    "nameZh": "玉群岛",
+    "descriptionEn": "Green island ports strung along calm straits, trading sea herbs, pearls, and jade between every shore of the martial world.",
+    "descriptionAr": "موانئ جزر خضراء على مضائق هادئة، تتاجر بأعشاب البحر واللؤلؤ واليشم بين كل شواطئ عالم الفنون القتالية.",
+    "descriptionZh": "碧岛港口串联平静海峡，海药、珍珠与玉石通商各方。",
+    "locations": [
+      {
+        "id": "loc_jade_harbor",
+        "nameEn": "Jade Harbor",
+        "nameAr": "ميناء اليشم",
+        "nameZh": "玉港"
+      },
+      {
+        "id": "loc_jade_pearl_beds",
+        "nameEn": "Pearl Beds",
+        "nameAr": "مصائد اللؤلؤ",
+        "nameZh": "珍珠滩"
+      },
+      {
+        "id": "loc_jade_herb_isle",
+        "nameEn": "Herb Isle",
+        "nameAr": "جزيرة الأعشاب",
+        "nameZh": "药岛"
+      },
+      {
+        "id": "loc_jade_causeway",
+        "nameEn": "Stone Causeway",
+        "nameAr": "الجسر الحجري",
+        "nameZh": "石堤道"
+      }
+    ],
+    "dangerLevel": 3,
+    "travelCost": 190,
+    "travelYears": 2,
+    "specialty": "Island trade, sea herbs, and pearl diving",
+    "specialtyAr": "تجارة الجزر وأعشاب البحر والغوص على اللؤلؤ",
+    "specialResourcesHintEn": "Pearls, sea herbs, and carved jade",
+    "specialResourcesHintAr": "اللؤلؤ وأعشاب البحر واليشم المنحوت",
+    "localThreatEn": "Reef pirates, strait tolls, and sudden squalls",
+    "localThreatAr": "قراصنة الشعاب ورسوم المضائق والعواصف المفاجئة",
+    "availableActivities": [
+      "act_trade",
+      "act_tavern_rumors",
+      "act_herb_foraging",
+      "act_explore_wilds"
+    ]
+  }
+]
