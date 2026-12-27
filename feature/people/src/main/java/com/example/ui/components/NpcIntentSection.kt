@@ -389,22 +389,22 @@ private fun npcIntentAccent(intent: String, palette: WuxiaPalette): Color = when
 // Keys are NpcActionKind names; phrasing stays a whisper, never a certainty.
 private fun npcIntentWhisper(name: String, intent: String, lang: AppLanguage): String =
     when (intent) {
-        "HARM_PLAYER" -> npcIntentTri(lang, "Word is $name is quietly preparing to move against you.", "يُقال إن $name يستعد بهدوء للتحرك ضدك.", "听说$name正悄悄准备对你下手。")
-        "REVENGE" -> npcIntentTri(lang, "$name has been asking after your whereabouts — old scores are being counted.", "$name يسأل عن مكانك — حسابات قديمة تُصفّى.", "$name四处打听你的下落——旧账正在清算。")
-        "SCHEME" -> npcIntentTri(lang, "$name is weaving something in the shadows; your name keeps surfacing.", "$name ينسج شيئاً في الظل؛ واسمك يتردد.", "$name在暗处谋划着什么；你的名字频频出现。")
-        "CHALLENGE_RIVAL" -> npcIntentTri(lang, "$name is sharpening for a challenge — pride demands an audience.", "$name يستعد لتحدٍّ — الكبرياء يطلب جمهوراً.", "$name正磨剑备战——傲气需要观众。")
-        "AID_PLAYER" -> npcIntentTri(lang, "$name seems ready to stand with you when it matters.", "يبدو أن $name مستعد للوقوف معك حين يهم الأمر.", "$name似乎准备在关键时刻与你站在一起。")
-        "REPAY_FAVOR" -> npcIntentTri(lang, "$name has not forgotten what you did — a repayment is being prepared.", "$name لم ينسَ ما فعلته — ردٌّ للجميل يُجهَّز.", "$name没有忘记你的恩情——正在准备报答。")
-        "GIFT" -> npcIntentTri(lang, "$name is preparing a gift with your name on it.", "$name يُجهّز هدية تحمل اسمك.", "$name正备一份写着你名字的礼物。")
-        "SPREAD_WORD" -> npcIntentTri(lang, "$name has been telling your story in the teahouses.", "$name يروي قصتك في المقاهي.", "$name在茶馆里讲述你的故事。")
-        "COURT_ALLY" -> npcIntentTri(lang, "$name is courting allies — and watching who you stand with.", "$name يستقطب الحلفاء — ويراقب مع من تقف.", "$name正在拉拢盟友——也在留意你的立场。")
-        "RECRUIT" -> npcIntentTri(lang, "$name is gathering people; an invitation may reach you.", "$name يجمع الأنصار؛ وقد تصلك دعوة.", "$name正在招揽人手；邀约或许将至。")
-        "TRAIN_DISCIPLE" -> npcIntentTri(lang, "$name is pouring years into a disciple's training.", "$name يسكب سنواته في تدريب تلميذ.", "$name正倾注心血培养弟子。")
-        "SEEK_RESOURCE" -> npcIntentTri(lang, "$name is hunting for something rare — and may cross your path.", "$name يطارد شيئاً نادراً — وقد يتقاطع مع طريقك.", "$name在寻觅稀罕之物——或与你狭路相逢。")
-        "MIGRATE" -> npcIntentTri(lang, "$name is packing for a long road away from here.", "$name يحزم أمتعته لطريق طويل بعيداً عن هنا.", "$name正收拾行装，准备远行。")
-        "LIE_LOW" -> npcIntentTri(lang, "$name has gone quiet, keeping well out of sight.", "$name صمت واختفى عن الأنظار.", "$name沉寂下来，避人耳目。")
-        "CULTIVATE" -> npcIntentTri(lang, "$name has withdrawn to cultivate in earnest.", "$name انسحب للزراعة بجدية.", "$name已闭关潜心修炼。")
-        else -> npcIntentTri(lang, "$name is up to something — the teahouses are guessing.", "$name يدبّر شيئاً — والمقاهي تخمّن.", "$name有所图谋——茶馆里众说纷纭。")
+        "HARM_PLAYER" -> npcIntentTri(lang, "Word is $name is quietly preparing to move against you.", "يُقال إن $name يستعد بهدوء للتحرك ضدك.", "听说${name}正悄悄准备对你下手。")
+        "REVENGE" -> npcIntentTri(lang, "$name has been asking after your whereabouts — old scores are being counted.", "$name يسأل عن مكانك — حسابات قديمة تُصفّى.", "${name}四处打听你的下落——旧账正在清算。")
+        "SCHEME" -> npcIntentTri(lang, "$name is weaving something in the shadows; your name keeps surfacing.", "$name ينسج شيئاً في الظل؛ واسمك يتردد.", "${name}在暗处谋划着什么；你的名字频频出现。")
+        "CHALLENGE_RIVAL" -> npcIntentTri(lang, "$name is sharpening for a challenge — pride demands an audience.", "$name يستعد لتحدٍّ — الكبرياء يطلب جمهوراً.", "${name}正磨剑备战——傲气需要观众。")
+        "AID_PLAYER" -> npcIntentTri(lang, "$name seems ready to stand with you when it matters.", "يبدو أن $name مستعد للوقوف معك حين يهم الأمر.", "${name}似乎准备在关键时刻与你站在一起。")
+        "REPAY_FAVOR" -> npcIntentTri(lang, "$name has not forgotten what you did — a repayment is being prepared.", "$name لم ينسَ ما فعلته — ردٌّ للجميل يُجهَّز.", "${name}没有忘记你的恩情——正在准备报答。")
+        "GIFT" -> npcIntentTri(lang, "$name is preparing a gift with your name on it.", "$name يُجهّز هدية تحمل اسمك.", "${name}正备一份写着你名字的礼物。")
+        "SPREAD_WORD" -> npcIntentTri(lang, "$name has been telling your story in the teahouses.", "$name يروي قصتك في المقاهي.", "${name}在茶馆里讲述你的故事。")
+        "COURT_ALLY" -> npcIntentTri(lang, "$name is courting allies — and watching who you stand with.", "$name يستقطب الحلفاء — ويراقب مع من تقف.", "${name}正在拉拢盟友——也在留意你的立场。")
+        "RECRUIT" -> npcIntentTri(lang, "$name is gathering people; an invitation may reach you.", "$name يجمع الأنصار؛ وقد تصلك دعوة.", "${name}正在招揽人手；邀约或许将至。")
+        "TRAIN_DISCIPLE" -> npcIntentTri(lang, "$name is pouring years into a disciple's training.", "$name يسكب سنواته في تدريب تلميذ.", "${name}正倾注心血培养弟子。")
+        "SEEK_RESOURCE" -> npcIntentTri(lang, "$name is hunting for something rare — and may cross your path.", "$name يطارد شيئاً نادراً — وقد يتقاطع مع طريقك.", "${name}在寻觅稀罕之物——或与你狭路相逢。")
+        "MIGRATE" -> npcIntentTri(lang, "$name is packing for a long road away from here.", "$name يحزم أمتعته لطريق طويل بعيداً عن هنا.", "${name}正收拾行装，准备远行。")
+        "LIE_LOW" -> npcIntentTri(lang, "$name has gone quiet, keeping well out of sight.", "$name صمت واختفى عن الأنظار.", "${name}沉寂下来，避人耳目。")
+        "CULTIVATE" -> npcIntentTri(lang, "$name has withdrawn to cultivate in earnest.", "$name انسحب للزراعة بجدية.", "${name}已闭关潜心修炼。")
+        else -> npcIntentTri(lang, "$name is up to something — the teahouses are guessing.", "$name يدبّر شيئاً — والمقاهي تخمّن.", "${name}有所图谋——茶馆里众说纷纭。")
     }
 
 private fun deedKindPhrase(kind: DeedKind, lang: AppLanguage): String = when (kind) {
@@ -445,17 +445,17 @@ private fun strongestMemorySentence(
         memory.valence >= 15 -> when (lang) {
             AppLanguage.ARABIC -> "في عمرك $ageText: $deed$about — و$npcName يحملها لك جميلاً لا يُنسى."
             AppLanguage.ENGLISH -> "At your age $ageText: $deed$about — $npcName carries it as a debt of gratitude to $playerName."
-            AppLanguage.CHINESE -> "你${ageText}岁时：$deed$about——$npcName铭记于心，视为欠$playerName的恩情。"
+            AppLanguage.CHINESE -> "你${ageText}岁时：$deed$about——${npcName}铭记于心，视为欠${playerName}的恩情。"
         }
         memory.valence <= -15 -> when (lang) {
             AppLanguage.ARABIC -> "في عمرك $ageText: $deed$about — و$npcName لم يغفرها بعد."
             AppLanguage.ENGLISH -> "At your age $ageText: $deed$about — $npcName has not forgiven it."
-            AppLanguage.CHINESE -> "你${ageText}岁时：$deed$about——$npcName至今未曾原谅。"
+            AppLanguage.CHINESE -> "你${ageText}岁时：$deed$about——${npcName}至今未曾原谅。"
         }
         else -> when (lang) {
             AppLanguage.ARABIC -> "في عمرك $ageText: $deed$about — ما زالت عالقة في ذهن $npcName."
             AppLanguage.ENGLISH -> "At your age $ageText: $deed$about — it still sits in $npcName's mind."
-            AppLanguage.CHINESE -> "你${ageText}岁时：$deed$about——至今仍萦绕在$npcName心头。"
+            AppLanguage.CHINESE -> "你${ageText}岁时：$deed$about——至今仍萦绕在${npcName}心头。"
         }
     }
 }

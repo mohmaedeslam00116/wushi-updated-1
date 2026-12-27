@@ -580,7 +580,7 @@ object MigrationEngine {
                 "itself in ${to.first}, debts, grudges, and all.",
             "غادر بيت $surname ${from.second} واستقر في " +
                 "${to.second}، بديونه وأحقاده وكل ما يحمل.",
-            "$surname家离开${from.third}，迁居${to.third}，债务与恩怨一并带走。"
+            "${surname}家离开${from.third}，迁居${to.third}，债务与恩怨一并带走。"
         )
     }
 }

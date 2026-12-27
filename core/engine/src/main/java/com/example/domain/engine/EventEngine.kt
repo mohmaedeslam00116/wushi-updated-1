@@ -97,8 +97,9 @@ class EventEngine(
         // the canonical NORTHERN_PLAINS / SOUTHERN_BORDER. New content
         // should use canonical ids only. An unknown region name can never
         // match, so the event simply never becomes eligible.
-        if (cond.requiredRegion != null &&
-            canonicalRegion(cond.requiredRegion) != c.location.region.canonical()
+        val requiredRegion = cond.requiredRegion
+        if (requiredRegion != null &&
+            canonicalRegion(requiredRegion) != c.location.region.canonical()
         ) return false
         if (cond.requiredSect != null && c.sectId != cond.requiredSect) return false
         if (cond.requiredFlag != null && cond.requiredFlag !in activeFlagIds) return false
@@ -115,8 +116,9 @@ class EventEngine(
         if (event.category in listOf("COMBAT", "POLITICS", "CULTIVATION")) {
             weight *= (character.stats.reputation / 50.0).coerceIn(0.6, 2.0)
         }
-        if (event.conditions.requiredRegion != null &&
-            canonicalRegion(event.conditions.requiredRegion) == character.location.region.canonical()
+        val requiredRegion = event.conditions.requiredRegion
+        if (requiredRegion != null &&
+            canonicalRegion(requiredRegion) == character.location.region.canonical()
         ) {
             weight *= 2.0
         }

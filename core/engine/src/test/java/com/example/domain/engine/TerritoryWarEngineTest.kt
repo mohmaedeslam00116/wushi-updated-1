@@ -178,7 +178,7 @@ class TerritoryWarEngineTest {
         // Crimson (weak, home DESERTS) holds CENTRAL_PLAINS; Azure
         // (strong, home CENTRAL_PLAINS) is at war with it.
         val diplomacy = mapOf(
-            SectAgentEngine.diplomacyKey(
+            SectAgentEngine().diplomacyKey(
                 "sect_azure_cloud", "sect_crimson_lotus"
             ) to -80
         )
@@ -264,7 +264,7 @@ class TerritoryWarEngineTest {
 
     @Test
     fun exhaustionForcesTruceReboundsDiplomacyAndBlocksContest() {
-        val key = SectAgentEngine.diplomacyKey(
+        val key = SectAgentEngine().diplomacyKey(
             "sect_azure_cloud", "sect_crimson_lotus"
         )
         var character = seeded(hero(diplomacy = mapOf(key to -80)))
@@ -321,8 +321,8 @@ class TerritoryWarEngineTest {
             "sect_shaolin", "sect_crimson_lotus", "sect_tang", "sect_sea"
         )
         val diplomacy = holders.associate {
-            SectAgentEngine.diplomacyKey("sect_azure_cloud", it) to -85
-        } + (SectAgentEngine.diplomacyKey(
+            SectAgentEngine().diplomacyKey("sect_azure_cloud", it) to -85
+        } + (SectAgentEngine().diplomacyKey(
             "sect_azure_cloud", "sect_beggar"
         ) to -85)
         var character = seeded(hero(diplomacy = diplomacy))
@@ -384,7 +384,7 @@ class TerritoryWarEngineTest {
 
     @Test
     fun playerWarAidShiftsBoundedAndCanFlip() {
-        val key = SectAgentEngine.diplomacyKey(
+        val key = SectAgentEngine().diplomacyKey(
             "sect_azure_cloud", "sect_crimson_lotus"
         )
         var character = seeded(hero(diplomacy = mapOf(key to -80)))
@@ -436,7 +436,7 @@ class TerritoryWarEngineTest {
 
     @Test
     fun determinismSameSeedSameOutcome() {
-        val key = SectAgentEngine.diplomacyKey(
+        val key = SectAgentEngine().diplomacyKey(
             "sect_azure_cloud", "sect_crimson_lotus"
         )
         fun run(): Character {

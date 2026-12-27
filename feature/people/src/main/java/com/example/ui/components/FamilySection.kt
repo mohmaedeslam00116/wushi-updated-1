@@ -451,16 +451,16 @@ private fun familyStanceLabel(stance: Int, lang: AppLanguage): String = when {
 }
 
 private fun familyMoveWhisper(name: String, move: String, lang: AppLanguage): String = when (move) {
-    "SEEK_MARRIAGE_ALLIANCE" -> familyTri(lang, "Word is $name seeks a marriage alliance.", "يُقال إن $name تبحث عن تحالف بالمصاهرة.", "听说$name在寻求联姻。")
-    "DEMAND_COMPENSATION" -> familyTri(lang, "$name is demanding compensation — the tablet is written.", "$name تطالب بتعويض — اللوح مكتوب.", "$name在索要赔偿——木牌已写好。")
-    "AVENGE_KIN" -> familyTri(lang, "$name swears to avenge its kin.", "$name أقسمت أن تثأر لأهلها.", "$name发誓为亲人报仇。")
-    "OFFER_AID" -> familyTri(lang, "$name is offering aid to those it calls its own.", "$name تعرض العون على من تعتبرهم أهلها.", "$name在向自家人伸出援手。")
-    "EXPAND_TRADE" -> familyTri(lang, "$name is expanding its trade, road by road.", "$name توسّع تجارتها طريقًا بعد طريق.", "$name在一条条商路上扩张贸易。")
-    "FEUD_RAID" -> familyTri(lang, "$name raided its feud rivals — the lanes still talk.", "$name أغارت على خصومها — والأزقة ما زالت تتحدث.", "$name袭击了仇家——街巷仍在议论。")
-    "RECONCILE" -> familyTri(lang, "$name is seeking reconciliation, quietly.", "$name تبحث عن الصلح بهدوء.", "$name在悄悄寻求和解。")
-    "RAISE_HEIR" -> familyTri(lang, "$name is raising its heir behind closed gates.", "$name تربّي وريثها خلف أبواب مغلقة.", "$name在闭门培养继承人。")
-    "LIE_LOW" -> familyTri(lang, "$name has gone quiet behind its gates.", "$name صمتت خلف أبوابها.", "$name闭门沉寂。")
-    else -> familyTri(lang, "$name is moving — the teahouses are guessing why.", "$name تتحرك — والمقاهي تخمّن السبب.", "$name有所动作——茶馆里众说纷纭。")
+    "SEEK_MARRIAGE_ALLIANCE" -> familyTri(lang, "Word is $name seeks a marriage alliance.", "يُقال إن $name تبحث عن تحالف بالمصاهرة.", "听说${name}在寻求联姻。")
+    "DEMAND_COMPENSATION" -> familyTri(lang, "$name is demanding compensation — the tablet is written.", "$name تطالب بتعويض — اللوح مكتوب.", "${name}在索要赔偿——木牌已写好。")
+    "AVENGE_KIN" -> familyTri(lang, "$name swears to avenge its kin.", "$name أقسمت أن تثأر لأهلها.", "${name}发誓为亲人报仇。")
+    "OFFER_AID" -> familyTri(lang, "$name is offering aid to those it calls its own.", "$name تعرض العون على من تعتبرهم أهلها.", "${name}在向自家人伸出援手。")
+    "EXPAND_TRADE" -> familyTri(lang, "$name is expanding its trade, road by road.", "$name توسّع تجارتها طريقًا بعد طريق.", "${name}在一条条商路上扩张贸易。")
+    "FEUD_RAID" -> familyTri(lang, "$name raided its feud rivals — the lanes still talk.", "$name أغارت على خصومها — والأزقة ما زالت تتحدث.", "${name}袭击了仇家——街巷仍在议论。")
+    "RECONCILE" -> familyTri(lang, "$name is seeking reconciliation, quietly.", "$name تبحث عن الصلح بهدوء.", "${name}在悄悄寻求和解。")
+    "RAISE_HEIR" -> familyTri(lang, "$name is raising its heir behind closed gates.", "$name تربّي وريثها خلف أبواب مغلقة.", "${name}在闭门培养继承人。")
+    "LIE_LOW" -> familyTri(lang, "$name has gone quiet behind its gates.", "$name صمتت خلف أبوابها.", "${name}闭门沉寂。")
+    else -> familyTri(lang, "$name is moving — the teahouses are guessing why.", "$name تتحرك — والمقاهي تخمّن السبب.", "${name}有所动作——茶馆里众说纷纭。")
 }
 
 private fun familyMemoryLine(

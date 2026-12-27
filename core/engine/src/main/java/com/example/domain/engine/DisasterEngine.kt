@@ -1123,7 +1123,7 @@ object DisasterEngine {
                 "there, and people count what remains.",
             "انتهى $kind فوق $whereAr؛ توقفت الأخبار هناك، وأحصى " +
                 "الناس ما بقي.",
-            "$whereZh的${kind}已经结束，消息止于此，人们清点余存。"
+            "${whereZh}的${kind}已经结束，消息止于此，人们清点余存。"
         )
     }
 

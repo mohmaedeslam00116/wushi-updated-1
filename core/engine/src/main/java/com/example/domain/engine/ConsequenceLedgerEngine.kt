@@ -1092,7 +1092,7 @@ object ConsequenceLedgerEngine {
             characterId = character.id,
             contentEn = "Word spreads from $cityEn: $name $en.",
             contentAr = "تنتشر الأخبار من $cityAr: $name $ar.",
-            contentZh = "消息自$cityZh传开：$name$zh。",
+            contentZh = "消息自${cityZh}传开：$name$zh。",
             type = when {
                 deed.visibility == VISIBILITY_WITNESSED -> GossipType.TRUE
                 deed.severity >= 70 -> GossipType.EXAGGERATED

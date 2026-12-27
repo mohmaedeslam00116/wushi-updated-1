@@ -165,7 +165,7 @@ fun MarketSection(
                             text = buildString {
                                 append(
                                     if (controller != null) {
-                                        marketTri(lang, "Taxed by $controller", "تفرض الضريبة: $controller", "由$controller征税")
+                                        marketTri(lang, "Taxed by $controller", "تفرض الضريبة: $controller", "由${controller}征税")
                                     } else {
                                         marketTri(lang, "No sect taxes this market", "لا طائفة تفرض ضريبة هنا", "无门派在此征税")
                                     }

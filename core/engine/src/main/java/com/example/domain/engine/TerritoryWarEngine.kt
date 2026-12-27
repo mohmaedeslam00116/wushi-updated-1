@@ -404,7 +404,7 @@ object TerritoryWarEngine {
 
         fun effectiveStrength(sectId: String): Int {
             val allies = knownSectIds.count { other ->
-                other != sectId && SectAgentEngine.diplomacyBetween(
+                other != sectId && SectAgentEngine().diplomacyBetween(
                     diplomacy, sectId, other
                 ) >= AiTuning.DIPLOMACY_ALLY_THRESHOLD
             }
@@ -425,7 +425,7 @@ object TerritoryWarEngine {
                 val attacker = knownSectIds
                     .filter { other ->
                         other != territory.controllerSectId &&
-                            SectAgentEngine.diplomacyBetween(
+                            SectAgentEngine().diplomacyBetween(
                                 diplomacy, territory.controllerSectId, other
                             ) <= AiTuning.DIPLOMACY_WAR_THRESHOLD
                     }
@@ -505,7 +505,7 @@ object TerritoryWarEngine {
                             )
                         }
                         exhaustion >= 100 -> {
-                            val key = SectAgentEngine.diplomacyKey(
+                            val key = SectAgentEngine().diplomacyKey(
                                 defender, attacker
                             )
                             val standing = diplomacy[key] ?: 0

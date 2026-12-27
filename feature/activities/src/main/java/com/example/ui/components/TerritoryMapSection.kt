@@ -390,7 +390,7 @@ private fun TerritoryRegionCard(
                         when (lang) {
                             AppLanguage.ARABIC -> "بيد $controllerName"
                             AppLanguage.ENGLISH -> "Held by $controllerName"
-                            AppLanguage.CHINESE -> "由$controllerName掌控"
+                            AppLanguage.CHINESE -> "由${controllerName}掌控"
                         }
                     } else {
                         territoryTri(
@@ -431,7 +431,7 @@ private fun TerritoryRegionCard(
                             text = when (lang) {
                                 AppLanguage.ARABIC -> "متنازع عليه: $contestedName يزحف"
                                 AppLanguage.ENGLISH -> "Contested — $contestedName marches"
-                                AppLanguage.CHINESE -> "争夺中——$contestedName进犯"
+                                AppLanguage.CHINESE -> "争夺中——${contestedName}进犯"
                             } + territoryWarWearinessSuffix(territory, lang, arabicNumerals),
                             color = palette.cinnabar
                         )

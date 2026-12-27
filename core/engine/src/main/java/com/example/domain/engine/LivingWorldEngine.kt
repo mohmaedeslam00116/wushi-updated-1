@@ -374,9 +374,10 @@ class LivingWorldEngine {
         if (notable && age >= 12 && rumorRng.nextBoolean(0.45)) {
             result = seedRumor(result, cons.karma, rumorRng)
         }
-        if (event.category == "POLITICS" && character.sectId != null && cons.reputation != 0) {
+        val playerSectId = character.sectId
+        if (event.category == "POLITICS" && playerSectId != null && cons.reputation != 0) {
             result = shiftSectStanding(
-                result, character.sectId, cons.reputation * 3,
+                result, playerSectId, cons.reputation * 3,
                 "Remembered for: ${event.titleEn}", "يُذكر بسبب: ${event.titleAr}", "因${event.titleZh}被记住"
             )
         }

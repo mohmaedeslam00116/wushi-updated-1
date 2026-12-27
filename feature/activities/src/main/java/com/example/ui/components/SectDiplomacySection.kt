@@ -399,7 +399,7 @@ private fun SectAgentCard(
                                 lang,
                                 "$sectName keeps its own counsel; no move has reached the teahouses.",
                                 "$sectName تحتفظ بخططها لنفسها؛ لا تحرك وصل إلى المقاهي.",
-                                "$sectName深藏不露；尚无动静传到茶馆。"
+                                "${sectName}深藏不露；尚无动静传到茶馆。"
                             )
                         } else {
                             sectMoveWhisper(sectName, move, lang)
@@ -746,20 +746,20 @@ private fun sectMoveAccent(move: String, palette: WuxiaPalette): Color = when (m
 // Keys are SectMoveKind names; phrasing stays a whisper, never a certainty.
 private fun sectMoveWhisper(name: String, move: String, lang: AppLanguage): String =
     when (move) {
-        "DECLARE_WAR" -> sectDiplomacyTri(lang, "$name has declared open war — banners are moving.", "$name أعلنت حرباً مفتوحة — الرايات تتحرك.", "$name已公开宣战——旌旗正在移动。")
-        "RAID_RIVAL" -> sectDiplomacyTri(lang, "$name raided a rival's grounds; the Jianghu holds its breath.", "$name أغارت على أراضي منافس؛ والجيانغهو يحبس أنفاسه.", "$name突袭了对手地盘；江湖屏息。")
-        "SANCTION_PLAYER" -> sectDiplomacyTri(lang, "$name has moved to sanction you — doors there are closing.", "$name تحركت لمعاقبتك — أبوابها تُغلق في وجهك.", "$name已着手惩戒你——其门正对你关闭。")
-        "COURT_PLAYER" -> sectDiplomacyTri(lang, "$name is courting you openly; envoys carry gifts and flattery.", "$name تتودد إليك علناً؛ مبعوثوها يحملون الهدايا والإطراء.", "$name正公开拉拢你；使者带着礼物与恭维。")
-        "FORGE_ALLIANCE" -> sectDiplomacyTri(lang, "$name forged a new alliance — the map of loyalties shifted.", "$name عقدت تحالفاً جديداً — خريطة الولاءات تغيّرت.", "$name缔结了新盟约——势力版图为之一变。")
-        "BREAK_ALLIANCE" -> sectDiplomacyTri(lang, "$name broke an old alliance; former friends now watch each other.", "$name نقضت تحالفاً قديماً؛ الأصدقاء القدامى يترقبون بعضهم.", "$name撕毁了旧盟约；昔日盟友彼此戒备。")
-        "MAKE_PEACE" -> sectDiplomacyTri(lang, "$name sued for peace — swords are being sheathed, for now.", "$name طلبت الصلح — السيوف تُغمَد، مؤقتاً.", "$name求和了——刀剑暂且入鞘。")
-        "EXPAND_TERRITORY" -> sectDiplomacyTri(lang, "$name is expanding its territory, hall by hall.", "$name توسّع أراضيها قاعةً بعد قاعة.", "$name正在扩张地盘，一堂接一堂。")
-        "RECRUIT" -> sectDiplomacyTri(lang, "$name is recruiting widely — gates open to promising youths.", "$name تستقطب على نطاق واسع — أبوابها مفتوحة للواعدين.", "$name大开山门，广招弟子。")
-        "HOST_TOURNAMENT" -> sectDiplomacyTri(lang, "$name will host a tournament; invitations are being written.", "$name ستستضيف بطولة؛ الدعوات تُكتب.", "$name将举办比武大会；请柬正在书写。")
-        "SEEK_RELIC" -> sectDiplomacyTri(lang, "$name hunts a lost relic — its scouts are everywhere.", "$name تطارد أثراً مفقوداً — كشّافتها في كل مكان.", "$name在寻觅失落的宝物——探子遍布各处。")
-        "PURGE_CORRUPTION" -> sectDiplomacyTri(lang, "$name is purging corruption within its own halls.", "$name تطهّر الفساد داخل قاعاتها.", "$name正在清理门内腐败。")
-        "RAISE_TAXES" -> sectDiplomacyTri(lang, "$name raised its levies — merchants grumble, coffers fill.", "$name رفعت جباياتها — التجار يتذمرون والخزائن تمتلئ.", "$name提高了赋税——商贾抱怨，库房渐满。")
-        "LOWER_TAXES" -> sectDiplomacyTri(lang, "$name lowered its levies to win the people's hearts.", "$name خفّضت جباياتها لكسب قلوب الناس.", "$name降低赋税以收民心。")
-        "LIE_LOW" -> sectDiplomacyTri(lang, "$name has gone quiet behind its gates.", "$name صمتت خلف أبوابها.", "$name闭门沉寂。")
-        else -> sectDiplomacyTri(lang, "$name is moving — the teahouses are guessing why.", "$name تتحرك — والمقاهي تخمّن السبب.", "$name有所动作——茶馆里众说纷纭。")
+        "DECLARE_WAR" -> sectDiplomacyTri(lang, "$name has declared open war — banners are moving.", "$name أعلنت حرباً مفتوحة — الرايات تتحرك.", "${name}已公开宣战——旌旗正在移动。")
+        "RAID_RIVAL" -> sectDiplomacyTri(lang, "$name raided a rival's grounds; the Jianghu holds its breath.", "$name أغارت على أراضي منافس؛ والجيانغهو يحبس أنفاسه.", "${name}突袭了对手地盘；江湖屏息。")
+        "SANCTION_PLAYER" -> sectDiplomacyTri(lang, "$name has moved to sanction you — doors there are closing.", "$name تحركت لمعاقبتك — أبوابها تُغلق في وجهك.", "${name}已着手惩戒你——其门正对你关闭。")
+        "COURT_PLAYER" -> sectDiplomacyTri(lang, "$name is courting you openly; envoys carry gifts and flattery.", "$name تتودد إليك علناً؛ مبعوثوها يحملون الهدايا والإطراء.", "${name}正公开拉拢你；使者带着礼物与恭维。")
+        "FORGE_ALLIANCE" -> sectDiplomacyTri(lang, "$name forged a new alliance — the map of loyalties shifted.", "$name عقدت تحالفاً جديداً — خريطة الولاءات تغيّرت.", "${name}缔结了新盟约——势力版图为之一变。")
+        "BREAK_ALLIANCE" -> sectDiplomacyTri(lang, "$name broke an old alliance; former friends now watch each other.", "$name نقضت تحالفاً قديماً؛ الأصدقاء القدامى يترقبون بعضهم.", "${name}撕毁了旧盟约；昔日盟友彼此戒备。")
+        "MAKE_PEACE" -> sectDiplomacyTri(lang, "$name sued for peace — swords are being sheathed, for now.", "$name طلبت الصلح — السيوف تُغمَد، مؤقتاً.", "${name}求和了——刀剑暂且入鞘。")
+        "EXPAND_TERRITORY" -> sectDiplomacyTri(lang, "$name is expanding its territory, hall by hall.", "$name توسّع أراضيها قاعةً بعد قاعة.", "${name}正在扩张地盘，一堂接一堂。")
+        "RECRUIT" -> sectDiplomacyTri(lang, "$name is recruiting widely — gates open to promising youths.", "$name تستقطب على نطاق واسع — أبوابها مفتوحة للواعدين.", "${name}大开山门，广招弟子。")
+        "HOST_TOURNAMENT" -> sectDiplomacyTri(lang, "$name will host a tournament; invitations are being written.", "$name ستستضيف بطولة؛ الدعوات تُكتب.", "${name}将举办比武大会；请柬正在书写。")
+        "SEEK_RELIC" -> sectDiplomacyTri(lang, "$name hunts a lost relic — its scouts are everywhere.", "$name تطارد أثراً مفقوداً — كشّافتها في كل مكان.", "${name}在寻觅失落的宝物——探子遍布各处。")
+        "PURGE_CORRUPTION" -> sectDiplomacyTri(lang, "$name is purging corruption within its own halls.", "$name تطهّر الفساد داخل قاعاتها.", "${name}正在清理门内腐败。")
+        "RAISE_TAXES" -> sectDiplomacyTri(lang, "$name raised its levies — merchants grumble, coffers fill.", "$name رفعت جباياتها — التجار يتذمرون والخزائن تمتلئ.", "${name}提高了赋税——商贾抱怨，库房渐满。")
+        "LOWER_TAXES" -> sectDiplomacyTri(lang, "$name lowered its levies to win the people's hearts.", "$name خفّضت جباياتها لكسب قلوب الناس.", "${name}降低赋税以收民心。")
+        "LIE_LOW" -> sectDiplomacyTri(lang, "$name has gone quiet behind its gates.", "$name صمتت خلف أبوابها.", "${name}闭门沉寂。")
+        else -> sectDiplomacyTri(lang, "$name is moving — the teahouses are guessing why.", "$name تتحرك — والمقاهي تخمّن السبب.", "${name}有所动作——茶馆里众说纷纭。")
     }
