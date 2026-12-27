@@ -184,7 +184,7 @@ object AiFamilyEventTemplates {
         choices = listOf(
             choice(
                 t("اقبل التحالف وحدّد يوم العرس", "Accept the alliance and set the wedding day", "接受联姻，定下婚期"),
-                success = cons(t("عُلّقت الفوانيس الحمراء؛ صارت لك عائلة ثانية.", "Red lanterns were hung; you gained a second family.", "红灯笼挂起，你多了一户家人。"), reputation = 3, charisma = 2, relationshipDelta = 10, addFlags = listOf("AI_FAM_ALLIANCE_ACCEPTED"))
+                success = cons(t("عُلّقت الفوانيس الحمراء؛ صارت لك عائلة ثانية.", "Red lanterns were hung; you gained a second family.", "红灯笼挂起，你多了一户家人。"), wealth = -120, reputation = 3, charisma = 2, relationshipDelta = 10, addFlags = listOf("AI_FAM_ALLIANCE_ACCEPTED"))
             ),
             choice(
                 t("اطلب مهلة سنة لتعرف الدار عن قرب", "Ask a year's grace to know the house closely", "请求一年之期，先了解这户人家"),
@@ -226,11 +226,11 @@ object AiFamilyEventTemplates {
         choices = listOf(
             choice(
                 t("اقبل العون واشكرهم أمام الناس", "Accept the aid and thank them before everyone", "接受援助，当众致谢"),
-                success = cons(t("قامت دارك من جديد، وعرف الحيّ من سندك.", "Your household stood again, and the street knew who held you up.", "家业重新站起，街坊都知道谁扶了你。"), wealth = 180, health = 4, relationshipDelta = 8)
+                success = cons(t("قامت دارك من جديد، وعرف الحيّ من سندك.", "Your household stood again, and the street knew who held you up.", "家业重新站起，街坊都知道谁扶了你。"), wealth = 180, health = 4, reputation = -2, relationshipDelta = 8)
             ),
             choice(
                 t("اقبل نصف العون وردّ الباقي كرامةً", "Accept half, return the rest with dignity", "接受一半，其余体面退回"),
-                success = cons(t("ابتسم حماك؛ الكرامة عندهم لغة مفهومة.", "Your father-in-law smiled; dignity is a language they understand.", "岳父笑了，体面是他们懂的语言。"), wealth = 90, reputation = 2, relationshipDelta = 6)
+                success = cons(t("ابتسم حماك؛ الكرامة عندهم لغة مفهومة.", "Your father-in-law smiled; dignity is a language they understand.", "岳父笑了，体面是他们懂的语言。"), wealth = 90, qi = -2, reputation = 2, relationshipDelta = 6)
             ),
             choice(
                 t("ارفض واطلب دعاءهم فقط", "Refuse, and ask only for their good wishes", "婉拒，只求他们的祝福"),

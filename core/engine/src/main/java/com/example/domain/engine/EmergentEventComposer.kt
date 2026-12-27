@@ -300,8 +300,11 @@ object EmergentEventComposer {
         actor: String, motive: String, place: String, complication: String,
         city: String, sect: String, subject: AiSubject
     ): String {
-        val actorText = if (subject.displayName.isBlank()) actor
-        else "${subject.displayName} ($actor)"
+        val actorText = when {
+            subject.displayName.isBlank() -> actor
+            subject.displayName.startsWith("the kin of ") -> subject.displayName
+            else -> "${subject.displayName} ($actor)"
+        }
         return text
             .replace("{actor}", actorText)
             .replace("{motive}", motive)

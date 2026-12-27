@@ -1118,12 +1118,14 @@ object DisasterEngine {
         val whereEn = label?.first ?: "unrecorded lands"
         val whereAr = label?.second ?: "أراضٍ غير مسجلة"
         val whereZh = label?.third ?: "无名之地"
+        val tag = disaster.id.trim().take(24)
+        val suffix = if (tag.isNotBlank()) " [$tag]" else ""
         return Triple(
             "The $kind over $whereEn is over; the reports end " +
-                "there, and people count what remains.",
+                "there, and people count what remains.$suffix",
             "انتهى $kind فوق $whereAr؛ توقفت الأخبار هناك، وأحصى " +
-                "الناس ما بقي.",
-            "${whereZh}的${kind}已经结束，消息止于此，人们清点余存。"
+                "الناس ما بقي.$suffix",
+            "${whereZh}的${kind}已经结束，消息止于此，人们清点余存。$suffix"
         )
     }
 

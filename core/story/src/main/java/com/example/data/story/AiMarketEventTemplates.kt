@@ -135,7 +135,9 @@ object AiMarketEventTemplates {
             choice(
                 t("استثمر فضتك في الحمولة", "Invest your silver in the cargo", "把银子投入货物"),
                 minWealth = 200L,
-                success = cons(t("عادت القافلة محمّلة، وعاد استثمارك مضاعفًا تقريبًا.", "The caravan returned laden, and your investment nearly doubled.", "商队满载而归，你的投资近乎翻倍。"), wealth = 320, smarts = 2, addFlags = listOf("AI_MKT_CARAVAN_PROFIT"))
+                chance = 0.70,
+                success = cons(t("عادت القافلة محمّلة، وعاد استثمارك مضاعفًا تقريبًا.", "The caravan returned laden, and your investment nearly doubled.", "商队满载而归，你的投资近乎翻倍。"), wealth = 320, smarts = 2, addFlags = listOf("AI_MKT_CARAVAN_PROFIT")),
+                failure = cons(t("أفسد المطر والقطاع جزءًا من الحمولة؛ خسرت بعض مالك.", "Rain and bandits spoiled part of the load; you lost some silver.", "雨水和劫匪损毁了部分货物，你亏了些银子。"), wealth = -120)
             ),
             choice(
                 t("رافقهم حارسًا مقابل أجر وحصة", "Ride as escort for pay and a share", "随队护镖，拿工钱与分成"),

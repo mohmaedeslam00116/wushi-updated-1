@@ -159,7 +159,7 @@ class DisasterEngineTest {
         )
         assertEquals(
             "RECOVERY",
-            struck.expansion.ai.disasters.first().phase
+            struck.expansion.ai.disasters.first { it.id == "d1" }.phase
         )
         val (ended, endEffects) = DisasterEngine.tickYear(
             struck.copy(currentAge = 31), emptyList(), SeededRNG(3L)

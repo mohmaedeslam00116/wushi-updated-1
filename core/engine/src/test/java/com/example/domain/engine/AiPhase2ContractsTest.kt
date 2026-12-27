@@ -175,7 +175,8 @@ class AiPhase2ContractsTest {
             kinLinks = (1..30).map { KinLink(npcId = "kin_%02d".format(it)) },
             markets = listOf(
                 "CENTRAL_PLAINS", "NORTHERN_PLAINS", "DESERTS",
-                "SOUTHERN_BORDER", "COASTS", "MOUNTAINS", "FORESTS"
+                "SOUTHERN_BORDER", "COASTS", "VERDANT_BASIN",
+                "ASHEN_WASTES", "JADE_ARCHIPELAGO", "MOUNTAINS", "FORESTS"
             ).map { MarketState(regionId = it) },
             wanted = (1..20).map { i ->
                 WantedRecord(

@@ -392,7 +392,7 @@ class AiReviewFixTest {
             rng = SeededRNG(7L)
         )
         assertTrue(recorded.newlyScheduled.isEmpty())
-        assertEquals(1, recorded.refusedScheduled.size)
+        assertEquals(2, recorded.refusedScheduled.size)
         assertEquals(
             pending.map { it.id }.toSet(),
             recorded.character.expansion.ai.scheduled.map { it.id }.toSet()

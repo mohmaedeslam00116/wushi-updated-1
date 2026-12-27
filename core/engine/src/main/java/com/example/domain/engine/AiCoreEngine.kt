@@ -138,7 +138,9 @@ object AiCoreEngine {
                 sanitized, allSects, rng
             )
             seededOnly = DisasterEngine.ensureSeeded(seededOnly, rng)
-            seededOnly = EraEngine.ensureSeeded(seededOnly, rng)
+            if (seededOnly.expansion.ai.era.endsAge < 0) {
+                seededOnly = EraEngine.ensureSeeded(seededOnly, rng)
+            }
             seededOnly = FamilyAgentEngine.ensureSeeded(seededOnly, rng)
             seededOnly = MarketEngine.ensureSeeded(
                 seededOnly, allSects, rng
@@ -526,9 +528,11 @@ object AiCoreEngine {
         }
         var result = character
         val pendingIds = character.expansion.pendingEvents.map { it.id }.toSet()
-        for (cons in due.sortedWith(
+        val ordered = due.sortedWith(
             compareBy({ it.dueAge }, { it.createdAge }, { it.id })
-        )) {
+        )
+        var chosen: Pair<ScheduledConsequence, GameEvent>? = null
+        for (cons in ordered) {
             // Re-read the stored consequence: a settled/fired entry in a
             // stale due list must not fire again.
             val stored = result.expansion.ai.scheduled
@@ -538,12 +542,18 @@ object AiCoreEngine {
             if (event == null) {
                 // Unknown kind, or a dead actor with no kin/successor
                 // left to carry it out: settle explicitly (chronicle
-                // line + fired stamp) and move to the next due entry
-                // instead of wedging the gate on it every year.
+                // line + fired stamp) so it cannot wedge behind or
+                // beside another due entry.
                 result = settleConsequence(result, cons)
                 continue
             }
             if (event.id in pendingIds) continue
+            if (chosen == null) {
+                chosen = cons to event
+            }
+        }
+        if (chosen != null) {
+            val (cons, event) = chosen
             result = markConsequenceFired(result, cons.id)
             result = recordSurfaced(result, event)
             return result to event
@@ -1405,8 +1415,10 @@ object AiCoreEngine {
             // Phase 2: families and the law react to the same deed,
             // then the legacy bounty summary is re-synced.
             result = FamilyAgentEngine.onDeed(result, deed)
-            result = LawAndWantedEngine.onDeed(result, deed)
-            result = LawAndWantedEngine.syncLegacyBounty(result)
+            if ("AI_WORLD_REFUGEE_TURNED_AWAY" !in cons.addFlags) {
+                result = LawAndWantedEngine.onDeed(result, deed)
+                result = LawAndWantedEngine.syncLegacyBounty(result)
+            }
         }
         // Phase 3: world-template flags tip the war / disaster /
         // ledger for real, then are consumed so a stale flag cannot
@@ -1682,7 +1694,7 @@ object AiCoreEngine {
         fun exploitDeedIfNeeded() {
             val criminal = deed != null && deed.kind in setOf(
                 DeedKind.CRIME, DeedKind.THEFT, DeedKind.MURDER,
-                DeedKind.BETRAYAL, DeedKind.HARM
+                DeedKind.BETRAYAL
             ) && deed.severity >= LawAndWantedEngine.MIN_CASE_SEVERITY
             if (criminal) return
             val recorded = ConsequenceLedgerEngine.recordDeed(

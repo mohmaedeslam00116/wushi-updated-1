@@ -339,7 +339,7 @@ class AiPhase3SimulationTest {
         )
         assertTrue("era scheduled", ai.era.endsAge >= 0)
         assertEquals(
-            mapOf("RIGHTEOUS_SECTS" to 35, "MERCHANTS" to -12),
+            mapOf("RIGHTEOUS_SECTS" to 33, "MERCHANTS" to -10),
             ai.audienceReputation
         )
         assertEquals(

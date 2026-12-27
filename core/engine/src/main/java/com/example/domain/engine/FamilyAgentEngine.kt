@@ -2431,7 +2431,7 @@ internal object FamilyAiSupport {
             hash = hash xor ch.code.toLong()
             hash *= 1099511628211L
         }
-        return (hash and Long.MAX_VALUE).toInt()
+        return (hash and Int.MAX_VALUE.toLong()).toInt()
     }
 
     private val HEIR_GIVEN_NAMES = listOf(

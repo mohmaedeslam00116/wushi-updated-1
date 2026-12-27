@@ -504,7 +504,7 @@ class FamilyAgentEngineTest {
             FamilyMoveKind.SEEK_MARRIAGE_ALLIANCE.name,
             offerEffects.moves["family:ally1"]
         )
-        assertEquals(44, familyOf(offered, "family:ally1").stanceToPlayer)
+        assertEquals(43, familyOf(offered, "family:ally1").stanceToPlayer)
         assertTrue(
             offerEffects.chronicle.any { it.kind == "FAMILY_MARRIAGE_OFFER" }
         )

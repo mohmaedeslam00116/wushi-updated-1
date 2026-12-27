@@ -430,11 +430,13 @@ class LawAndWantedEngineTest {
 
         // Heat-first records cross the same legacy thresholds.
         val heat13 = hero(
-            ai = AiCoreState(wanted = listOf(record(heat = 13, evidence = 30)))
+            ai = AiCoreState(wanted = listOf(record(heat = 13, evidence = 30))),
+            bounty = 13L * LawAndWantedEngine.BOUNTY_PER_HEAT
         )
         assertTrue(LawAndWantedEngine.syncLegacyBounty(heat13).bounty >= 150L)
         val heat67 = hero(
-            ai = AiCoreState(wanted = listOf(record(heat = 67, evidence = 60)))
+            ai = AiCoreState(wanted = listOf(record(heat = 67, evidence = 60))),
+            bounty = 67L * LawAndWantedEngine.BOUNTY_PER_HEAT
         )
         assertTrue(LawAndWantedEngine.syncLegacyBounty(heat67).bounty >= 800L)
     }
@@ -535,7 +537,7 @@ class LawAndWantedEngineTest {
 
     @Test
     fun capsHoldForWantedAndCases() {
-        val manyWanted = (1..20).map { i ->
+        val manyWanted = (1..30).map { i ->
             record(authority = "sect_$i", heat = i, evidence = 10)
         }
         val manyCases = (1..20).map { i ->

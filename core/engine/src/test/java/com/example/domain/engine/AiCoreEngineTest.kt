@@ -20,6 +20,7 @@ import com.example.data.model.KinLink
 import com.example.data.model.WantedRecord
 import com.example.data.model.GameEvent
 import com.example.data.model.Gender
+import com.example.data.story.StoryCatalog
 import com.example.data.model.GossipItem
 import com.example.data.model.GossipSentiment
 import com.example.data.model.GossipType
@@ -118,11 +119,22 @@ class AiCoreEngineTest {
                 pendingEvents = pending,
                 activeStoryNodeId = activeStoryNodeId,
                 committedBackgroundArcId = "arc_done",
-                storyArcs = mapOf(
-                    "arc_done" to StoryArcProgress(
-                        arcId = "arc_done", status = StoryArcStatus.COMPLETED
+                storyArcs = buildMap {
+                    put(
+                        "arc_done",
+                        StoryArcProgress(
+                            arcId = "arc_done", status = StoryArcStatus.COMPLETED
+                        )
                     )
-                )
+                    for (def in StoryCatalog.xianxiaDeepArcsList) {
+                        put(
+                            def.arcId,
+                            StoryArcProgress(
+                                arcId = def.arcId, status = StoryArcStatus.COMPLETED
+                            )
+                        )
+                    }
+                }
             )
         )
     }
@@ -235,8 +247,8 @@ class AiCoreEngineTest {
         assertEquals(listOf("evt_pending"), outcome.queuedEvents.map { it.id })
         val cons = outcome.character.expansion.ai.scheduled.single()
         assertFalse(cons.fired)
-        assertEquals(21, cons.dueAge)
-        assertEquals(0, cons.deferrals)
+        assertEquals(22, cons.dueAge)
+        assertEquals(1, cons.deferrals)
     }
 
     @Test
