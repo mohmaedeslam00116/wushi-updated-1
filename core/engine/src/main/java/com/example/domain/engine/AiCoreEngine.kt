@@ -134,20 +134,29 @@ object AiCoreEngine {
             // and applies no yearly movement.
             // Territories/populations seed BEFORE the era, so a
             // seeded era reads the real land (prosperity, holds).
-            var seededOnly = TerritoryWarEngine.ensureSeeded(
-                sanitized, allSects, rng
-            )
-            seededOnly = DisasterEngine.ensureSeeded(seededOnly, rng)
+            val activeRegionCount = RegionId.activeRegions.size
+            var seededOnly = if (sanitized.expansion.ai.territories.size < activeRegionCount) {
+                TerritoryWarEngine.ensureSeeded(sanitized, allSects, rng)
+            } else {
+                sanitized
+            }
+            if (seededOnly.expansion.ai.populations.size < activeRegionCount) {
+                seededOnly = DisasterEngine.ensureSeeded(seededOnly, rng)
+            }
             if (seededOnly.expansion.ai.era.endsAge < 0) {
                 seededOnly = EraEngine.ensureSeeded(seededOnly, rng)
             }
-            seededOnly = FamilyAgentEngine.ensureSeeded(seededOnly, rng)
-            seededOnly = MarketEngine.ensureSeeded(
-                seededOnly, allSects, rng
-            )
-            seededOnly = LawAndWantedEngine.syncLegacyBounty(
-                LawAndWantedEngine.ensureSeeded(seededOnly)
-            )
+            if (seededOnly.expansion.ai.families.isEmpty()) {
+                seededOnly = FamilyAgentEngine.ensureSeeded(seededOnly, rng)
+            }
+            if (seededOnly.expansion.ai.markets.size < activeRegionCount) {
+                seededOnly = MarketEngine.ensureSeeded(seededOnly, allSects, rng)
+            }
+            if (seededOnly.expansion.ai.wanted.isEmpty() && seededOnly.bounty > 0L) {
+                seededOnly = LawAndWantedEngine.syncLegacyBounty(
+                    LawAndWantedEngine.ensureSeeded(seededOnly)
+                )
+            }
             seededOnly = AiSanitizer.sanitize(seededOnly, allSects)
             return AiTickOutcome(
                 character = seededOnly,
@@ -1691,10 +1700,16 @@ object AiCoreEngine {
                 )
             )
         }
-        fun exploitDeedIfNeeded() {
-            val criminal = deed != null && deed.kind in setOf(
-                DeedKind.CRIME, DeedKind.THEFT, DeedKind.MURDER,
-                DeedKind.BETRAYAL
+        fun exploitDeedIfNeeded(requireCrimeKind: Boolean = false) {
+            val criminal = deed != null && (
+                if (requireCrimeKind) {
+                    deed.kind == DeedKind.CRIME
+                } else {
+                    deed.kind in setOf(
+                        DeedKind.CRIME, DeedKind.THEFT, DeedKind.MURDER,
+                        DeedKind.BETRAYAL
+                    )
+                }
             ) && deed.severity >= LawAndWantedEngine.MIN_CASE_SEVERITY
             if (criminal) return
             val recorded = ConsequenceLedgerEngine.recordDeed(
@@ -1782,7 +1797,7 @@ object AiCoreEngine {
                 // Turning refugees away: conscience, not crime.
                 "AI_WORLD_REFUGEE_TURNED_AWAY" -> Unit
                 "AI_WORLD_SELL_SECRETS" -> {
-                    exploitDeedIfNeeded()
+                    exploitDeedIfNeeded(requireCrimeKind = true)
                     peacePressure(
                         exhaustionPoints = -10, truceYears = -2
                     )

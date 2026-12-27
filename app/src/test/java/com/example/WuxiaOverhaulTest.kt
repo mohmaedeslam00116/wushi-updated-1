@@ -115,7 +115,7 @@ class WuxiaOverhaulTest {
 
         val injured = withRoot.copy(
             expansion = withRoot.expansion.copy(
-                injuries = listOf(LongTermInjury("inj_1", "Broken Arm", "كسر في الذراع", severity = 2, recoveryYearsLeft = 1))
+                injuries = listOf(LongTermInjury("inj_1", "Broken Arm", "كسر في الذراع", nameZh = "断臂", severity = 2, remainingDays = 5))
             )
         )
         assertEquals("INJURED", cultivationEngine.breakthroughBlocker(injured))

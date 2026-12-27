@@ -178,7 +178,7 @@ class AiPhase2ContractsTest {
                 "SOUTHERN_BORDER", "COASTS", "VERDANT_BASIN",
                 "ASHEN_WASTES", "JADE_ARCHIPELAGO", "MOUNTAINS", "FORESTS"
             ).map { MarketState(regionId = it) },
-            wanted = (1..20).map { i ->
+            wanted = (1..30).map { i ->
                 WantedRecord(
                     regionId = "CENTRAL_PLAINS", authorityId = "auth_$i",
                     heat = i
